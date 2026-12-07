@@ -146,6 +146,12 @@ CSS = """
   .pf-badge.soon {background:var(--pf-red); color:#FFFFFF; border-color:var(--pf-red); font-weight:600;}
   .pf-badge.open {background:var(--pf-ok-bg); color:var(--pf-ok-ink); font-weight:600;}
   .pf-badge.notopen {background:var(--pf-soft); color:var(--pf-ink);}
+  .pf-keyfacts {display:grid; grid-template-columns:110px 1fr; gap:3px 10px; font-size:15px; margin:6px 0 8px;
+      color:var(--pf-ink);}
+  .pf-keyfacts div {display:contents;}
+  .pf-keyfacts span {color:var(--pf-muted); font-size:12px; text-transform:uppercase; letter-spacing:.4px; padding-top:3px;}
+  .pf-group {display:block; width:fit-content; margin:4px 0 2px; font-size:14px;}
+  @media (max-width: 640px) { .pf-keyfacts {grid-template-columns:86px 1fr;} }
   .pf-details {margin:8px 0 4px; padding:8px 12px; border-left:3px solid var(--pf-blue); background:var(--pf-soft);}
   .pf-details div {margin:2px 0;}
   .pf-title {font-size:20px; font-weight:700; color:var(--pf-ink); margin:2px 0 0 0;}
@@ -395,14 +401,49 @@ def details_html(r):
     return f'<div class="pf-details">{body}<div class="pf-muted">{foot}</div></div>'
 
 
+GROUP_STYLE = {"Made for your program": "open", "For your school": "open", "Open to all SMU students": "open",
+               "Conditional": "verify", "Needs an answer from you": "notopen", "Not for you": "notopen"}
+
+
+def key_facts_html(r):
+    """The five things a student needs first: name (drawn by the caller), what it pays for, application
+    status, the decisive eligibility condition, and the next step."""
+    e = html.escape
+    pays = r.get("funding_use") or r.get("funding_type") or ""
+    amount = money(r.get("award_amount"))
+    if amount and amount != "Not published":
+        pays = f"{pays} · {amount}" if pays else amount
+    status = STATUS_BADGE.get(r.get("cycle_status"), ("", "Status not recorded"))[1] if r.get("cycle_status") else (
+        "Deadline " + deadline_text(r.get("deadline")))
+    if r.get("checked_on"):
+        status += f" (checked {short_date(r['checked_on'])})"
+    cond = r.get("decisive_condition") or r.get("eligible_levels_source") or r.get("levels") or ""
+    label_, _url = next_step(r)
+    step = r.get("application_route") or label_
+    rows = [("Pays for", pays), ("Status", status), ("Must have", cond), ("Next step", step)]
+    body = "".join(f'<div><span>{e(k)}</span>{e(str(v))}</div>' for k, v in rows if v)
+    grp = r.get("_group")
+    head = ""
+    if grp:
+        why = ""
+        if grp == "Conditional" and r.get("_conditions"):
+            why = ": " + "; ".join(r["_conditions"])
+        elif grp == "Needs an answer from you" and r.get("_missing"):
+            why = ": tell us " + " and ".join(r["_missing"])
+        elif grp == "Not for you":
+            why = ": " + "; ".join(t for x, t in r.get("_reasons", []) if x == "no")
+        head = f'<div class="pf-group pf-badge {GROUP_STYLE.get(grp, "type")}">{e(grp + why)}</div>'
+    return head + f'<div class="pf-keyfacts">{body}</div>'
+
+
 def listing_card(r, key, saved_status=None, on_save=None, on_track=None, focus=False, compact=False,
                  show_actions=True, extra_note=None):
-    """Draws one award. on_save / on_track are callbacks taking the scholarship_id."""
+    """Draws one award: name and key facts first, detailed notes below.
+    on_save / on_track are callbacks taking the scholarship_id."""
     e = html.escape
     with st.container(border=True):
         badges = f'<span class="pf-badge type">{e(r["funding_type"])}</span>'
         badges += f'<span class="pf-badge method">{e(r["consideration_method"])}</span>'
-        badges += status_badge(r)
         soon = closing_soon_text(r.get("deadline"))
         if soon:
             badges += f'<span class="pf-badge soon">{e(soon)}</span>'
@@ -414,27 +455,26 @@ def listing_card(r, key, saved_status=None, on_save=None, on_track=None, focus=F
             badges += f'<span class="pf-badge saved">In my list: {e(saved_status)}</span>'
         if focus:
             badges += '<span class="pf-badge focus">You just picked this one</span>'
+        st.markdown(f'<div class="pf-title">{e(r["title"])}</div>'
+                    f'<div class="pf-provider">{e(r["provider"])}</div>' + key_facts_html(r) + badges,
+                    unsafe_allow_html=True)
         schools, programs = scope_text(r)
         admin = f" &middot; Administered by {e(r['admin_school'])}" if r.get("admin_school") else ""
-        st.markdown(
-            f'{badges}<div class="pf-title">{e(r["title"])}</div>'
-            f'<div class="pf-provider">{e(r["provider"])}{admin}</div>'
-            f'<div class="pf-facts"><div><span>Amount</span>{e(money(r["award_amount"]))}</div>'
-            f'<div><span>{DEADLINE_LABEL.get(r["consideration_method"], "Deadline")}</span>'
-            f'{e(deadline_text(r["deadline"]))}</div>'
-            f'<div><span>Class year</span>{e(r["levels"] or "")}</div>'
-            f'<div><span>Students</span>{e(STATUS_WORDS.get(r["student_status"], r["student_status"]))}</div>'
-            f'<div><span>Schools</span>{e(schools)}</div>'
-            f'<div><span>Programs</span>{e(programs)}</div></div>'
-            f'<div class="pf-how">{how_considered(r)}</div>' + details_html(r),
-            unsafe_allow_html=True)
-        if not compact:
-            st.markdown(f'<div class="pf-desc">{e(r["description"])}</div>' + _criteria_html(r)
-                        + (f'<div class="pf-muted"><b>Topics:</b> {e(r["tags"])}</div>' if r.get("tags") else ""),
-                        unsafe_allow_html=True)
-        else:
-            with st.expander("Eligibility, selection, and renewal"):
-                st.markdown(_criteria_html(r), unsafe_allow_html=True)
+        with st.expander("Details, eligibility rules and notes"):
+            st.markdown(
+                f'<div class="pf-facts"><div><span>Amount</span>{e(money(r["award_amount"]))}</div>'
+                f'<div><span>{DEADLINE_LABEL.get(r["consideration_method"], "Deadline")}</span>'
+                f'{e(deadline_text(r["deadline"]))}</div>'
+                f'<div><span>Class year</span>{e(r["levels"] or "")}</div>'
+                f'<div><span>Students</span>{e(STATUS_WORDS.get(r["student_status"], r["student_status"]))}</div>'
+                f'<div><span>Schools</span>{e(schools)}</div>'
+                f'<div><span>Programs</span>{e(programs)}</div></div>'
+                f'<div class="pf-muted">{e(r["provider"])}{admin}</div>'
+                f'<div class="pf-how">{how_considered(r)}</div>' + details_html(r)
+                + (f'<div class="pf-desc">{e(r["description"])}</div>' if not compact else "")
+                + _criteria_html(r)
+                + (f'<div class="pf-muted"><b>Topics:</b> {e(r["tags"])}</div>' if r.get("tags") else ""),
+                unsafe_allow_html=True)
         if extra_note:
             st.caption(extra_note)
         if not show_actions:

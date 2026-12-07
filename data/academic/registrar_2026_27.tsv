@@ -1,0 +1,437 @@
+dept_code	dept_name	program_name	degree_designation	description
+ACCT	Accounting	ACCOUNTING	BBA - Bachelor of Business Administration	Bachelor of Business Administration
+ACCT	Accounting	ACCOUNTING	GRCE - Graduate Certificate	Graduate Certificate
+ACCT	Accounting	ACCOUNTING		MBA Minor
+ACCT	Accounting	ACCOUNTING	MSA - Master of Science in Accounting	Master of Science in Accounting
+ACCT	Accounting	ACCOUNTING: ASSURANCE & ADVISORY	MSA - Master of Science in Accounting	Concentration
+ACCT	Accounting	INFORMATION SYSTEMS CONTROL	MSA - Master of Science in Accounting	MSA Concentration
+ACCT	Accounting	TAXATION	MSA - Master of Science in Accounting	MSA Concentration
+ADV	Advertising	ADVERTISING	BA - Bachelor of Arts	Bachelor of Arts
+ADV	Advertising	ADVERTISING	MA - Master of Arts	Master of Arts
+ADV	Advertising	ADVERTISING		Minor
+ADV	Advertising	ADVERTISING - ACCELERATED PATHWAY	BA - Bachelor of Arts	Bachelor of Arts
+ADV	Advertising	GRAPHIC DESIGN		Minor
+ADV	Advertising	STRATEGIC ADVERTISING SPECIALIST	GRCE - Graduate Certificate	Graduate Certificate
+ANTH	Anthropology	ANTHROPOLOGY	BA - Bachelor of Arts	Bachelor of Arts
+ANTH	Anthropology	ANTHROPOLOGY	BS - Bachelor of Science	Bachelor of Science
+ANTH	Anthropology	ANTHROPOLOGY	MA - Master of Arts	Master of Arts
+ANTH	Anthropology	ANTHROPOLOGY	PHD - Doctor of Philosophy	Doctor of Philosophy
+ANTH	Anthropology	ANTHROPOLOGY: ARCHEOLOGIC		Minor
+ANTH	Anthropology	ANTHROPOLOGY: BIOMEDICAL		Minor
+ANTH	Anthropology	ANTHROPOLOGY: CULTURAL		Minor
+ANTH	Anthropology	ANTHROPOLOGY: GENERAL		Minor
+ANTH	Anthropology	ENVIRONMENTAL ANTHROPOLOGY		Minor
+ANTH	Anthropology	HEALTH AND SOCIETY	BS - Bachelor of Science	Bachelor of Science
+ANTH	Anthropology	MEDICAL ANTHROPOLOGY	MA - Master of Arts	Master of Arts
+APSM	Applied Physiology & Sport Management	APPLIED PHYSIOLOGY AND HEALTH MANAGEMENT	BS - Bachelor of Science	Bachelor of Science
+APSM	Applied Physiology & Sport Management	APPLIED PHYSIOLOGY AND HEALTH MANAGEMENT		Minor
+APSM	Applied Physiology & Sport Management	SPORT MANAGEMENT	BS - Bachelor of Science	Bachelor of Science
+APSM	Applied Physiology & Sport Management	HEALTH PROMOTION MGMT	MSHPM - Master of Science in Health Promotion Management	Master of Science in Health Promotion Management
+APSM	Applied Physiology & Sport Management	SPORT MANAGEMENT		Minor
+APSM	Applied Physiology & Sport Management	SPORT PERFORMANCE LEADERSHIP	BS - Bachelor of Science	Bachelor of Science
+APSM	Applied Physiology & Sport Management	SPORT PERFORMANCE LEADERSHIP		Minor
+APSM	Applied Physiology & Sport Management	SPORT MANAGEMENT	MSSM - Master of Science in Sport Management	Master of Science in Sport Management
+ART	Art	ART	BA - Bachelor of Arts	Bachelor of Arts
+ART	Art	ART	BFA - Bachelor of Fine Arts	Bachelor of Fine Arts
+ART	Art	ART	MFA - Master of Fine Arts	Master of Fine Arts
+ART	Art	ART		Minor
+ART	Art	PHOTOGRAPHY		Minor
+ARHS	Art History	ART HISTORY	BA - Bachelor of Arts	Bachelor of Arts
+ARHS	Art History	ART HISTORY	MA - Master of Arts	Master of Arts
+ARHS	Art History	ART HISTORY		Minor
+ARHS	Art History	ART HISTORY	PHD - Doctor of Philosophy	Doctor of Philosophy
+AMAE	Arts Management and Arts Entrepreneurship	ART AND NONPROFIT LEADERSHIP	MA - Master of Arts	Master of Arts
+AMAE	Arts Management and Arts Entrepreneurship	ARTS MANAGEMENT	MA - Master of Arts	Master of Arts
+AMAE	Arts Management and Arts Entrepreneurship	INTERNATIONAL ARTS MANAGEMENT	MMIAM - Master of Management in Intl. Arts Management	Master of Management in Intl. Arts Management
+BIOL	Biological Sciences	BIOLOGICAL SCIENCES	BA - Bachelor of Arts	Bachelor of Arts
+BIOL	Biological Sciences	BIOLOGICAL SCIENCES	BS - Bachelor of Science	Bachelor of Science
+BIOL	Biological Sciences	MOLECULAR AND CELL BIOLOGY	MA - Master of Arts	Master of Arts
+BIOL	Biological Sciences	BIOLOGICAL SCIENCES		Minor
+BIOL	Biological Sciences	MOLECULAR AND CELL BIOLOGY	MS - Master of Science	Master of Science
+BIOL	Biological Sciences	MOLECULAR AND CELL BIOLOGY	PHD - Doctor of Philosophy	Doctor of Philosophy
+BIOL	Biological Sciences	BIOLOGICAL SCIENCES - ACCELERATED PATHWAY	BS - Bachelor of Science	Bachelor of Science
+BIOL	Biological Sciences	HEALTH SCIENCES		Minor
+BIOL	Biological Sciences	NEUROSCIENCE		Minor
+BA	Business Administration & Business Leadership	BUSINESS - ENERGY MANAGEMENT		Minor
+BA	Business Administration & Business Leadership	GENERAL BUSINESS	BBA - Bachelor of Business Administration	Bachelor of Business Administration
+BA	Business Administration & Business Leadership	BUSINESS		Minor
+CRCMP	Center of Creative Computation	CREATIVE COMPUTING	BA - Bachelor of Arts	Bachelor of Arts
+CRCMP	Center of Creative Computation	CREATIVE COMPUTING		Minor
+CRCMP	Center of Creative Computation	CREATIVE TECHNOLOGY	MA - Master of Arts	Master of Arts
+CHEM	Chemistry	BIOCHEMISTRY	BS - Bachelor of Science	Bachelor of Science
+CHEM	Chemistry	CHEMISTRY	BA - Bachelor of Arts	Bachelor of Arts
+CHEM	Chemistry	CHEMISTRY	BS - Bachelor of Science	Bachelor of Science
+CHEM	Chemistry	CHEMISTRY		Minor
+CHEM	Chemistry	CHEMISTRY	MS - Master of Science	Master of Science
+CHEM	Chemistry	CHEMISTRY	PHD - Doctor of Philosophy	Doctor of Philosophy
+CHEM	Chemistry	THEORETICAL AND COMPUTATIONAL CHEMISTRY	PHD - Doctor of Philosophy	Doctor of Philosophy
+CEE	Civil and Environmental Engineering	CIVIL ENGINEERING	BSV - Bachelor of Science in Civil Engineering	Bachelor of Science in Civil Engineering
+CEE	Civil and Environmental Engineering	CIVIL ENGINEERING		Minor
+CEE	Civil and Environmental Engineering	CIVIL ENGINEERING	MSCE - Master of Science in Civil Engineering	Master of Science in Civil Engineering
+CEE	Civil and Environmental Engineering	CIVIL ENGINEERING - ACCELERATED PATHWAY	BSV - Bachelor of Science in Civil Engineering	Bachelor of Science in Civil Engineering
+CEE	Civil and Environmental Engineering	CIVIL AND ENVIRONMENTAL ENGINEERING	PHD - Doctor of Philosophy	Doctor of Philosophy
+CEE	Civil and Environmental Engineering	ENVIRONMENTAL ENGINEERING - ACCELERATED PATHWAY	BSN - Bachelor of Science in Environmental Engineering	Bachelor of Science in Environmental Engineering
+CEE	Civil and Environmental Engineering	ENVIRONMENTAL ENGINEERING	BSN - Bachelor of Science in Environmental Engineering	Bachelor of Science in Environmental Engineering
+CEE	Civil and Environmental Engineering	ENVIRONMENTAL ENGINEERING		Minor
+CEE	Civil and Environmental Engineering	ENVIRONMENTAL ENGINEERING	MSENVE - Master of Science in Environmental Engineering	Master of Science in Environmental Engineering
+CEE	Civil and Environmental Engineering	GLOBAL DEVELOPMENT		Minor
+CEE	Civil and Environmental Engineering	SUSTAINABILITY AND DEVELOPMENT	MA - Master of Arts	Master of Arts
+CLASSTDS	Classical Studies	CLASSICAL STUDIES		Minor
+CS	Computer Science	COMPUTER SCIENCE	BA - Bachelor of Arts	Bachelor of Arts
+CS	Computer Science	COMPUTER SCIENCE	BS - Bachelor of Science	Bachelor of Science
+CS	Computer Science	COMPUTER SCIENCE		Minor
+CS	Computer Science	COMPUTER SCIENCE	MS - Master of Science	Master of Science
+CS	Computer Science	COMPUTER SCIENCE	PHD - Doctor of Philosophy	Doctor of Philosophy
+CS	Computer Science	COMPUTER SCIENCE - ACCELERATED PATHWAY	BA - Bachelor of Arts	Bachelor of Arts
+CS	Computer Science	COMPUTER SCIENCE - ACCELERATED PATHWAY	BS - Bachelor of Science	Bachelor of Science
+CS	Computer Science	CYBERSECURITY	MS - Master of Science	Master of Science
+CS	Computer Science	SOFTWARE ENGINEERING	DE - Doctor of Engineering	Doctor of Engineering
+CS	Computer Science	SOFTWARE ENGINEERING	MS - Master of Science	Master of Science
+COMM ARTS	Corporate Communication & Public Affairs	CORPORATE COMMUNICATION AND PUBLIC AFFAIRS	BA - Bachelor of Arts	Bachelor of Arts
+COMM ARTS	Corporate Communication & Public Affairs	CORPORATE COMMUNICATION AND PUBLIC AFFAIRS		Minor
+COMM ARTS	Corporate Communication & Public Affairs	MUSEUMS, COLLECTIONS, AND CULTURAL HERITAGE MANAGEMENT		Minor
+COMM ARTS	Corporate Communication & Public Affairs	NONPROFIT AND ARTS LEADERSHIP		Minor
+COMM ARTS	Corporate Communication & Public Affairs	PUBLIC RELATIONS AND STRATEGIC COMMUNICATION	BA - Bachelor of Arts	Bachelor of Arts
+HUCN	Counseling	COUNSELING	MSCNS - Master of Science in Counseling	Master of Science in Counseling
+HUCN	Counseling	COUNSELING AND HUMAN SERVICES		Minor
+DANC	Dance	DANCE PERFORMANCE	BFA - Bachelor of Fine Arts	Bachelor of Fine Arts
+DANC	Dance	DANCE PERFORMANCE		Minor
+DATAENGR	Data Engineering	DATACENTER SYSTEMS ENGINEERING	MS - Master of Science	Master of Science
+DATAENGR	Data Engineering	DATA ENGINEERING	MSDE - Master of Science in Data Engineering	Master of Science in Data Engineering
+DC INTR	Dedman Interdisciplinary	BIOPHYSICAL SCIENCES	BS - Bachelor of Science	Bachelor of Science
+DC INTR	Dedman Interdisciplinary	PUBLIC POLICY	BA - Bachelor of Arts	Bachelor of Arts
+LAW	Dedman Law School	COMPARATIVE AND INTERNATIONAL LAW	LLM - Master of Laws	Master of Laws
+LAW	Dedman Law School	LAW	JD - Juris Doctor	Juris Doctor
+LAW	Dedman Law School	LAW	LLM - Master of Laws	Master of Laws
+LAW	Dedman Law School	LEGAL STUDIES	MLST - Master of Legal Studies	Master of Legal Studies
+LAW	Dedman Law School	LAW	SJD - Doctor of the Science of Law	Doctor of the Science of Law
+LAW	Dedman Law School	TAXATION	LLM - Master of Laws	Master of Laws
+DSIN	Design and Innovation	DESIGN AND INNOVATION	GRCE - Graduate Certificate	Graduate Certificate
+DSIN	Design and Innovation	DESIGN AND INNOVATION	MA - Master of Arts	Master of Arts
+HUDR	Dispute Resolution	DISPUTE RESOLUTION	ADRGC - Graduate Certificate	Graduate Certificate
+HUDR	Dispute Resolution	DISPUTE RESOLUTION	MADR - Master of Arts in Dispute Resolution	Master of Arts in Dispute Resolution
+HUDR	Dispute Resolution	HEALTHCARE COLLABORATION AND CONFLICT ENGAGEMENT	CHCCE - Cert in Healthcare Collaboration and Conflict Enga	Cert in Healthcare Collaboration and Conflict Enga
+GEOL SCI	Earth Sciences	APPLIED GEOPHYSICS	MS - Master of Science	Master of Science
+GEOL SCI	Earth Sciences	EARTH SCIENCES	MS - Master of Science	Master of Science
+GEOL SCI	Earth Sciences	EARTH SCIENCES	PHD - Doctor of Philosophy	Doctor of Philosophy
+GEOL SCI	Earth Sciences	EARTH SCIENCES	BA - Bachelor of Arts	Bachelor of Arts
+GEOL SCI	Earth Sciences	EARTH SCIENCES	BS - Bachelor of Science	Bachelor of Science
+GEOL SCI	Earth Sciences	ENVIRONMENTAL EARTH SCIENCES		Minor
+GEOL SCI	Earth Sciences	EARTH SCIENCES		Minor
+ECON	Economics	APPLIED ECONOMICS AND PREDICTIVE ANALYTICS	MSAEPA - Master of Science in Applied Economics and Predictive Analysis	Master of Science in Applied Economics and Predictive Analysis
+ECON	Economics	APPLIED ECONOMICS	MA - Master of Arts	Master of Arts
+ECON	Economics	ECONOMICS	BA - Bachelor of Arts	Bachelor of Arts
+ECON	Economics	ECONOMICS	BS - Bachelor of Science	Bachelor of Science
+ECON	Economics	ECONOMICS	MA - Master of Arts	Master of Arts
+ECON	Economics	ECONOMICS		Minor
+ECON	Economics	ECONOMICS	PHD - Doctor of Philosophy	Doctor of Philosophy
+ECON	Economics	ECONOMICS - ACCELERATED PATHWAY	BA - Bachelor of Arts	Bachelor of Arts
+ECON	Economics	ECONOMICS - ACCELERATED PATHWAY	BS - Bachelor of Science	Bachelor of Science
+ECON	Economics	ECONOMICS WITH FINANCE APPLICATIONS	BS - Bachelor of Science	Bachelor of Science
+ECON	Economics	ECONOMICS WITH FINANCE APPLICATIONS - ACCELERATED PATHWAY	BS - Bachelor of Science	Bachelor of Science
+EPL	Education Policy & Leadership	PRINCIPAL LEADERSHIP	GRCE - Graduate Certificate	Graduate Certificate
+EPL	Education Policy & Leadership	HIGHER EDUCATION	EDD - Doctor of Education	Doctor of Education
+EPL	Education Policy & Leadership	EDUCATIONAL LEADERSHIP	EDD - Doctor of Education	Doctor of Education
+EPL	Education Policy & Leadership	EDUCATION	PHD - Doctor of Philosophy	Doctor of Philosophy
+EPL	Education Policy & Leadership	EDUCATIONAL LEADERSHIP	MED - Master of Education	Master of Education
+EPL	Education Policy & Leadership	HIGHER EDUCATION	MED - Master of Education	Master of Education
+ECE	Electrical and Computer Engineering	BIOMEDICAL INSTRUMENTATION	MS - Master of Science	Master of Science
+ECE	Electrical and Computer Engineering	CLOUD ENGINEERING-CERTIFICATE	GRCE - Graduate Certificate	Graduate Certificate
+ECE	Electrical and Computer Engineering	COMPUTER ENGINEERING	MSC - Master of Science in Computer Engineering	Master of Science in Computer Engineering
+ECE	Electrical and Computer Engineering	COMPUTER ENGINEERING		Minor
+ECE	Electrical and Computer Engineering	COMPUTER ENGINEERING	PHD - Doctor of Philosophy	Doctor of Philosophy
+ECE	Electrical and Computer Engineering	DEVELOPMENT OPERATIONS	GRCE - Graduate Certificate	Graduate Certificate
+ECE	Electrical and Computer Engineering	ELECTRICAL AND COMPUTER ENGINEERING	BSECE - Bachelor of Science in Electrical and Computer Engineering	Bachelor of Science in Electrical and Computer Engineering
+ECE	Electrical and Computer Engineering	ELECTRICAL AND COMPUTER ENGINEERING - ACCELERATED PATHWAY	BSECE - Bachelor of Science in Electrical and Computer Engineering	Bachelor of Science in Electrical and Computer Engineering
+ECE	Electrical and Computer Engineering	ELECTRICAL ENGINEERING		Minor
+ECE	Electrical and Computer Engineering	ELECTRICAL ENGINEERING	MSEE - Master of Science in Electrical Engineering	Master of Science in Electrical Engineering
+ECE	Electrical and Computer Engineering	ELECTRICAL ENGINEERING	PHD - Doctor of Philosophy	Doctor of Philosophy
+ECE	Electrical and Computer Engineering	INTEGRATED CIRCUIT DESIGN	GRCE - Graduate Certificate	Graduate Certificate
+ECE	Electrical and Computer Engineering	NETWORK ENGINEERING	MS - Master of Science	Master of Science
+ECE	Electrical and Computer Engineering	POWER ENGINEERING	GRCE - Graduate Certificate	Graduate Certificate
+ECE	Electrical and Computer Engineering	QUANTUM ENGINEERING	MS - Master of Science	Master of Science
+ECE	Electrical and Computer Engineering	VLSI DESIGN & RELIABILITY	GRCE - Graduate Certificate	Graduate Certificate
+ENGL	English	ENGLISH	BA - Bachelor of Arts	Bachelor of Arts
+ENGL	English	ENGLISH	MA - Master of Arts	Master of Arts
+ENGL	English	ENGLISH		Minor
+ENGL	English	ENGLISH	PHD - Doctor of Philosophy	Doctor of Philosophy
+ETHNICSTDS	Ethnic Studies	AFRICAN/AFRICAN-AMERICAN STUDIES		Minor
+ETHNICSTDS	Ethnic Studies	AFRICAN/AFRICAN-AMERICAN STUDIES	BA - Bachelor of Arts	Bachelor of Arts
+ETHNICSTDS	Ethnic Studies	MEXICAN-AMERICAN STUDIES	BA - Bachelor of Arts	Bachelor of Arts
+ETHNICSTDS	Ethnic Studies	MEXICAN-AMERICAN STUDIES		Minor
+CINETV	Film and Media Arts	FILM & MEDIA ARTS	BA - Bachelor of Arts	Bachelor of Arts
+CINETV	Film and Media Arts	FILM & MEDIA ARTS	BFA - Bachelor of Fine Arts	Bachelor of Fine Arts
+FINA	Finance	CORPORATE FINANCE	GRCE - Graduate Certificate	Graduate Certificate
+FINA	Finance	ENERGY FINANCE	GRCE - Graduate Certificate	Graduate Certificate
+FINA	Finance	ENERGY AND SUSTAINABILITY MANAGEMENT	MS - Master of Science	Master of Science
+FINA	Finance	FINANCE	MSF - Master of Science in Finance	Master of Science in Finance
+FINA	Finance	FINANCE	BBA - Bachelor of Business Administration	Bachelor of Business Administration
+FINA	Finance	FINANCE	GRCE - Graduate Certificate	Graduate Certificate
+FINA	Finance	FINANCE		Minor
+FINA	Finance	INVESTMENTS	GRCE - Graduate Certificate	Graduate Certificate
+HEC	Hart eCenter - Guildhall	DIGITAL GAME DEVELOPMENT ART CREATION	MIT - Master of Interactive Technology	Master of Interactive Technology
+HEC	Hart eCenter - Guildhall	DIGITAL GAME DEVELOPMENT LEVEL DESIGN	MIT - Master of Interactive Technology	Master of Interactive Technology
+HEC	Hart eCenter - Guildhall	DIGITAL GAME DEVELOPMENT PRODUCTION	MIT - Master of Interactive Technology	Master of Interactive Technology
+HEC	Hart eCenter - Guildhall	DIGITAL GAME DEVELOPMENT SOFTWARE DEVELOPMENT	MIT - Master of Interactive Technology	Master of Interactive Technology
+HEC	Hart eCenter - Guildhall	GAME DEVELOPMENT	BA - Bachelor of Arts	Bachelor of Arts
+HIST	History	HISTORY	BA - Bachelor of Arts	Bachelor of Arts
+HIST	History	HISTORY	MA - Master of Arts	Master of Arts
+HIST	History	HISTORY		Minor
+HIST	History	HISTORY	PHD - Doctor of Philosophy	Doctor of Philosophy
+HUMNR	Human Rights Program	HUMAN RIGHTS	BA - Bachelor of Arts	Bachelor of Arts
+HUMNR	Human Rights Program	HUMAN RIGHTS		Minor
+ITOM	Information Technology & Operations Management	ARTIFICIAL INTELLIGENCE FOR BUSINESS	MSAIB - Master of Science in Artificial Intelligence in Business	Master of Science in Artificial Intelligence in Business
+ITOM	Information Technology & Operations Management	BUSINESS ANALYTICS AND SUPPLY CHAIN MANAGEMENT	BBA - Bachelor of Business Administration	Bachelor of Business Administration
+ITOM	Information Technology & Operations Management	BUSINESS ANALYTICS	GRCE - Graduate Certificate	Graduate Certificate
+ITOM	Information Technology & Operations Management	BUSINESS ANALYTICS	MSBA - Master of Science in Business Analytics	Master of Science in Business Analytics
+ITOM	Information Technology & Operations Management	BUSINESS ANALYTICS		Minor
+INTLSTDS	International Studies	AFRICA/MIDDLE EAST STUDIES		Minor
+INTLSTDS	International Studies	ASIAN STUDIES		Minor
+INTLSTDS	International Studies	EUROPEAN STUDIES		Minor
+INTLSTDS	International Studies	INTERNATIONAL STUDIES	BA - Bachelor of Arts	Bachelor of Arts
+INTLSTDS	International Studies	INTERNATIONAL STUDIES		Minor
+INTLSTDS	International Studies	LATIN AMERICAN AND IBERIAN STUDIES		Minor
+JOUR	Journalism	FASHION MEDIA	BA - Bachelor of Arts	Bachelor of Arts
+JOUR	Journalism	JOURNALISM	BA - Bachelor of Arts	Bachelor of Arts
+JOUR	Journalism	JOURNALISM		Minor
+MLA	Liberal Studies	ADVANCED GRADUATE STUDY	AGS - Graduate Certificate	Graduate Certificate
+MLA	Liberal Studies	LIBERAL STUDIES	DLS - Doctor of Liberal Studies	Doctor of Liberal Studies
+MLA	Liberal Studies	LIBERAL STUDIES	MLS - Master of Liberal Studies	Master of Liberal Studies
+SS	Lyle Engineering - Applied Science	APPLIED SCIENCE	MS - Master of Science	Master of Science
+SS	Lyle Engineering - Applied Science	APPLIED SCIENCE	PHD - Doctor of Philosophy	Doctor of Philosophy
+MNO	Management, Strategy, and Entrepreneurship	MBA - GENERAL BUSINESS	MBA - Master of Business Administration	Master of Business Administration
+MNO	Management, Strategy, and Entrepreneurship	CORPORATE GOVERNANCE & BOARD LEADERSHIP	GRCE - Graduate Certificate	Graduate Certificate
+MNO	Management, Strategy, and Entrepreneurship	COMMERCIAL DIPLOMACY	GRCE - Graduate Certificate	Graduate Certificate
+MNO	Management, Strategy, and Entrepreneurship	DIVERSITY AND INCLUSION	GRCE - Graduate Certificate	Graduate Certificate
+MNO	Management, Strategy, and Entrepreneurship	LEADERSHIP AND MANAGEMENT	GRCE - Graduate Certificate	Graduate Certificate
+MNO	Management, Strategy, and Entrepreneurship	MANAGEMENT	BBA - Bachelor of Business Administration	Bachelor of Business Administration
+MNO	Management, Strategy, and Entrepreneurship	MANAGEMENT		Minor
+MNO	Management, Strategy, and Entrepreneurship	MANAGEMENT	MSMGT - Master of Science in Management	Master of Science in Management
+MNO	Management, Strategy, and Entrepreneurship	MANAGEMENT CONSULTING	GRCE - Graduate Certificate	Graduate Certificate
+MNO	Management, Strategy, and Entrepreneurship	STRATEGIC HUMAN RESOURCES MANAGEMENT	GRCE - Graduate Certificate	Graduate Certificate
+MKTG	Marketing	CUSTOMER ENGAGEMENT CERTFICATE	GRCE - Graduate Certificate	Graduate Certificate
+MKTG	Marketing	MARKETING	GRCE - Graduate Certificate	Graduate Certificate
+MKTG	Marketing	MARKETING	BBA - Bachelor of Business Administration	Bachelor of Business Administration
+MKTG	Marketing	MARKETING		Minor
+MATHEMATIC	Mathematics	COMPUTATIONAL AND APPLIED MATHEMATICS	MS - Master of Science	Master of Science
+MATHEMATIC	Mathematics	COMPUTATIONAL AND APPLIED MATHEMATICS	PHD - Doctor of Philosophy	Doctor of Philosophy
+MATHEMATIC	Mathematics	MATHEMATICAL ECONOMICS	BS - Bachelor of Science	Bachelor of Science
+MATHEMATIC	Mathematics	MATHEMATICS	BA - Bachelor of Arts	Bachelor of Arts
+MATHEMATIC	Mathematics	MATHEMATICS	BS - Bachelor of Science	Bachelor of Science
+MATHEMATIC	Mathematics	MATHEMATICS		Minor
+MSA	Meadows School of the Arts	WRITING ACROSS THE ARTS		Minor
+ME	Mechanical Engineering	DIGITAL TWIN TECHNOLOGY	MS - Master of Science	Master of Science
+ME	Mechanical Engineering	MECHANICAL ENGINEERING	BSM - Bachelor of Science in Mechanical Engineering	Bachelor of Science in Mechanical Engineering
+ME	Mechanical Engineering	MECHANICAL ENGINEERING	DEME - Doctor of Engineering in Mechanical Engineering	Doctor of Engineering in Mechanical Engineering
+ME	Mechanical Engineering	MECHANICAL ENGINEERING		Minor
+ME	Mechanical Engineering	MECHANICAL ENGINEERING	MSM - Master of Science in Mechanical Engineering	Master of Science in Mechanical Engineering
+ME	Mechanical Engineering	MECHANICAL ENGINEERING	PHD - Doctor of Philosophy	Doctor of Philosophy
+ME	Mechanical Engineering	MECHANICAL ENGINEERING - ACCELERATED PATHWAY	BSM - Bachelor of Science in Mechanical Engineering	Bachelor of Science in Mechanical Engineering
+ME	Mechanical Engineering	MANUFACTURING LEADERSHIP AND INNOVATION	MS - Master of Science	Master of Science
+MDVL	Medieval Studies	MEDIEVAL STUDIES	BA - Bachelor of Arts	Bachelor of Arts
+MDVL	Medieval Studies	MEDIEVAL STUDIES	MA - Master of Arts	Master of Arts
+MDVL	Medieval Studies	MEDIEVAL STUDIES		Minor
+MGAS	Moody School of Graduate and Advanced Studies	ARTIFICIAL INTELLIGENCE FOR LEADERS	GRCE - Graduate Certificate	Graduate Certificate
+MGAS	Moody School of Graduate and Advanced Studies	HEALTH CARE ADMINISTRATION	MHA - Master of Health Care Administration	Master of Health Care Administration
+MGAS	Moody School of Graduate and Advanced Studies	PUBLIC ADMINISTRATION	MPA - Master of Public Administration	Master of Public Administration
+MGAS	Moody School of Graduate and Advanced Studies	PUBLIC POLICY	MPP - Master of Public Policy	Master of Public Policy
+MUSIC	Music	BASSOON PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	CELLO PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	CLARINET PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	DOUBLE BASS PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	FLUTE PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	FRENCH HORN PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	GUITAR PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	HARP PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	HARPSICHORD PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	OBOE PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	ORGAN PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	PERCUSSION PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	PIANO PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	SAXOPHONE PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	TROMBONE PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	TRUMPET PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	TUBA PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	VIOLIN PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	VIOLA PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	VOICE PERFORMANCE	AD - Artist Diploma	Artist Diploma
+MUSIC	Music	CHAMBER MUSIC	MM - Master of Music	Master of Music
+MUSIC	Music	MUSIC, CULTURE, AND SOCIETY	BA - Bachelor of Arts	Bachelor of Arts
+MUSIC	Music	MUSICOLOGY	MM - Master of Music	Master of Music
+MUSIC	Music	MUSIC		Minor
+MUSIC	Music	CHURCH MUSIC		Minor
+MUSIC	Music	MUSIC INDUSTRY PRACTICES		Minor
+MUSIC	Music	MUSIC THEORY	MM - Master of Music	Master of Music
+MUSIC	Music	MUSIC THERAPY	BM - Bachelor of Music	Bachelor of Music
+MUSIC	Music	ORGAN IMPROVISATION	PD - Performer's Diploma	Performer's Diploma
+MUSIC	Music	PIANO PERFORMANCE AND PEDAGOGY	MM - Master of Music	Master of Music
+MUSIC	Music	SONGWRITING		Minor
+MUSIC	Music	THEORY PEDAGOGY	MM - Master of Music	Master of Music
+MUSIC COMP	Music Composition	MUSIC COMPOSITION	BM - Bachelor of Music	Bachelor of Music
+MUSIC COMP	Music Composition	MUSIC COMPOSITION	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	BASSOON PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	CELLO PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	CLARINET PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	DOUBLE BASS PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	FLUTE PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	FRENCH HORN PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	GUITAR PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	HARP PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	OBOE PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	ORGAN PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	PERCUSSION PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	PIANO PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	SAXOPHONE PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	TROMBONE PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	TRUMPET PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	TUBA PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	VIOLIN PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	VIOLA PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	VOICE PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	EUPHONIUM PERFORMANCE	BM - Bachelor of Music	Bachelor of Music
+MUSIC PERF	Music Performance	BASSOON PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	CELLO PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	CLARINET PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	DOUBLE BASS PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	FLUTE PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	FRENCH HORN PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	GUITAR PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	HARP PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	HARPSICHORD PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	OBOE PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	ORGAN PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	PERCUSSION PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	PIANO PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	SAXOPHONE PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	TROMBONE PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	TRUMPET PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	TUBA PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	VIOLIN PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	VIOLA PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	VOICE PERFORMANCE	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	CHORAL CONDUCTING	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	INSTRUMENTAL CONDUCTING	MM - Master of Music	Master of Music
+MUSIC PERF	Music Performance	BASSOON PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	CELLO PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	CLARINET PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	DOUBLE BASS PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	FLUTE PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	FRENCH HORN PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	GUITAR PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	HARP PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	HARPSICHORD PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	OBOE PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	ORGAN PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	PERCUSSION PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	PIANO PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	SAXOPHONE PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	TROMBONE PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	TRUMPET PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	TUBA PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	VIOLIN PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	VIOLA PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+MUSIC PERF	Music Performance	VOICE PERFORMANCE	PD - Performer's Diploma	Performer's Diploma
+OREM	Operations Research and Engineering Management	ENGINEERING MANAGEMENT	DE - Doctor of Engineering	Doctor of Engineering
+OREM	Operations Research and Engineering Management	ENGINEERING MANAGEMENT	MEM - Master of Science in Engineering Management	Master of Science in Engineering Management
+OREM	Operations Research and Engineering Management	MANAGEMENT SCIENCE	BS - Bachelor of Science	Bachelor of Science
+OREM	Operations Research and Engineering Management	MANAGEMENT SCIENCE		Minor
+OREM	Operations Research and Engineering Management	MANAGEMENT SCIENCE - ACCELERATED PATHWAY	BS - Bachelor of Science	Bachelor of Science
+OREM	Operations Research and Engineering Management	OPERATIONS RESEARCH ANALYTICS	MS - Master of Science	Master of Science
+OREM	Operations Research and Engineering Management	OPERATIONS RESEARCH	PHD - Doctor of Philosophy	Doctor of Philosophy
+OREM	Operations Research and Engineering Management	SYSTEMS ENGINEERING	MS - Master of Science	Master of Science
+PERKINS	Perkins School of Theology	SACRED MUSIC	MSS - Master of Sacred Music	Master of Sacred Music
+PERKINS	Perkins School of Theology	THEOLOGY	DMN - Doctor of Ministry	Doctor of Ministry
+PERKINS	Perkins School of Theology	THEOLOGY	DPM - Doctor of Pastoral Music	Doctor of Pastoral Music
+PERKINS	Perkins School of Theology	THEOLOGY	MAM - Master of Arts in Ministry	Master of Arts in Ministry
+PERKINS	Perkins School of Theology	THEOLOGY	MDV - Master of Divinity	Master of Divinity
+PERKINS	Perkins School of Theology	THEOLOGY	MTS - Master of Theological Studies	Master of Theological Studies
+PERKINS	Perkins School of Theology	THEOLOGY	THM - Master of Theology	Master of Theology
+PHIL	Philosophy	COGNITIVE SCIENCE		Minor
+PHIL	Philosophy	ETHICS		Minor
+PHIL	Philosophy	PHILOSOPHY	BA - Bachelor of Arts	Bachelor of Arts
+PHIL	Philosophy	PHILOSOPHY		Minor
+PHYS	Physics	PHYSICS	BA - Bachelor of Arts	Bachelor of Arts
+PHYS	Physics	PHYSICS	BS - Bachelor of Science	Bachelor of Science
+PHYS	Physics	PHYSICS		Minor
+PHYS	Physics	PHYSICS	MS - Master of Science	Master of Science
+PHYS	Physics	PHYSICS	PHD - Doctor of Philosophy	Doctor of Philosophy
+PLSC	Political Science	LAW & LEGAL REASONING		Minor
+PLSC	Political Science	POLITICAL SCIENCE	BA - Bachelor of Arts	Bachelor of Arts
+PLSC	Political Science	POLITICAL SCIENCE - AMERICAN POLITICS, LAW AND ADMINISTRATION		Minor
+PLSC	Political Science	POLITICAL SCIENCE - COMPARATIVE AND INTERNATIONAL STUDIES		Minor
+PLSC	Political Science	POLITICAL SCIENCE - GENERAL		Minor
+PLSC	Political Science	POLITICAL SCIENCE - POLITICAL THOUGHT		Minor
+PLSC	Political Science	PUBLIC POLICY AND INTERNATIONAL AFFAIRS		Minor
+PSYC	Psychology	ORGANIZATIONAL PSYCHOLOGY	MS - Master of Science	Master of Science
+PSYC	Psychology	PSYCHOLOGY	BA - Bachelor of Arts	Bachelor of Arts
+PSYC	Psychology	PSYCHOLOGY	BS - Bachelor of Science	Bachelor of Science
+PSYC	Psychology	PSYCHOLOGICAL CLINICAL SCIENCE	MA - Master of Arts	Master of Arts
+PSYC	Psychology	PSYCHOLOGY		Minor
+PSYC	Psychology	PSYCHOLOGICAL CLINICAL SCIENCE	PHD - Doctor of Philosophy	Doctor of Philosophy
+PSYC	Psychology	QUANTITATIVE METHODS		Minor
+RERMB	Real Estate, Risk Management & Business Law	REAL ESTATE	BBA - Bachelor of Business Administration	Bachelor of Business Administration
+RERMB	Real Estate, Risk Management & Business Law	REAL ESTATE	GRCE - Graduate Certificate	Graduate Certificate
+RERMB	Real Estate, Risk Management & Business Law	REAL ESTATE		Minor
+RERMB	Real Estate, Risk Management & Business Law	REAL ESTATE	MSRE - Master of Science in Real Estate	Master of Science in Real Estate
+RELI	Religious Studies	JEWISH STUDIES		Minor
+RELI	Religious Studies	RELIGIOUS STUDIES	BA - Bachelor of Arts	Bachelor of Arts
+RELI	Religious Studies	RELIGIOUS STUDIES	MA - Master of Arts	Master of Arts
+RELI	Religious Studies	RELIGIOUS STUDIES		Minor
+RELI	Religious Studies	RELIGIOUS STUDIES	PHD - Doctor of Philosophy	Doctor of Philosophy
+SOCI	Sociology	MARKETS & CULTURE	BA - Bachelor of Arts	Bachelor of Arts
+SOCI	Sociology	SOCIOLOGY	BA - Bachelor of Arts	Bachelor of Arts
+SOCI	Sociology	SOCIOLOGY	BS - Bachelor of Science	Bachelor of Science
+SOCI	Sociology	SOCIOLOGY		Minor
+STAT	Statistics and Data Science	DATA SCIENCE AND APPLIED STATISTICS	MS - Master of Science	Master of Science
+STAT	Statistics and Data Science	BIOSTATISTICS	PHD - Doctor of Philosophy	Doctor of Philosophy
+STAT	Statistics and Data Science	DATA SCIENCE	MSDS - Master of Science in Data Science	Master of Science in Data Science
+STAT	Statistics and Data Science	DECISION ANALYTICS	GRCE - Graduate Certificate	Graduate Certificate
+STAT	Statistics and Data Science	DATA SCIENCE	GRCE - Graduate Certificate	Graduate Certificate
+STAT	Statistics and Data Science	MACHINE LEARNING	GRCE - Graduate Certificate	Graduate Certificate
+STAT	Statistics and Data Science	DATA SCIENCE - ACCELERATED PATHWAY	BS - Bachelor of Science	Bachelor of Science
+STAT	Statistics and Data Science	DATA SCIENCE	BS - Bachelor of Science	Bachelor of Science
+STAT	Statistics and Data Science	DATA SCIENCE		Minor
+STAT	Statistics and Data Science	DATA SCIENCE	PHD - Doctor of Philosophy	Doctor of Philosophy
+STAT	Statistics and Data Science	STATISTICAL SCIENCE	BS - Bachelor of Science	Bachelor of Science
+STAT	Statistics and Data Science	STATISTICAL SCIENCE		Minor
+STAT	Statistics and Data Science	STATISTICAL SCIENCE	MS - Master of Science	Master of Science
+STAT	Statistics and Data Science	STATISTICAL SCIENCE	PHD - Doctor of Philosophy	Doctor of Philosophy
+STAT	Statistics and Data Science	STATISTICAL SCIENCE - ACCELERATED PATHWAY	BS - Bachelor of Science	Bachelor of Science
+STRA	Strategy & Entrepreneurship	ENTREPRENEURSHIP	GRCE - Graduate Certificate	Graduate Certificate
+STRA	Strategy & Entrepreneurship	STRATEGY AND ENTREPRENEURSHIP		Minor
+STRA	Strategy & Entrepreneurship	STRATEGY	GRCE - Graduate Certificate	Graduate Certificate
+SPLY CHAIN	Supply Chain	SUPPLY CHAIN AND OPERATIONS MANAGEMENT	GRCE - Graduate Certificate	Graduate Certificate
+SPLY CHAIN	Supply Chain	SUPPLYCHAIN AND OPERATIONS MANAGEMENT		Minor
+EDU	Teaching and Learning	EDUCATION	MED - Master of Education	Master of Education
+EDU	Teaching and Learning	EDUCATION PREPARATION BILINGUAL		Educator Prep - Graduate
+EDU	Teaching and Learning	EDUCATIONAL STUDIES	BS - Bachelor of Science	Bachelor of Science
+EDU	Teaching and Learning	EDUCATIONAL STUDIES		Minor
+EDU	Teaching and Learning	THE LEARNING SCIENCES	MS - Master of Science	Master of Science
+EDU	Teaching and Learning	LEARNING THERAPY ADVANCED STUDIES		Educator Prep - Graduate
+EDU	Teaching and Learning	TEACHING READING	GRCE - Graduate Certificate	Graduate Certificate
+THEA	Theatre	THEATRE	BFA - Bachelor of Fine Arts	Bachelor of Fine Arts
+THEA	Theatre	THEATRE	MFA - Master of Fine Arts	Master of Fine Arts
+WGST	Women's & Gender Studies	INDIVIDUALIZED STUDIES IN LIBERAL ARTS	BA - Bachelor of Arts	Bachelor of Arts
+WGST	Women's & Gender Studies	WOMEN'S & GENDER STUDIES		Minor
+WGST	Women's & Gender Studies	WOMEN'S & GENDER STUD	CWS - Certificate in Women's and Gender Studies	Certificate in Women's and Gender Studies
+FORLANG	World Languages and Literatures	ARABIC		Minor
+FORLANG	World Languages and Literatures	CHINESE		Minor
+FORLANG	World Languages and Literatures	WORLD LANGUAGES: ARABIC	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	WORLD LANGUAGES: CHINESE	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	WORLD LANGUAGES: FRENCH	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	WORLD LANGUAGES: GERMAN	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	WORLD LANGUAGES: ITALIAN	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	WORLD LANGUAGES: RUSSIAN	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	WORLD LANGUAGES: SPANISH	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	FRENCH	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	FRENCH		Minor
+FORLANG	World Languages and Literatures	FRENCH STUDIES	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	GERMAN		Minor
+FORLANG	World Languages and Literatures	INTERNATIONAL FILM STUDIES		Minor
+FORLANG	World Languages and Literatures	ITALIAN		Minor
+FORLANG	World Languages and Literatures	ITALIAN AREA STUDIES		Minor
+FORLANG	World Languages and Literatures	JAPANESE		Minor
+FORLANG	World Languages and Literatures	LATIN		Minor
+FORLANG	World Languages and Literatures	RUSSIAN AREA STUDIES		Minor
+FORLANG	World Languages and Literatures	SPANISH	BA - Bachelor of Arts	Bachelor of Arts
+FORLANG	World Languages and Literatures	SPANISH		Minor

@@ -234,8 +234,14 @@ def main():
     check("retrieval finds the consideration-method guide for 'How am I considered?'",
           any(x["doc"] == "How you are considered" for x in p))
     importer.run_import((ROOT / "data" / "sample_catalog.csv").read_text(), dataset="sample")
-    rows = assistant.matching_listings(repo.filter_levels("Graduate", "Masters"), sch["COX"], prg["MSBA"], "Incoming")
-    check("assistant matching uses the same SQL filters", by_title(rows, "MSBA Incoming Merit Award") is not None)
+    from pony import academic, profile as shared_profile
+    academic.ensure_loaded()
+    msba_id = academic.search("MSBA", "Master's", sch["COX"])[0]["id"]
+    m = shared_profile.to_match(dict(shared_profile.BLANK, programs=[msba_id], interests=[], stage="Master's",
+                                     status="Incoming"))
+    rows, _ = assistant.matching_listings(m)
+    check("assistant matching uses the same rules as Match Me (shared profile)",
+          by_title(rows, "MSBA Incoming Merit Award") is not None)
     profile = assistant.describe_choices("Graduate", "Masters", "Cox School of Business",
                                          "Master of Science in Business Analytics (MSBA)", "Incoming student")
     text, reason = assistant.explain(profile, "What do I do next?", p, rows)

@@ -21,11 +21,17 @@ GROUPS = {
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
+# Same population as the student pages (repo.search_catalog): listings hidden from students in the
+# funding review (jobs without a named stipend or tuition benefit) are left out of every chart.
+SHOWN_ONLY = ("\n   AND NOT EXISTS (SELECT 1 FROM listing_details ld_hidden"
+              " WHERE ld_hidden.scholarship_id = s.scholarship_id AND ld_hidden.shown_to_students = 0)")
+
+
 def _condition(group):
     codes = GROUPS[group]
     if not codes:
-        return "", []
-    return q.INSIGHTS_LEVEL_CONDITION.format(placeholders=q.placeholders(len(codes))), list(codes)
+        return SHOWN_ONLY, []
+    return SHOWN_ONLY + q.INSIGHTS_LEVEL_CONDITION.format(placeholders=q.placeholders(len(codes))), list(codes)
 
 
 def sql_for(template, group):

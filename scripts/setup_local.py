@@ -185,6 +185,8 @@ def main():
     root_login = {"user": root_user, "password": root_pw}
     for f in ("schema.sql", "reference_data.sql", "insights.sql"):
         db.run_sql_file(ROOT / "sql" / f, **root_login)
+    from pony import academic
+    academic.ensure_loaded()   # shared SMU program catalog (sql/academic_catalog.sql)
     with conn.cursor() as cur:   # read-only login for Ask the Catalog: public catalog tables only
         for h in ("localhost", "127.0.0.1", "::1"):
             cur.execute(f"GRANT SELECT ({READER_COLUMNS}) ON `{db_name}`.`scholarships` TO '{app_user}_ro'@'{h}'")

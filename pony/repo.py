@@ -70,7 +70,22 @@ def attach_criteria(rows):
     for c in db.fetch_all(q.CRITERIA_FOR_LISTINGS.format(placeholders=q.placeholders(len(ids))), ids):
         by_id[c["scholarship_id"]]["criteria"][c["criterion_type"]].append(
             {"description": c["description"], "min_gpa": c["min_gpa"]})
+    conds = listing_conditions()
+    for r in rows:
+        c = conds.get(r.get("source_key") or "")
+        r["decisive_condition"] = c["decisive_condition"] if c else None
+        r["condition_gate"] = int(c["condition_gate"]) if c else 0
+        r["missing_fact"] = c["missing_fact"] if c else None
     return rows
+
+
+def listing_conditions():
+    """source_key -> the one decisive condition shown under a listing's name (listing_conditions table)."""
+    try:
+        return {c["source_key"]: c for c in db.fetch_all(
+            "SELECT source_key, decisive_condition, condition_gate, missing_fact FROM listing_conditions")}
+    except Exception:       # table not created yet on an old database
+        return {}
 
 
 def _ids(value):

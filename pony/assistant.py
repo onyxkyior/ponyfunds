@@ -142,10 +142,13 @@ def describe_choices(year, degree, school_name, program_name, status_label):
     return ", ".join(parts)
 
 
-def matching_listings(levels, school_id=None, program_id=None, student_status=None, limit=6):
-    rows = repo.search_catalog(levels=levels, school_id=school_id, program_id=program_id,
-                               student_status=student_status)
-    return rows[:limit]
+def matching_listings(m, limit=8):
+    """The listings for a shared-profile match (pony/profile.to_match): every group except known
+    exclusions, in the same order Find funding for me shows them, so both screens agree."""
+    from . import matching
+    res = matching.classify(m)
+    rows = [r for g in matching.GROUPS if g != matching.EXCLUDED for r in res[g]]
+    return rows[:limit], res
 
 
 def _criteria_words(r, ctype):
@@ -169,8 +172,17 @@ def _listing_context(rows):
             how += f" (triggered by {r['admission_trigger'] or 'not confirmed'})"
         elif how == "Department nomination":
             how += f" (nominated by {r['nominator'] or 'not confirmed'})"
+        grp = ""
+        if r.get("_group"):
+            grp = f" | Pony Funds group for this student: {r['_group']}"
+            if r.get("_conditions"):
+                grp += f" (condition: {'; '.join(r['_conditions'])})"
+            if r.get("_missing"):
+                grp += f" (missing answer: {' and '.join(r['_missing'])})"
+        elif r.get("decisive_condition"):
+            grp = f" | decisive condition: {r['decisive_condition']}"
         lines.append(
-            f"[L{i}] {r['title']}{sample} | provider: {r['provider']} | class years: {r['levels']} | "
+            f"[L{i}] {r['title']}{sample}{grp} | provider: {r['provider']} | class years: {r['levels']} | "
             f"schools: {r['eligible_schools'] or 'all SMU schools'} | programs: {r['eligible_programs'] or 'any'} | "
             f"students: {r['student_status']} | amount: {award} | deadline: {dl} | considered by: {how} | "
             f"eligibility requirements: {_criteria_words(r, 'Eligibility')} | "
@@ -202,6 +214,11 @@ Rules:
   it helps with tuition only as the listing states it; "Not stated" is not a yes.
 - Give the official source link for each listing you mention when the listing has one.
 - Never estimate chances or probability of receiving an award.
+- Each listing may carry its Pony Funds group for this student. Keep the groups apart: "Made for your
+  program", "For your school" and "Open to all SMU students" fit every rule we can check; "Conditional"
+  depends on the condition named (say that condition first, e.g. "Requires participation in SMU-in-Japan");
+  "Needs an answer from you" depends on the missing answer named (ask for it). A school-wide listing alone
+  does not prove eligibility, and a listing open to any program is not "made for" the student's program.
 - If listings are marked FICTIONAL SAMPLE LISTING, say once that they are sample listings for a demo.
 - Cite where each fact comes from: [L1], [L2] for listings and [G1], [G2] for guide passages, using the
   labels in the user message. Never cite anything that is not in the user message.

@@ -85,6 +85,8 @@ def _first_run():
     skipped = 0
     for f in ("schema.sql", "reference_data.sql", "insights.sql"):
         skipped += db.run_sql_file(ROOT / "sql" / f, skip_blocked_triggers=True)
+    from . import academic
+    academic.ensure_loaded()   # shared SMU program catalog
     hashed = stauth.Hasher.hash(password)
     loaded = demo_data.load_demo_catalog()
     with db.transaction() as c, c.cursor() as cur:

@@ -297,19 +297,26 @@ inj = smart_search.answer("'; DROP TABLE scholarships; --", use_llm=False, lk=lk
 check("Search: SQL-looking input is just text (table still there, parameterized SQL)",
       db.fetch_one("SELECT COUNT(*) n FROM scholarships")["n"] == N_ALL and "DROP" not in inj["sql"])
 
-# ---- 9. Match Me ----
-prof = {"level": "Masters", "status": "Incoming", "school_id": sch["COX"],
-        "program_id": next(p["program_id"] for p in repo.programs() if p["program_code"] == "MSBA"),
-        "gpa": 3.4, "interests": []}
-m = matching.match(prof)
-check("Match Me: the four groups cover every open listing exactly once",
-      sum(len(v) for v in m.values()) == len(open_rows))
-top = m["Confirmed match"] + m["Possible match"]
-check("Match Me: MSBA applicant's top match is the MSBA award",
-      top and sorted(top, key=lambda r: -r["_points"])[0]["title"] == "MSBA Incoming Merit Award",
-      [r["title"] for r in top[:3]])
-check("Match Me: every 'Not a fit' listing shows at least one ❌ reason",
-      all(any(res == matching.NO for res, _ in r["_reasons"]) for r in m["Not a fit"]))
+from pony import profile  # noqa: E402
+# ---- 9. Match Me (shared profile -> six groups) ----
+msba_prog = db.fetch_one("SELECT academic_program_id AS id FROM academic_programs WHERE credential_code = 'MSBA' "
+                         "AND offering_type = 'major'")["id"]
+pf = dict(profile.BLANK, programs=[msba_prog], interests=[], stage="Master's", status="Incoming", gpa_on=True, gpa=3.4)
+mm = profile.to_match(pf)
+m = matching.classify(mm)
+check("Match Me: the six groups cover every current listing exactly once",
+      sum(len(v) for v in m.values()) == len(open_rows) and len(matching.ids(m, matching.GROUPS)) == len(open_rows))
+check("Match Me: the MSBA program from the shared catalog bridges to the funding rules (school Cox)",
+      sch["COX"] in mm["school_ids"] and mm["program_ids"])
+check("Match Me: MSBA applicant's 'made for your program' group starts with the MSBA award",
+      m[matching.PROGRAM] and m[matching.PROGRAM][0]["title"] == "MSBA Incoming Merit Award",
+      [r["title"] for r in m[matching.PROGRAM][:3]])
+check("Match Me: every 'Not for you' listing shows at least one ❌ reason",
+      all(any(res == matching.NO for res, _ in r["_reasons"]) for r in m[matching.EXCLUDED]))
+blank_m = matching.classify(profile.to_match(dict(profile.BLANK, programs=[], interests=[])))
+check("Match Me: a blank guest gets no 'Not for you' and no GPA rule applied",
+      not blank_m[matching.EXCLUDED] and not any("yours is" in t for g in matching.GROUPS
+                                                 for r in blank_m[g] for _, t in r["_reasons"]))
 
 # ---- 10. Ask the Catalog without a key, and the read-only run ----
 for ex in sql_chat.EXAMPLE_QUESTIONS:

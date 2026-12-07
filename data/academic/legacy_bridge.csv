@@ -1,0 +1,112 @@
+program_key,legacy_code
+accounting|BBA|major,COX:BBA
+general business|BBA|major,COX:BBA
+finance|BBA|major,COX:BBA
+business analytics and supply chain management|BBA|major,COX:BBA
+management|BBA|major,COX:BBA
+marketing|BBA|major,COX:BBA
+real estate|BBA|major,COX:BBA
+business analytics|MSBA|major,COX:MSBA
+finance|MSF|major,COX:MSF
+accounting|MSA|major,COX:MSA
+business administration|MBA|major,COX:MBA
+management|MSMGT|major,COX:MSM
+statistical science|MS|major,DEDMAN:MS-STAT
+economics|PHD|major,DEDMAN:PHD-ECON
+statistical science|PHD|major,DEDMAN:PHD-STAT
+law|JD|major,LAW:JD
+law|LLM|major,LAW:LLM
+law|SJD|major,LAW:SJD
+taxation|LLM|major,LAW:LLM-TAX
+computer science|BS|major,LYLE:BS-CS
+computer science|MS|major,LYLE:MS-CS
+computer science|PHD|major,LYLE:PHD-CS
+theology|MDV|major,PERKINS:MDIV
+theology|MTS|major,PERKINS:MTS
+theology|DMN|major,PERKINS:DMIN
+sacred music|MSS|major,PERKINS:MSM
+sport management|BS|major,SIMMONS:BS-SPRT
+educational studies|BS|major,SIMMONS:BS-EDST
+economics|BA|major,DEDMAN:BA-ECON
+biological sciences|BS|major,DEDMAN:BS-BIOL
+chemistry|BS|major,DEDMAN:BS-CHEM
+mathematics|BS|major,DEDMAN:BS-MATH
+psychology|BA|major,DEDMAN:BA-PSYC
+political science|BA|major,DEDMAN:BA-PLSC
+english|BA|major,DEDMAN:BA-ENGL
+chemistry|PHD|major,DEDMAN:PHD-CHEM
+molecular and cell biology|PHD|major,DEDMAN:PHD-BIOL
+computational and applied mathematics|PHD|major,DEDMAN:PHD-MATH
+mechanical engineering|BSM|major,LYLE:BS-ME
+electrical and computer engineering|BSECE|major,LYLE:BS-EE
+civil engineering|BSV|major,LYLE:BS-CE
+engineering management|MEM|major,LYLE:MS-EM
+mechanical engineering|MSM|major,LYLE:MS-ME
+mechanical engineering|PHD|major,LYLE:PHD-ME
+electrical engineering|PHD|major,LYLE:PHD-EE
+journalism|BA|major,MEADOWS:BA-JOUR
+film & media arts|BA|major,MEADOWS:BA-FILM
+education|MED|major,SIMMONS:MED
+counseling|MSCNS|major,SIMMONS:MS-COUN
+liberal studies|MLS|major,SIMMONS:MLS
+education|PHD|major,SIMMONS:PHD-EDUC
+art|BFA|major,MEADOWS:BFA
+art|MFA|major,MEADOWS:MFA
+dance performance|BFA|major,MEADOWS:BFA
+film & media arts|BFA|major,MEADOWS:BFA
+digital game development art creation|MIT|major,GUILDHALL:MIT
+digital game development level design|MIT|major,GUILDHALL:MIT
+digital game development production|MIT|major,GUILDHALL:MIT
+digital game development software development|MIT|major,GUILDHALL:MIT
+chamber music|MM|major,MEADOWS:MM
+musicology|MM|major,MEADOWS:MM
+music theory|MM|major,MEADOWS:MM
+music therapy|BM|major,MEADOWS:BM
+piano performance and pedagogy|MM|major,MEADOWS:MM
+theory pedagogy|MM|major,MEADOWS:MM
+music composition|BM|major,MEADOWS:BM
+music composition|MM|major,MEADOWS:MM
+bassoon performance|BM|major,MEADOWS:BM
+cello performance|BM|major,MEADOWS:BM
+clarinet performance|BM|major,MEADOWS:BM
+double bass performance|BM|major,MEADOWS:BM
+flute performance|BM|major,MEADOWS:BM
+french horn performance|BM|major,MEADOWS:BM
+guitar performance|BM|major,MEADOWS:BM
+harp performance|BM|major,MEADOWS:BM
+oboe performance|BM|major,MEADOWS:BM
+organ performance|BM|major,MEADOWS:BM
+percussion performance|BM|major,MEADOWS:BM
+piano performance|BM|major,MEADOWS:BM
+saxophone performance|BM|major,MEADOWS:BM
+trombone performance|BM|major,MEADOWS:BM
+trumpet performance|BM|major,MEADOWS:BM
+tuba performance|BM|major,MEADOWS:BM
+violin performance|BM|major,MEADOWS:BM
+viola performance|BM|major,MEADOWS:BM
+voice performance|BM|major,MEADOWS:BM
+euphonium performance|BM|major,MEADOWS:BM
+bassoon performance|MM|major,MEADOWS:MM
+cello performance|MM|major,MEADOWS:MM
+clarinet performance|MM|major,MEADOWS:MM
+double bass performance|MM|major,MEADOWS:MM
+flute performance|MM|major,MEADOWS:MM
+french horn performance|MM|major,MEADOWS:MM
+guitar performance|MM|major,MEADOWS:MM
+harp performance|MM|major,MEADOWS:MM
+harpsichord performance|MM|major,MEADOWS:MM
+oboe performance|MM|major,MEADOWS:MM
+organ performance|MM|major,MEADOWS:MM
+percussion performance|MM|major,MEADOWS:MM
+piano performance|MM|major,MEADOWS:MM
+saxophone performance|MM|major,MEADOWS:MM
+trombone performance|MM|major,MEADOWS:MM
+trumpet performance|MM|major,MEADOWS:MM
+tuba performance|MM|major,MEADOWS:MM
+violin performance|MM|major,MEADOWS:MM
+viola performance|MM|major,MEADOWS:MM
+voice performance|MM|major,MEADOWS:MM
+choral conducting|MM|major,MEADOWS:MM
+instrumental conducting|MM|major,MEADOWS:MM
+theatre|BFA|major,MEADOWS:BFA
+theatre|MFA|major,MEADOWS:MFA

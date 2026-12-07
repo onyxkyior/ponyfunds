@@ -197,6 +197,13 @@ def profile_summary(p):
 # ---------------------------------------------------------------------------
 def reasons(r, f, prof=None):
     out = []
+    if r.get("_group"):
+        g = r["_group"]
+        if g == "Conditional" and r.get("_conditions"):
+            return [f"conditional: {r['_conditions'][0]}"]
+        if g == "Needs an answer from you" and r.get("_missing"):
+            return [f"depends on {' and '.join(r['_missing'])}, which you haven't told me"]
+        out.append(g.lower() if g != "Open to all SMU students" else "open to all SMU students")
     levels = (r.get("levels") or "")
     if f.get("level_group") == "Graduate" and "Graduate" in levels:
         out.append("open to graduate students")
@@ -220,9 +227,10 @@ def _order(rows):
 
 
 def find_matches(filters, lk):
-    res = smart_search.search(filters, lk)
-    rows = res["rows"] if filters.get("sort") else _order(res["rows"])
-    return rows, res
+    """Same rules and same population as Find funding for me (pony/matching.classify), so one profile
+    gets the same opportunity IDs in the chat as on that page. Known exclusions are left out."""
+    res = smart_search.profile_search(filters, lk)
+    return res["rows"], res
 
 
 # ---------------------------------------------------------------------------
@@ -259,7 +267,7 @@ def _line(i, r, f, prof):
     why = reasons(r, f, prof)
     amount = f"${float(r['award_amount']):,.0f}" if r.get("award_amount") is not None else "amount not published"
     return (f"{i}. {name}: **{status}**, {amount}."
-            + (f" May fit because it is {', '.join(why)}." if why else ""))
+            + (f" Why: {'; '.join(why)}." if why else ""))
 
 
 def _guide_line(p):
@@ -274,11 +282,14 @@ def _template_reply(intro, rows, f, prof, passages, total, guide_first=False):
         passages = []
     if rows:
         order = "biggest amounts first" if (f or {}).get("sort") == "amount" else (
-            "soonest deadlines first" if (f or {}).get("sort") == "deadline" else "accepting applications first")
-        parts.append(f"I found **{total}** opportunit{'ies' if total != 1 else 'y'} that may fit, {order}:")
+            "soonest deadlines first" if (f or {}).get("sort") == "deadline" else "best fit first, then accepting applications")
+        from collections import Counter
+        by = Counter(r.get("_group") for r in rows if r.get("_group"))
+        split = (" (" + ", ".join(f"{n} {g.lower()}" for g, n in by.items()) + ")") if by else ""
+        parts.append(f"I found **{total}** opportunit{'ies' if total != 1 else 'y'} that may fit{split}, {order}:")
         parts.append("\n".join(_line(i, r, f, prof) for i, r in enumerate(rows[:5], start=1)))
         if total > 5:
-            parts.append(f"The other {total - 5} are in the Scholarship Explorer.")
+            parts.append(f"The other {total - 5} are on Find funding for me, with the same groups.")
     elif total == 0 and f is not None:
         parts.append("Nothing in the catalog matches all of that. Try fewer details, or browse the Scholarship Explorer.")
     if passages:
@@ -345,7 +356,8 @@ def reply(message, state, resume=None, lk=None):
     parsed = smart_search.parse(message, lk)[0] if message else smart_search.empty_filters()
     refines = base is not None and parsed != smart_search.empty_filters() and any(
         parsed[k] for k in ("open_only", "tuition", "sort", "due_within_days", "types", "methods", "gpa"))
-    wants_search = bool(SEARCH_HINTS.search(message)) or bool(resume) or refines
+    wants_search = (bool(SEARCH_HINTS.search(message)) or bool(resume) or refines
+                    or bool(parsed.get("catalog_programs")))
     is_how = bool(HOW_HINTS.search(message)) and not resume
     rows, total, f = [], 0, None
     if wants_search and not (is_how and not re.search(r"fund|scholar|award|open|apply for|can i", message, re.I)):

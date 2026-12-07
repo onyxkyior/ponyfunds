@@ -26,8 +26,14 @@ def _ask(text, resume):
     if resume:
         shown = f"📎 {resume[0]}" + (f"\n\n{text}" if text else "")
     msgs.append({"role": "user", "text": shown})
+    from . import profile
+    if not state.get("filters") and profile.describe() != "Nothing answered yet":
+        state["filters"] = profile.to_filters()      # start from the answers given on the other pages
     with st.spinner("Reading and searching..." if resume else "Searching..."):
         out = pony_chat.reply(text, state, resume=resume)
+    if state.get("filters") and profile.describe() == "Nothing answered yet":
+        p = profile.from_filters(state["filters"])   # a resume or a first message fills a blank profile
+        profile.update(**{k: p[k] for k in ("stage", "programs", "school_id", "status", "gpa_on", "gpa")})
     msgs.append({"role": "assistant", "text": out["text"], "source": out["source"]})
     st.session_state["askpony_msgs"] = msgs[-16:]
 

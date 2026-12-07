@@ -1,0 +1,2560 @@
+{
+  "purpose": "SMU academic reference data for Pony Funds. Funding eligibility must be evaluated separately.",
+  "sources": {
+    "directory": "https://www.smu.edu/academics/degrees-and-programs",
+    "graduate": "https://www.smu.edu/moody/prospective-students/degrees-offered",
+    "departments": "https://catalog.smu.edu/departments",
+    "authority": "https://catalog.smu.edu/",
+    "cox": "https://www.smu.edu/cox/business-degrees/masters-programs",
+    "premajor": "https://www.smu.edu/provost/saes/academic-support/university-advising-center/frequently-asked-questions/majors-minors-faq"
+  },
+  "notes": "Each array retains its source's naming. Reconcile overlapping directories and cross-school ownership with the registrar before import. Some entries are minors, certificates or tracks. Blank ownership is unverified. Departments are registrar index entries, including administrative and interdisciplinary units.",
+  "registrar_department_index": [
+    "Accounting",
+    "Advertising",
+    "Air Force ROTC",
+    "Anthropology",
+    "Applied Physiology & Sport Management",
+    "Army ROTC",
+    "Art",
+    "Art History",
+    "Arts Management and Arts Entrepreneurship",
+    "Biological Sciences",
+    "Business Administration & Business Leadership",
+    "Center of Creative Computation",
+    "Chemistry",
+    "Civil and Environmental Engineering",
+    "Classical Studies",
+    "Computer Science",
+    "Corporate Communication & Public Affairs",
+    "Counseling",
+    "Dance",
+    "Data Engineering",
+    "Dedman Interdisciplinary",
+    "Dedman Law School",
+    "Design and Innovation",
+    "Dispute Resolution",
+    "Earth Sciences",
+    "Economics",
+    "Education Policy & Leadership",
+    "Electrical and Computer Engineering",
+    "Engineering - Multidisciplinary Studies",
+    "English",
+    "English as a Second Language",
+    "Ethnic Studies",
+    "Film and Media Arts",
+    "Finance",
+    "General Education",
+    "Hart eCenter - Guildhall",
+    "History",
+    "Human Rights Program",
+    "Information Technology & Operations Management",
+    "International Studies",
+    "Journalism",
+    "Liberal Studies",
+    "Lyle Engineering - Applied Science",
+    "Management, Strategy, and Entrepreneurship",
+    "Marketing",
+    "Mathematics",
+    "Meadows Division of Design",
+    "Meadows School of the Arts",
+    "Mechanical Engineering",
+    "Medieval Studies",
+    "Moody School of Graduate and Advanced Studies",
+    "Music",
+    "Music Composition",
+    "Music Performance",
+    "Operations Research and Engineering Management",
+    "Perkins School of Theology",
+    "Philosophy",
+    "Physics",
+    "Political Science",
+    "Psychology",
+    "Real Estate, Risk Management & Business Law",
+    "Religious Studies",
+    "Sociology",
+    "Statistics and Data Science",
+    "Strategy & Entrepreneurship",
+    "Supply Chain",
+    "Teaching and Learning",
+    "Theatre",
+    "Women's & Gender Studies",
+    "World Languages and Literatures",
+    "Writing and Reasoning"
+  ],
+  "university_directory": [
+    {
+      "program": "Accounting",
+      "credential": "BBA"
+    },
+    {
+      "program": "Accounting",
+      "credential": "Minor"
+    },
+    {
+      "program": "Accounting",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Accounting",
+      "credential": "MSA"
+    },
+    {
+      "program": "Advertising",
+      "credential": "BA"
+    },
+    {
+      "program": "Advertising",
+      "credential": "Minor"
+    },
+    {
+      "program": "Advertising",
+      "credential": "MA"
+    },
+    {
+      "program": "Africa/Middle East Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "African/African-American Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "African/African-American Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Anthropology",
+      "credential": "BA"
+    },
+    {
+      "program": "Anthropology",
+      "credential": "BS"
+    },
+    {
+      "program": "Anthropology",
+      "credential": "Minor"
+    },
+    {
+      "program": "Anthropology",
+      "credential": "MA"
+    },
+    {
+      "program": "Anthropology",
+      "credential": "PHD"
+    },
+    {
+      "program": "Applied Economics",
+      "credential": "MA"
+    },
+    {
+      "program": "Applied Economics and Predictive Analytics",
+      "credential": "MSAEPA"
+    },
+    {
+      "program": "Applied Geophysics",
+      "credential": "MS"
+    },
+    {
+      "program": "Applied Physiology and Health Management",
+      "credential": "BS"
+    },
+    {
+      "program": "Applied Physiology and Health Management",
+      "credential": "Minor"
+    },
+    {
+      "program": "Arabic",
+      "credential": "BA"
+    },
+    {
+      "program": "Arabic",
+      "credential": "Minor"
+    },
+    {
+      "program": "Art",
+      "credential": "BA"
+    },
+    {
+      "program": "Art",
+      "credential": "BFA"
+    },
+    {
+      "program": "Art",
+      "credential": "Minor"
+    },
+    {
+      "program": "Art",
+      "credential": "MFA"
+    },
+    {
+      "program": "Art History",
+      "credential": "BA"
+    },
+    {
+      "program": "Art History",
+      "credential": "Minor"
+    },
+    {
+      "program": "Art History",
+      "credential": "MA"
+    },
+    {
+      "program": "Art History",
+      "credential": "PHD"
+    },
+    {
+      "program": "Artificial Intelligence for Business",
+      "credential": "MS"
+    },
+    {
+      "program": "Artificial Intelligence for Leaders",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Arts Management",
+      "credential": "MA/MBA"
+    },
+    {
+      "program": "Asian Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Bassoon Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Bassoon Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Bassoon Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Bilingual Education",
+      "credential": "MBE"
+    },
+    {
+      "program": "Biochemistry",
+      "credential": "BS"
+    },
+    {
+      "program": "Biological Sciences",
+      "credential": "BA"
+    },
+    {
+      "program": "Biological Sciences",
+      "credential": "BS"
+    },
+    {
+      "program": "Biological Sciences",
+      "credential": "Minor"
+    },
+    {
+      "program": "Biomedical Instrumentation",
+      "credential": "MS"
+    },
+    {
+      "program": "Biophysics",
+      "credential": "BS"
+    },
+    {
+      "program": "Biostatistics",
+      "credential": "PHD"
+    },
+    {
+      "program": "Business",
+      "credential": "BBA"
+    },
+    {
+      "program": "Business",
+      "credential": "Minor"
+    },
+    {
+      "program": "Business Analytics",
+      "credential": "Minor"
+    },
+    {
+      "program": "Business Analytics",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Business Analytics",
+      "credential": "MSBA"
+    },
+    {
+      "program": "Business Analytics and Supply Chain Management",
+      "credential": "BBA"
+    },
+    {
+      "program": "Cello Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Cello Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Cello Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Chemistry",
+      "credential": "BA"
+    },
+    {
+      "program": "Chemistry",
+      "credential": "BS"
+    },
+    {
+      "program": "Chemistry",
+      "credential": "Minor"
+    },
+    {
+      "program": "Chemistry",
+      "credential": "MS"
+    },
+    {
+      "program": "Chemistry",
+      "credential": "PHD"
+    },
+    {
+      "program": "Chinese",
+      "credential": "BA"
+    },
+    {
+      "program": "Chinese",
+      "credential": "Minor"
+    },
+    {
+      "program": "Choral Conducting",
+      "credential": "MM"
+    },
+    {
+      "program": "Church Music",
+      "credential": "Minor"
+    },
+    {
+      "program": "Civil and Environmental Engineering",
+      "credential": "PHD"
+    },
+    {
+      "program": "Civil Engineering",
+      "credential": "BSCE"
+    },
+    {
+      "program": "Civil Engineering",
+      "credential": "Minor"
+    },
+    {
+      "program": "Civil Engineering",
+      "credential": "MSCE"
+    },
+    {
+      "program": "Clarinet Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Clarinet Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Clarinet Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Classical Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Cloud Engineering",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Cognitive Science",
+      "credential": "Minor"
+    },
+    {
+      "program": "Commercial Diplomacy",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Communication Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "Comparative and International Law",
+      "credential": "LLM"
+    },
+    {
+      "program": "Computational and Applied Mathematics",
+      "credential": "MS"
+    },
+    {
+      "program": "Computational and Applied Mathematics",
+      "credential": "PHD"
+    },
+    {
+      "program": "Computer Engineering",
+      "credential": "Minor"
+    },
+    {
+      "program": "Computer Engineering",
+      "credential": "MS"
+    },
+    {
+      "program": "Computer Engineering",
+      "credential": "PHD"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "BA"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "BS"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "Minor"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "MS"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "DE"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "PHD"
+    },
+    {
+      "program": "Corporate Communication and Public Affairs",
+      "credential": "BA"
+    },
+    {
+      "program": "Corporate Communication and Public Affairs",
+      "credential": "Minor"
+    },
+    {
+      "program": "Corporate Finance",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Corporate Governance & Board Leadership",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Counseling",
+      "credential": "MSCNS"
+    },
+    {
+      "program": "Creative Computing",
+      "credential": "BA"
+    },
+    {
+      "program": "Creative Computing",
+      "credential": "Minor"
+    },
+    {
+      "program": "Creative Technology",
+      "credential": "MA"
+    },
+    {
+      "program": "Customer Engagement",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Cybersecurity",
+      "credential": "MS"
+    },
+    {
+      "program": "Dance Performance",
+      "credential": "BFA"
+    },
+    {
+      "program": "Dance Performance",
+      "credential": "Minor"
+    },
+    {
+      "program": "Data Center Systems Engineering",
+      "credential": "MS"
+    },
+    {
+      "program": "Data Engineering",
+      "credential": "MSDE"
+    },
+    {
+      "program": "Data Science",
+      "credential": "BS"
+    },
+    {
+      "program": "Data Science",
+      "credential": "Minor"
+    },
+    {
+      "program": "Data Science",
+      "credential": "MSDS"
+    },
+    {
+      "program": "Data Science",
+      "credential": "PHD"
+    },
+    {
+      "program": "Data Science and Applied Statistics",
+      "credential": "MS"
+    },
+    {
+      "program": "Design and Innovation",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Design and Innovation",
+      "credential": "MA"
+    },
+    {
+      "program": "Development Operations",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Digital Game Development",
+      "credential": "MIT"
+    },
+    {
+      "program": "Digital Twin Technology",
+      "credential": "MS"
+    },
+    {
+      "program": "Dispute Resolution",
+      "credential": "MADR"
+    },
+    {
+      "program": "Diversity and Inclusion",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Double Bass Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Double Bass Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Double Bass Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Earth Sciences",
+      "credential": "BA"
+    },
+    {
+      "program": "Earth Sciences",
+      "credential": "BS"
+    },
+    {
+      "program": "Earth Sciences",
+      "credential": "Minor"
+    },
+    {
+      "program": "Earth Sciences",
+      "credential": "MS"
+    },
+    {
+      "program": "Economics",
+      "credential": "BA"
+    },
+    {
+      "program": "Economics",
+      "credential": "BS"
+    },
+    {
+      "program": "Economics",
+      "credential": "Minor"
+    },
+    {
+      "program": "Economics",
+      "credential": "MA"
+    },
+    {
+      "program": "Economics",
+      "credential": "PHD"
+    },
+    {
+      "program": "Economics with Finance Applications",
+      "credential": "BSFA"
+    },
+    {
+      "program": "Economics with Management Information Applications",
+      "credential": "BSMIA"
+    },
+    {
+      "program": "Education",
+      "credential": "MED"
+    },
+    {
+      "program": "Education",
+      "credential": "PHD"
+    },
+    {
+      "program": "Educational Leadership, PK-12",
+      "credential": "MED"
+    },
+    {
+      "program": "Educational Leadership, PK-12",
+      "credential": "EDD"
+    },
+    {
+      "program": "Educational Studies",
+      "credential": "BS"
+    },
+    {
+      "program": "Educational Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Electrical and Computer Engineering",
+      "credential": "BSECE"
+    },
+    {
+      "program": "Electrical Engineering",
+      "credential": "Minor"
+    },
+    {
+      "program": "Electrical Engineering",
+      "credential": "MSEE"
+    },
+    {
+      "program": "Electrical Engineering",
+      "credential": "PHD"
+    },
+    {
+      "program": "Energy Finance",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Energy Management",
+      "credential": "MS"
+    },
+    {
+      "program": "Engineering Entrepreneurship",
+      "credential": "MSEN"
+    },
+    {
+      "program": "Engineering Management",
+      "credential": "MSEM"
+    },
+    {
+      "program": "Engineering Management",
+      "credential": "DE"
+    },
+    {
+      "program": "English",
+      "credential": "BA"
+    },
+    {
+      "program": "English",
+      "credential": "Minor"
+    },
+    {
+      "program": "English",
+      "credential": "PHD"
+    },
+    {
+      "program": "Entrepreneurship",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Environmental Anthropology",
+      "credential": "Minor"
+    },
+    {
+      "program": "Environmental Engineering",
+      "credential": "BS"
+    },
+    {
+      "program": "Environmental Engineering",
+      "credential": "Minor"
+    },
+    {
+      "program": "Environmental Engineering",
+      "credential": "MS"
+    },
+    {
+      "program": "Ethics",
+      "credential": "Minor"
+    },
+    {
+      "program": "Euphonium Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "European Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Fashion Media",
+      "credential": "BA"
+    },
+    {
+      "program": "Film and Media Arts",
+      "credential": "BA"
+    },
+    {
+      "program": "Film and Media Arts",
+      "credential": "BFA"
+    },
+    {
+      "program": "Finance",
+      "credential": "BBA"
+    },
+    {
+      "program": "Finance",
+      "credential": "Minor"
+    },
+    {
+      "program": "Finance",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Finance",
+      "credential": "MSF"
+    },
+    {
+      "program": "Flute Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Flute Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Flute Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "French",
+      "credential": "BA"
+    },
+    {
+      "program": "French",
+      "credential": "Minor"
+    },
+    {
+      "program": "French Horn Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "French Horn Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "French Horn Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "French Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "Game Development",
+      "credential": "BA"
+    },
+    {
+      "program": "Game Development",
+      "credential": "MIT"
+    },
+    {
+      "program": "General Business",
+      "credential": "BBA"
+    },
+    {
+      "program": "General Business",
+      "credential": "MBA"
+    },
+    {
+      "program": "Geology",
+      "credential": "MS"
+    },
+    {
+      "program": "Geology",
+      "credential": "PHD"
+    },
+    {
+      "program": "Geophysics",
+      "credential": "MS"
+    },
+    {
+      "program": "Geophysics",
+      "credential": "PHD"
+    },
+    {
+      "program": "German",
+      "credential": "BA"
+    },
+    {
+      "program": "German",
+      "credential": "Minor"
+    },
+    {
+      "program": "Global Development",
+      "credential": "Minor"
+    },
+    {
+      "program": "Graphic Design",
+      "credential": "Minor"
+    },
+    {
+      "program": "Guitar Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Guitar Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Guitar Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Harp Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Harp Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Harp Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Health and Society",
+      "credential": "BS"
+    },
+    {
+      "program": "Healthcare Administration",
+      "credential": "MHA"
+    },
+    {
+      "program": "Healthcare Collaboration and Conflict Engagement",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Health Promotion Management",
+      "credential": "MSHPM"
+    },
+    {
+      "program": "Health Sciences",
+      "credential": "Minor"
+    },
+    {
+      "program": "Higher Education",
+      "credential": "MED"
+    },
+    {
+      "program": "Higher Education",
+      "credential": "EDD"
+    },
+    {
+      "program": "History",
+      "credential": "BA"
+    },
+    {
+      "program": "History",
+      "credential": "Minor"
+    },
+    {
+      "program": "History",
+      "credential": "MA"
+    },
+    {
+      "program": "History",
+      "credential": "PHD"
+    },
+    {
+      "program": "Human Rights",
+      "credential": "BA"
+    },
+    {
+      "program": "Human Rights",
+      "credential": "Minor"
+    },
+    {
+      "program": "Individualized Studies in Liberal Arts",
+      "credential": "BA"
+    },
+    {
+      "program": "Instrumental Conducting",
+      "credential": "MM"
+    },
+    {
+      "program": "Integrated Circuit Design",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Interactive Technology",
+      "credential": "MIT"
+    },
+    {
+      "program": "Interdisciplinary Studies in the Arts",
+      "credential": "BA"
+    },
+    {
+      "program": "International Arts Management",
+      "credential": "MMIAM"
+    },
+    {
+      "program": "International Film Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "International Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "International Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Investments",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Italian",
+      "credential": "BA"
+    },
+    {
+      "program": "Italian",
+      "credential": "Minor"
+    },
+    {
+      "program": "Italian Area Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Japanese",
+      "credential": "Minor"
+    },
+    {
+      "program": "Jewish Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Journalism",
+      "credential": "BA"
+    },
+    {
+      "program": "Journalism",
+      "credential": "Minor"
+    },
+    {
+      "program": "Latin",
+      "credential": "Minor"
+    },
+    {
+      "program": "Latin American and Iberian Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Law",
+      "credential": "LLM"
+    },
+    {
+      "program": "Law",
+      "credential": "JD"
+    },
+    {
+      "program": "Law",
+      "credential": "SJD"
+    },
+    {
+      "program": "Law and Legal Reasoning",
+      "credential": "Minor"
+    },
+    {
+      "program": "Leadership and Management",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Legal Studies",
+      "credential": "MLST"
+    },
+    {
+      "program": "Liberal Studies",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Liberal Studies",
+      "credential": "MLS"
+    },
+    {
+      "program": "Liberal Studies",
+      "credential": "DLS"
+    },
+    {
+      "program": "Management",
+      "credential": "BBA"
+    },
+    {
+      "program": "Management",
+      "credential": "MSMGT"
+    },
+    {
+      "program": "Management Consulting",
+      "credential": "Minor"
+    },
+    {
+      "program": "Management Consulting",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Management Science",
+      "credential": "BS"
+    },
+    {
+      "program": "Manufacturing Leadership and Innovation",
+      "credential": "MS"
+    },
+    {
+      "program": "Marketing",
+      "credential": "BBA"
+    },
+    {
+      "program": "Marketing",
+      "credential": "Minor"
+    },
+    {
+      "program": "Marketing",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Markets and Culture",
+      "credential": "BA"
+    },
+    {
+      "program": "Mathematical economics",
+      "credential": "BS"
+    },
+    {
+      "program": "Mathematics",
+      "credential": "BA"
+    },
+    {
+      "program": "Mathematics",
+      "credential": "BS"
+    },
+    {
+      "program": "Mathematics",
+      "credential": "Minor"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "BSME"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "Minor"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "MSME"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "DEME"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "PHD"
+    },
+    {
+      "program": "Medical Anthropology",
+      "credential": "MA"
+    },
+    {
+      "program": "Medieval Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "Medieval Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Mexican-American Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "Mexican-American Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Molecular and Cell Biology",
+      "credential": "MA"
+    },
+    {
+      "program": "Molecular and Cell Biology",
+      "credential": "MS"
+    },
+    {
+      "program": "Molecular and Cell Biology",
+      "credential": "PHD"
+    },
+    {
+      "program": "Museums, Collections, and Cultural Heritage Management",
+      "credential": "Minor"
+    },
+    {
+      "program": "Music",
+      "credential": "BA"
+    },
+    {
+      "program": "Music",
+      "credential": "Minor"
+    },
+    {
+      "program": "Music Composition",
+      "credential": "BM"
+    },
+    {
+      "program": "Music Composition",
+      "credential": "MM"
+    },
+    {
+      "program": "Music Education",
+      "credential": "BM"
+    },
+    {
+      "program": "Music Education",
+      "credential": "MM"
+    },
+    {
+      "program": "Music Industry Practices",
+      "credential": "Minor"
+    },
+    {
+      "program": "Musicology",
+      "credential": "MM"
+    },
+    {
+      "program": "Music Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Music Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Music Theory Pedagogy",
+      "credential": "MM"
+    },
+    {
+      "program": "Music Therapy",
+      "credential": "BM"
+    },
+    {
+      "program": "Network Engineering",
+      "credential": "MS"
+    },
+    {
+      "program": "Neuroscience",
+      "credential": "Minor"
+    },
+    {
+      "program": "Nonprofit and Arts Leadership",
+      "credential": "Minor"
+    },
+    {
+      "program": "Oboe Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Oboe Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Oboe Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Operations Research",
+      "credential": "MS"
+    },
+    {
+      "program": "Operations Research",
+      "credential": "PHD"
+    },
+    {
+      "program": "Organizational Psychology",
+      "credential": "MS"
+    },
+    {
+      "program": "Organ Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Organ Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Organ Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Percussion Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Percussion Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Percussion Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Philosophy",
+      "credential": "BA"
+    },
+    {
+      "program": "Philosophy",
+      "credential": "Minor"
+    },
+    {
+      "program": "Photography",
+      "credential": "Minor"
+    },
+    {
+      "program": "Physics",
+      "credential": "BA"
+    },
+    {
+      "program": "Physics",
+      "credential": "BS"
+    },
+    {
+      "program": "Physics",
+      "credential": "Minor"
+    },
+    {
+      "program": "Physics",
+      "credential": "MS"
+    },
+    {
+      "program": "Physics",
+      "credential": "PHD"
+    },
+    {
+      "program": "Piano Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Piano Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Piano Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Piano Performance & Pedagogy",
+      "credential": "MM"
+    },
+    {
+      "program": "Political Science",
+      "credential": "BA"
+    },
+    {
+      "program": "Political Science",
+      "credential": "Minor"
+    },
+    {
+      "program": "Power Engineering",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Psychological Clinical Science",
+      "credential": "PHD"
+    },
+    {
+      "program": "Psychology",
+      "credential": "BA"
+    },
+    {
+      "program": "Psychology",
+      "credential": "BS"
+    },
+    {
+      "program": "Psychology",
+      "credential": "Minor"
+    },
+    {
+      "program": "Public Administration",
+      "credential": "MPA"
+    },
+    {
+      "program": "Public Policy",
+      "credential": "BA"
+    },
+    {
+      "program": "Public Policy",
+      "credential": "MPP"
+    },
+    {
+      "program": "Public Policy and International Affairs",
+      "credential": "Minor"
+    },
+    {
+      "program": "Public Relations and Strategic Communication",
+      "credential": "BA"
+    },
+    {
+      "program": "Quantitative Methods",
+      "credential": "Minor"
+    },
+    {
+      "program": "Quantum Engineering",
+      "credential": "MS"
+    },
+    {
+      "program": "Real Estate",
+      "credential": "BBA"
+    },
+    {
+      "program": "Real Estate",
+      "credential": "Minor"
+    },
+    {
+      "program": "Real Estate",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Real Estate",
+      "credential": "MSRE"
+    },
+    {
+      "program": "Religious Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "Religious Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Religious Studies",
+      "credential": "MA"
+    },
+    {
+      "program": "Religious Studies",
+      "credential": "PHD"
+    },
+    {
+      "program": "Russian Area Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "Sacred Music",
+      "credential": "MSM"
+    },
+    {
+      "program": "Sacred Music",
+      "credential": "DPM"
+    },
+    {
+      "program": "Saxophone Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Saxophone Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Saxophone Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Sociology",
+      "credential": "BA"
+    },
+    {
+      "program": "Sociology",
+      "credential": "Minor"
+    },
+    {
+      "program": "Software Engineering",
+      "credential": "MS"
+    },
+    {
+      "program": "Software Engineering",
+      "credential": "DE"
+    },
+    {
+      "program": "Songwriting",
+      "credential": "Minor"
+    },
+    {
+      "program": "Spanish",
+      "credential": "BA"
+    },
+    {
+      "program": "Spanish",
+      "credential": "Minor"
+    },
+    {
+      "program": "Sport Management",
+      "credential": "BS"
+    },
+    {
+      "program": "Sport Management",
+      "credential": "Minor"
+    },
+    {
+      "program": "Sport Management",
+      "credential": "MSSM"
+    },
+    {
+      "program": "Sport Performance Leadership",
+      "credential": "BS"
+    },
+    {
+      "program": "Sport Performance Leadership",
+      "credential": "Minor"
+    },
+    {
+      "program": "Statistical Science",
+      "credential": "BS"
+    },
+    {
+      "program": "Statistical Science",
+      "credential": "Minor"
+    },
+    {
+      "program": "Statistical Science",
+      "credential": "MS"
+    },
+    {
+      "program": "Statistical Science",
+      "credential": "PHD"
+    },
+    {
+      "program": "Strategic Advertising Specialist",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Strategy",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Supply Chain and Operations Management",
+      "credential": "Graduate Certificate"
+    },
+    {
+      "program": "Sustainability and Development",
+      "credential": "MA"
+    },
+    {
+      "program": "Systems Engineering",
+      "credential": "MS"
+    },
+    {
+      "program": "Taxation",
+      "credential": "LLM"
+    },
+    {
+      "program": "Theatre",
+      "credential": "BFA"
+    },
+    {
+      "program": "Theatre",
+      "credential": "MFA"
+    },
+    {
+      "program": "Theology",
+      "credential": "MAM"
+    },
+    {
+      "program": "Theology",
+      "credential": "MDIV"
+    },
+    {
+      "program": "Theology",
+      "credential": "MTS"
+    },
+    {
+      "program": "Theology",
+      "credential": "THM"
+    },
+    {
+      "program": "Theology",
+      "credential": "DMIN"
+    },
+    {
+      "program": "Theoretical and Computational Chemistry",
+      "credential": "PHD"
+    },
+    {
+      "program": "Theory Pedagogy",
+      "credential": "MM"
+    },
+    {
+      "program": "Trombone Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Trombone Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Trombone Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Trumpet Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Trumpet Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Trumpet Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Tuba Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Tuba Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Tuba Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Viola Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Viola Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Viola Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Violin Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Violin Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Violin Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "VLSI Design and Reliability",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Voice Performance",
+      "credential": "BM"
+    },
+    {
+      "program": "Voice Performance",
+      "credential": "Certificate"
+    },
+    {
+      "program": "Voice Performance",
+      "credential": "MM"
+    },
+    {
+      "program": "Women's and Gender Studies",
+      "credential": "BA"
+    },
+    {
+      "program": "Women's and Gender Studies",
+      "credential": "Minor"
+    },
+    {
+      "program": "World Languages",
+      "credential": "BA"
+    },
+    {
+      "program": "Writing Across the Arts",
+      "credential": "Minor"
+    }
+  ],
+  "graduate_directory": [
+    {
+      "program": "Accounting",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Accounting",
+      "credential": "MSA",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Advertising",
+      "credential": "MA",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Anthropology",
+      "credential": "MA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Anthropology",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Applied Economics",
+      "credential": "MA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Applied Economics and Predictive Analytics",
+      "credential": "MSAEPA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Applied Geophysics",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Art",
+      "credential": "MFA",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Art History",
+      "credential": "MA",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Art History",
+      "credential": "PHD",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Artificial Intelligence for Business",
+      "credential": "MS",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Artificial Intelligence for Leaders",
+      "credential": "Graduate Certificate",
+      "school": "The Moody School of Graduate and Advanced Studies"
+    },
+    {
+      "program": "Arts Management",
+      "credential": "MA/MBA",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Bassoon Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Bassoon Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Bilingual Education",
+      "credential": "MBE",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Biomedical Instrumentation",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Biostatistics",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Business Analytics",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Business Analytics",
+      "credential": "MSBA",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Cello Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Cello Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Chemistry",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Chemistry",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Choral Conducting",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Civil and Environmental Engineering",
+      "credential": "PHD",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Civil Engineering",
+      "credential": "MSCE",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Clarinet Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Clarinet Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Cloud Engineering",
+      "credential": "Certificate",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Commercial Diplomacy",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Comparative and International Law",
+      "credential": "LLM",
+      "school": "Dedman School of Law"
+    },
+    {
+      "program": "Computational and Applied Mathematics",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Computational and Applied Mathematics",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Computer Engineering",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Computer Engineering",
+      "credential": "PHD",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "DE",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Computer Science",
+      "credential": "PHD",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Corporate Finance",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Corporate Governance & Board Leadership",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Counseling",
+      "credential": "MSCNS",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Creative Technology",
+      "credential": "MA",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Customer Engagement",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Cybersecurity",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Data Center Systems Engineering",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Data Engineering",
+      "credential": "MSDE",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Data Science",
+      "credential": "MSDS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Data Science",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Data Science and Applied Statistics",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Design and Innovation",
+      "credential": "Graduate Certificate",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Design and Innovation",
+      "credential": "MA",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Development Operations",
+      "credential": "Certificate",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Digital Game Development",
+      "credential": "MIT",
+      "school": "SMU Guildhall"
+    },
+    {
+      "program": "Digital Twin Technology",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Dispute Resolution",
+      "credential": "MADR",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Diversity and Inclusion",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Double Bass Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Double Bass Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Earth Sciences",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Economics",
+      "credential": "MA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Economics",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Education",
+      "credential": "MED",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Education",
+      "credential": "PHD",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Educational Leadership, PK-12",
+      "credential": "MED",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Educational Leadership, PK-12",
+      "credential": "EDD",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Electrical Engineering",
+      "credential": "MSEE",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Electrical Engineering",
+      "credential": "PHD",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Energy Finance",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Energy Management",
+      "credential": "MS",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Engineering Entrepreneurship",
+      "credential": "MSEN",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Engineering Management",
+      "credential": "MSEM",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Engineering Management",
+      "credential": "DE",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "English",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Entrepreneurship",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Environmental Engineering",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Finance",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Finance",
+      "credential": "MSF",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Flute Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Flute Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "French Horn Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "French Horn Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Game Development",
+      "credential": "MIT",
+      "school": "SMU Guildhall"
+    },
+    {
+      "program": "General Business",
+      "credential": "MBA",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Geology",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Geology",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Geophysics",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Geophysics",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Guitar Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Guitar Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Harp Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Harp Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Healthcare Administration",
+      "credential": "MHA",
+      "school": "The Moody School of Graduate and Advanced Studies"
+    },
+    {
+      "program": "Healthcare Collaboration and Conflict Engagement",
+      "credential": "Certificate",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Health Promotion Management",
+      "credential": "MSHPM",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Higher Education",
+      "credential": "MED",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Higher Education",
+      "credential": "EDD",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "History",
+      "credential": "MA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "History",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Instrumental Conducting",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Integrated Circuit Design",
+      "credential": "Certificate",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Interactive Technology",
+      "credential": "MIT",
+      "school": "SMU Guildhall"
+    },
+    {
+      "program": "International Arts Management",
+      "credential": "MMIAM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Investments",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Law",
+      "credential": "LLM",
+      "school": "Dedman School of Law"
+    },
+    {
+      "program": "Law",
+      "credential": "JD",
+      "school": "Dedman School of Law"
+    },
+    {
+      "program": "Law",
+      "credential": "SJD",
+      "school": "Dedman School of Law"
+    },
+    {
+      "program": "Leadership and Management",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Legal Studies",
+      "credential": "MLST",
+      "school": "Dedman School of Law"
+    },
+    {
+      "program": "Liberal Studies",
+      "credential": "Certificate",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Liberal Studies",
+      "credential": "MLS",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Liberal Studies",
+      "credential": "DLS",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Management",
+      "credential": "MSMGT",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Management Consulting",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Manufacturing Leadership and Innovation",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Marketing",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "MSME",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "DEME",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Mechanical Engineering",
+      "credential": "PHD",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Medical Anthropology",
+      "credential": "MA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Molecular and Cell Biology",
+      "credential": "MA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Molecular and Cell Biology",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Molecular and Cell Biology",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Music Composition",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Music Education",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Musicology",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Music Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Music Theory Pedagogy",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Network Engineering",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Oboe Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Oboe Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Operations Research",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Operations Research",
+      "credential": "PHD",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Organizational Psychology",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Organ Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Organ Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Percussion Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Percussion Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Physics",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Physics",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Piano Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Piano Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Piano Performance & Pedagogy",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Power Engineering",
+      "credential": "Certificate",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Psychological Clinical Science",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Public Administration",
+      "credential": "MPA",
+      "school": "The Moody School of Graduate and Advanced Studies"
+    },
+    {
+      "program": "Public Policy",
+      "credential": "MPP",
+      "school": "The Moody School of Graduate and Advanced Studies"
+    },
+    {
+      "program": "Quantum Engineering",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Real Estate",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Real Estate",
+      "credential": "MSRE",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Religious Studies",
+      "credential": "MA",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Religious Studies",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Sacred Music",
+      "credential": "MSM",
+      "school": "Perkins School of Theology"
+    },
+    {
+      "program": "Sacred Music",
+      "credential": "DPM",
+      "school": "Perkins School of Theology"
+    },
+    {
+      "program": "Saxophone Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Saxophone Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Software Engineering",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Software Engineering",
+      "credential": "DE",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Sport Management",
+      "credential": "MSSM",
+      "school": "Simmons School of Education and Human Development"
+    },
+    {
+      "program": "Statistical Science",
+      "credential": "MS",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Statistical Science",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Strategic Advertising Specialist",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Strategy",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Supply Chain and Operations Management",
+      "credential": "Graduate Certificate",
+      "school": "Cox School of Business"
+    },
+    {
+      "program": "Sustainability and Development",
+      "credential": "MA",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Systems Engineering",
+      "credential": "MS",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Taxation",
+      "credential": "LLM",
+      "school": "Dedman School of Law"
+    },
+    {
+      "program": "Theatre",
+      "credential": "MFA",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Theology",
+      "credential": "MAM",
+      "school": "Perkins School of Theology"
+    },
+    {
+      "program": "Theology",
+      "credential": "MDIV",
+      "school": "Perkins School of Theology"
+    },
+    {
+      "program": "Theology",
+      "credential": "MTS",
+      "school": "Perkins School of Theology"
+    },
+    {
+      "program": "Theology",
+      "credential": "THM",
+      "school": "Perkins School of Theology"
+    },
+    {
+      "program": "Theology",
+      "credential": "DMIN",
+      "school": "Perkins School of Theology"
+    },
+    {
+      "program": "Theoretical and Computational Chemistry",
+      "credential": "PHD",
+      "school": "Dedman College of Humanities and Sciences"
+    },
+    {
+      "program": "Theory Pedagogy",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Trombone Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Trombone Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Trumpet Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Trumpet Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Tuba Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Tuba Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Viola Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Viola Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Violin Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Violin Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "VLSI Design and Reliability",
+      "credential": "Certificate",
+      "school": "Lyle School of Engineering"
+    },
+    {
+      "program": "Voice Performance",
+      "credential": "Certificate",
+      "school": "Meadows School of the Arts"
+    },
+    {
+      "program": "Voice Performance",
+      "credential": "MM",
+      "school": "Meadows School of the Arts"
+    }
+  ],
+  "cox_masters_comparison": {
+    "specialized": [
+      "Accounting",
+      "AI for Business",
+      "Business Analytics",
+      "Energy Management",
+      "Finance",
+      "Management",
+      "Real Estate",
+      "Sports Management"
+    ],
+    "additional_degree": "MBA"
+  },
+  "undergraduate_profile_state": [
+    "Undeclared / pre-major",
+    "Declared",
+    "Prefer to skip"
+  ]
+}

@@ -108,7 +108,7 @@ MONEY_SORT_WORDS = ["most money", "biggest", "largest", "highest", "most generou
 SOON_SORT_WORDS = ["soonest", "earliest", "closest deadline", "due first"]
 RESET_WORDS = ["start over", "new search", "reset", "clear", "never mind", "nevermind"]
 INCOMING_WORDS = ["incoming", "new student", "just admitted", "admitted", "starting in the fall", "applying to smu"]
-CONTINUING_WORDS = ["continuing", "current student", "already enrolled", "currently enrolled", "returning"]
+CONTINUING_WORDS = ["continuing", "current student", "already enrolled", "currently enrolled", "returning", "going into my second", "going into my third", "going into my fourth", "going into my final", "rising", "my second year", "my third year", "my last year"]
 AUTOMATIC_WORDS = ["automatic", "automatically", "no application", "without applying", "no essay"]
 NOMINATION_WORDS = ["nomination", "nominated", "nominate"]
 NO_HIGH_GPA = [r"(don'?t|do not|dont|doesn'?t|not)\s+(have\s+)?(a\s+)?4\.0", r"low(er)?\s+gpa", r"bad\s+gpa",
@@ -167,7 +167,7 @@ def empty_filters():
             "subject": None, "student_status": None, "gpa": None, "low_gpa_worry": False, "types": [],
             "methods": [], "topics": [], "need": False, "international": False, "due_within_days": None,
             "sort": None, "keywords": [], "unknown_program": None, "open_only": False,
-            "tuition": False}
+            "tuition": False, "catalog_programs": []}
 
 
 def parse(text, lookups):
@@ -242,6 +242,51 @@ def parse(text, lookups):
             else:
                 f["level_group"] = "Graduate"
                 f["degree"] = f["degree"] or dt
+    # The shared SMU academic catalog: abbreviations and full names (MSAIB, MDiv, "Sports Management" ...).
+    try:
+        from . import academic
+        cat = academic.find_in_text(fixed)
+    except Exception:
+        cat = []
+    if cat:
+        rows = academic.by_id(cat)
+        if len(rows) > 1:   # "MSM" is Management at Cox and Sacred Music at Perkins: let the school decide
+            said = {SCHOOL_WORDS[w] for w in SCHOOL_WORDS if _has(t, w)}
+            sid = {sc["school_id"] for code, sc in schools.items() if code in said}
+            narrowed = [r for r in rows if sid & set(r["school_ids"])]
+            if narrowed:
+                rows = narrowed
+            lvl_said = f["degree"] or ("Bachelor" if f["year"] or f["level_group"] == "Undergraduate" else None)
+            if lvl_said:
+                want = {"Masters": {"Masters"}, "PhD": {"Research doctorate"},
+                        "Professional": {"Professional", "Professional doctorate"}, "Bachelor": {"Bachelor"}}[lvl_said]
+                narrowed = [r for r in rows if r["degree_level"] in want]
+                if narrowed:
+                    rows = narrowed
+        cat = [r["id"] for r in rows]
+        f["catalog_programs"] = cat
+        for r in rows:
+            for a in [r["program_name"]] + r["aliases"]:
+                mark(a.lower())
+        legacy = {p["program_id"]: code for code, p in programs.items()}
+        if not f["program"] and len(rows) == 1 and rows[0]["legacy_program_id"] in legacy:
+            f["program"] = legacy[rows[0]["legacy_program_id"]]
+        sids = {i for r in rows for i in r["school_ids"]}
+        if not f["school"] and len(sids) == 1:
+            f["school"] = next((code for code, sc in schools.items() if sc["school_id"] in sids), None)
+        lvl = {r["degree_level"] for r in rows}
+        if f["year"] and lvl and "Bachelor" not in lvl:
+            # "second year" from an MDiv or JD student is not the undergraduate sophomore year
+            notes[:] = [n for n in notes if "left the program out" not in n]
+            notes.append(f"{rows[0]['label'].split(' · ')[0]} is a graduate program, so I read your year as graduate study.")
+            f["year"] = None
+        if not f["year"] and not f["degree"] and len(lvl) == 1:
+            one = next(iter(lvl))
+            if one == "Bachelor":
+                f["level_group"] = f["level_group"] or "Undergraduate"
+            elif one in ("Masters", "Professional", "Research doctorate", "Professional doctorate"):
+                f["level_group"] = "Graduate"
+                f["degree"] = {"Masters": "Masters", "Research doctorate": "PhD"}.get(one, "Professional")
     if not f["school"]:
         for w in sorted(SCHOOL_WORDS, key=len, reverse=True):
             if _has(t, w):
@@ -320,9 +365,11 @@ def merge(previous, new, reset=False):
         return new
     out = dict(previous)
     changed_scope = any(new[k] for k in ("year", "level_group", "school", "program", "subject"))
+    changed_scope = changed_scope or bool(new.get("catalog_programs"))
     if changed_scope:  # a new class year / school / program replaces the whole academic scope
         for k in ("year", "degree", "level_group", "school", "program", "subject", "unknown_program"):
             out[k] = new[k]
+        out["catalog_programs"] = list(new.get("catalog_programs") or [])
     for k in ("student_status", "gpa", "due_within_days", "sort"):
         if new[k] is not None:
             out[k] = new[k]
@@ -585,6 +632,35 @@ def search(f, lk=None):
     return out
 
 
+PROFILE_KEYS = ("levels", "school_id", "program_id", "student_status", "gpa")
+
+
+def profile_search(f, lk=None):
+    """The same answer Find funding for me gives: the profile facts in the message (class year, program,
+    school, incoming/continuing, GPA) go through pony/matching.classify, and only the non-profile filters
+    (type, how considered, deadline window, accepting now, tuition, words) narrow the SQL.
+    Returns {"rows": every listing that is not a known exclusion, in group order, "groups": classify(...)}."""
+    from . import matching, profile
+    lk = lk or lookups()
+    kw = {k: v for k, v in to_query(f, lk).items() if k not in PROFILE_KEYS}
+    rows = repo.search_catalog(**kw)
+    about_me = any(f.get(k) for k in ("year", "level_group", "school", "program", "catalog_programs",
+                                       "student_status")) or f.get("gpa") is not None
+    if (f["keywords"] or f["topics"] or f["need"]) and not about_me:
+        # Only words and topics: keep the listings that mention them (as the Explorer search does).
+        hits = [r for r in rows if score(r, {**f, "program": None, "school": None})[0] > 0]
+        if hits and not any(kw.get(k) for k in ("types", "methods")):
+            rows = hits
+    m = profile.to_match(profile.from_filters(f))
+    groups = matching.classify(m, rows=rows)
+    keep = [r for g in matching.GROUPS if g != matching.EXCLUDED for r in groups[g]]
+    if f.get("sort") == "amount":
+        keep.sort(key=lambda r: (r["award_amount"] is None, -float(r["award_amount"] or 0)))
+    elif f.get("sort") == "deadline":
+        keep.sort(key=lambda r: (r["deadline"] is None, r["deadline"] or 0))
+    return {"rows": keep, "groups": groups, "profile": m}
+
+
 def describe(f, lk=None):
     """The filters as short chips, in plain words."""
     lk = lk or lookups()
@@ -596,7 +672,10 @@ def describe(f, lk=None):
     elif f["level_group"]:
         chips.append({"Masters": "Graduate: master's", "PhD": "Graduate: Ph.D.",
                       "Professional": "Graduate: professional"}.get(f["degree"], f["level_group"]))
-    if f["program"]:
+    if f.get("catalog_programs"):
+        from . import academic
+        chips += [r["label"].split(" · ")[0] for r in academic.by_id(f["catalog_programs"])]
+    elif f["program"]:
         chips.append(progs.get(f["program"], f["program"]))
     elif f["school"]:
         chips.append(schools.get(f["school"], f["school"]))
@@ -667,5 +746,9 @@ def answer(message, previous=None, use_llm=True, lk=None):
         unknown = sum(1 for r in res["rows"] if r["award_amount"] is None)
         if unknown:
             notes.append(f"{unknown} award(s) don't publish an amount, so they are listed last.")
+    try:
+        grouped = profile_search(filters, lk)
+    except Exception:
+        grouped = None
     return {"filters": filters, "chips": describe(filters, lk), "notes": notes, "fixes": fixes,
-            "reset": reset, "llm": llm_status, "suggestions": suggestions, **res}
+            "reset": reset, "llm": llm_status, "suggestions": suggestions, "grouped": grouped, **res}

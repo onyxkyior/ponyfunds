@@ -1,0 +1,37 @@
+source_key,decisive_condition,condition_gate,missing_fact
+PF-001,Texas resident with financial need,1,Texas residency and financial need
+PF-002,"For an unexpected emergency, after one SMU semester; it cannot pay tuition",1,an unexpected emergency
+PF-003,"Needs an accepted presentation, poster, creative work or performance",1,an accepted presentation or performance
+PF-004,Upper-class BBA students with a declared Cox major,0,
+PF-005,Financial need and a 3.2 SMU GPA,1,financial need
+PF-006,"200+ service hours, a 3.0 GPA, and full-time enrollment",1,200 or more service hours
+PF-007,Six-week service experience with a faith-based organization; 3.2 GPA,1,a planned faith-based service experience
+PF-008,Graduate students in Dedman College departments,0,
+PF-009,For PhD students writing a dissertation who will defend within the year,1,dissertation stage
+PF-010,For PhD students writing a dissertation who will defend during the award year,1,dissertation stage
+PF-011,Interdisciplinary summer research project and cohort participation,1,an interdisciplinary research project
+PF-012,Needs a faculty mentor; apply at least a term before graduating,0,
+PF-014,Work on a faculty project; enrolled spring and fall 2027,0,
+PF-015,Faculty-supervised Lyle research; secure a faculty advisor first,1,a Lyle faculty research advisor
+PF-017,Dedman undergraduate with mentors from two different disciplines,0,
+PF-018,University Honors Program students in their second or third year,1,University Honors Program membership
+PF-020,Approved community-partner placement; returning to SMU in fall 2026,0,
+PF-021,Requires a signed offer for an unpaid summer internship,1,a signed unpaid internship offer
+PF-022,Requires attending SMU-in-Taos with a program application on file,1,SMU-in-Taos participation
+PF-023,Requires being a French major studying on SMU-in-France,1,SMU-in-France participation as a French major
+PF-024,Requires studying Chinese on the SMU-in-China program,1,SMU-in-China participation
+PF-025,Requires participation in SMU-in-Japan,1,SMU-in-Japan participation
+PF-026,Requires participation in SMU-in-Japan,1,SMU-in-Japan participation
+PF-027,Substantial artistic project beyond normal coursework,0,
+PF-028,For graduating Film and Media Arts majors,1,graduating this year
+PF-029,For graduating Film and Media Arts majors,1,graduating this year
+PF-030,Needs an undergraduate business plan,0,
+PF-031,Needs an early-stage business idea,0,
+PF-032,"Student organizations apply, not individual students",1,leading a chartered student organization
+PF-033,"First bachelor's degree, financial need, and eligible citizenship (FAFSA)",1,FAFSA financial need
+PF-034,Exceptional financial need; Pell Grant recipients first,1,FAFSA financial need
+PF-035,Pell Grant recipient studying abroad; US citizen or national,1,Pell eligibility and study abroad
+PF-036,Sophomore or junior pursuing STEM research; 3.0 GPA; citizenship rules,1,a STEM research career goal
+PF-037,Juniors committed to public service; US citizen or national,1,a public-service career goal
+PF-038,Full-time MDiv students pursuing ordained United Methodist ministry,1,UMC ordination track
+PF-039,Requires United Methodist membership and a sponsoring church,1,United Methodist membership

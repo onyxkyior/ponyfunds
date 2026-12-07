@@ -1,0 +1,74 @@
+unit_code,unit_name,unit_type,school_code,source_url
+COX,Cox School of Business,school,COX,https://catalog.smu.edu/
+DEDMAN,Dedman College of Humanities and Sciences,school,DEDMAN,https://catalog.smu.edu/
+LAW,Dedman School of Law,school,LAW,https://catalog.smu.edu/
+LYLE,Lyle School of Engineering,school,LYLE,https://catalog.smu.edu/
+MEADOWS,Meadows School of the Arts,school,MEADOWS,https://catalog.smu.edu/
+MOODY,Moody School of Graduate and Advanced Studies,school,MOODY,https://catalog.smu.edu/
+PERKINS,Perkins School of Theology,school,PERKINS,https://catalog.smu.edu/
+SIMMONS,Simmons School of Education and Human Development,school,SIMMONS,https://catalog.smu.edu/
+GUILDHALL,SMU Guildhall,school,GUILDHALL,https://catalog.smu.edu/
+D-ACCT,Accounting,department,COX,https://catalog.smu.edu/departments/ACCT/programs
+D-ADV,Advertising,department,MEADOWS,https://catalog.smu.edu/departments/ADV/programs
+D-AMAE,Arts Management and Arts Entrepreneurship,department,MEADOWS,https://catalog.smu.edu/departments/AMAE/programs
+D-ANTH,Anthropology,department,DEDMAN,https://catalog.smu.edu/departments/ANTH/programs
+D-APSM,Applied Physiology & Sport Management,department,SIMMONS,https://catalog.smu.edu/departments/APSM/programs
+D-ARHS,Art History,department,MEADOWS,https://catalog.smu.edu/departments/ARHS/programs
+D-ART,Art,department,MEADOWS,https://catalog.smu.edu/departments/ART/programs
+D-BA,Business Administration & Business Leadership,department,COX,https://catalog.smu.edu/departments/BA/programs
+D-BIOL,Biological Sciences,department,DEDMAN,https://catalog.smu.edu/departments/BIOL/programs
+D-CEE,Civil and Environmental Engineering,department,LYLE,https://catalog.smu.edu/departments/CEE/programs
+D-CHEM,Chemistry,department,DEDMAN,https://catalog.smu.edu/departments/CHEM/programs
+D-CINETV,Film and Media Arts,department,MEADOWS,https://catalog.smu.edu/departments/CINETV/programs
+D-CLASSTDS,Classical Studies,department,DEDMAN,https://catalog.smu.edu/departments/CLASSTDS/programs
+D-COMM ARTS,Corporate Communication & Public Affairs,department,MEADOWS,https://catalog.smu.edu/departments/COMM%20ARTS/programs
+D-CRCMP,Center of Creative Computation,interdisciplinary,MEADOWS,https://catalog.smu.edu/departments/CRCMP/programs
+D-CS,Computer Science,department,LYLE,https://catalog.smu.edu/departments/CS/programs
+D-DANC,Dance,department,MEADOWS,https://catalog.smu.edu/departments/DANC/programs
+D-DATAENGR,Data Engineering,department,LYLE,https://catalog.smu.edu/departments/DATAENGR/programs
+D-DC INTR,Dedman Interdisciplinary,interdisciplinary,DEDMAN,https://catalog.smu.edu/departments/DC%20INTR/programs
+D-DSIN,Design and Innovation,department,LYLE,https://catalog.smu.edu/departments/DSIN/programs
+D-ECE,Electrical and Computer Engineering,department,LYLE,https://catalog.smu.edu/departments/ECE/programs
+D-ECON,Economics,department,DEDMAN,https://catalog.smu.edu/departments/ECON/programs
+D-EDU,Teaching and Learning,department,SIMMONS,https://catalog.smu.edu/departments/EDU/programs
+D-ENGL,English,department,DEDMAN,https://catalog.smu.edu/departments/ENGL/programs
+D-EPL,Education Policy & Leadership,department,SIMMONS,https://catalog.smu.edu/departments/EPL/programs
+D-ETHNICSTDS,Ethnic Studies,interdisciplinary,DEDMAN,https://catalog.smu.edu/departments/ETHNICSTDS/programs
+D-FINA,Finance,department,COX,https://catalog.smu.edu/departments/FINA/programs
+D-FORLANG,World Languages and Literatures,department,DEDMAN,https://catalog.smu.edu/departments/FORLANG/programs
+D-GEOL SCI,Earth Sciences,department,DEDMAN,https://catalog.smu.edu/departments/GEOL%20SCI/programs
+D-HEC,Hart eCenter - Guildhall,department,GUILDHALL,https://catalog.smu.edu/departments/HEC/programs
+D-HIST,History,department,DEDMAN,https://catalog.smu.edu/departments/HIST/programs
+D-HUCN,Counseling,department,SIMMONS,https://catalog.smu.edu/departments/HUCN/programs
+D-HUDR,Dispute Resolution,department,SIMMONS,https://catalog.smu.edu/departments/HUDR/programs
+D-HUMNR,Human Rights Program,interdisciplinary,DEDMAN,https://catalog.smu.edu/departments/HUMNR/programs
+D-INTLSTDS,International Studies,interdisciplinary,DEDMAN,https://catalog.smu.edu/departments/INTLSTDS/programs
+D-ITOM,Information Technology & Operations Management,department,COX,https://catalog.smu.edu/departments/ITOM/programs
+D-JOUR,Journalism,department,MEADOWS,https://catalog.smu.edu/departments/JOUR/programs
+D-LAW,Dedman Law School,department,LAW,https://catalog.smu.edu/departments/LAW/programs
+D-MATHEMATIC,Mathematics,department,DEDMAN,https://catalog.smu.edu/departments/MATHEMATIC/programs
+D-MDVL,Medieval Studies,interdisciplinary,DEDMAN,https://catalog.smu.edu/departments/MDVL/programs
+D-ME,Mechanical Engineering,department,LYLE,https://catalog.smu.edu/departments/ME/programs
+D-MGAS,Moody School of Graduate and Advanced Studies,department,MOODY,https://catalog.smu.edu/departments/MGAS/programs
+D-MKTG,Marketing,department,COX,https://catalog.smu.edu/departments/MKTG/programs
+D-MLA,Liberal Studies,department,SIMMONS,https://catalog.smu.edu/departments/MLA/programs
+D-MNO,"Management, Strategy, and Entrepreneurship",department,COX,https://catalog.smu.edu/departments/MNO/programs
+D-MSA,Meadows School of the Arts,department,MEADOWS,https://catalog.smu.edu/departments/MSA/programs
+D-MUSIC,Music,department,MEADOWS,https://catalog.smu.edu/departments/MUSIC/programs
+D-MUSIC COMP,Music Composition,department,MEADOWS,https://catalog.smu.edu/departments/MUSIC%20COMP/programs
+D-MUSIC PERF,Music Performance,department,MEADOWS,https://catalog.smu.edu/departments/MUSIC%20PERF/programs
+D-OREM,Operations Research and Engineering Management,department,LYLE,https://catalog.smu.edu/departments/OREM/programs
+D-PERKINS,Perkins School of Theology,department,PERKINS,https://catalog.smu.edu/departments/PERKINS/programs
+D-PHIL,Philosophy,department,DEDMAN,https://catalog.smu.edu/departments/PHIL/programs
+D-PHYS,Physics,department,DEDMAN,https://catalog.smu.edu/departments/PHYS/programs
+D-PLSC,Political Science,department,DEDMAN,https://catalog.smu.edu/departments/PLSC/programs
+D-PSYC,Psychology,department,DEDMAN,https://catalog.smu.edu/departments/PSYC/programs
+D-RELI,Religious Studies,department,DEDMAN,https://catalog.smu.edu/departments/RELI/programs
+D-RERMB,"Real Estate, Risk Management & Business Law",department,COX,https://catalog.smu.edu/departments/RERMB/programs
+D-SOCI,Sociology,department,DEDMAN,https://catalog.smu.edu/departments/SOCI/programs
+D-SPLY CHAIN,Supply Chain,department,COX,https://catalog.smu.edu/departments/SPLY%20CHAIN/programs
+D-SS,Lyle Engineering - Applied Science,department,LYLE,https://catalog.smu.edu/departments/SS/programs
+D-STAT,Statistics and Data Science,department,DEDMAN,https://catalog.smu.edu/departments/STAT/programs
+D-STRA,Strategy & Entrepreneurship,department,COX,https://catalog.smu.edu/departments/STRA/programs
+D-THEA,Theatre,department,MEADOWS,https://catalog.smu.edu/departments/THEA/programs
+D-WGST,Women's & Gender Studies,interdisciplinary,DEDMAN,https://catalog.smu.edu/departments/WGST/programs

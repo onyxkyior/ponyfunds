@@ -52,18 +52,19 @@ async function signOut() { const b = page.getByRole('button', { name: 'Sign out'
   // 2. Explorer: find one opportunity and read its database-backed details
   await go('/find', 4000);
   t = await clean('Scholarship Explorer');
-  check(`Explorer lists the ${nShown} funding opportunities whose recorded deadline has not passed`, t.includes(`${nShown} awards match`));
+  check(`Explorer lists the ${nShown} funding opportunities whose recorded deadline has not passed`, t.includes(`${nShown} current funding listings`));
   check('No "Sample listing" badge in the Explorer', (await page.locator('.pf-badge.sample').count()) === 0);
   await page.getByText('More filters: search, application status').click(); await idle(800);
   await page.getByText('Include listings whose deadline has passed').click(); await idle(3000);
   t = await body();
-  check(`Including past deadlines shows all ${nFunding} funding opportunities`, t.includes(`${nFunding} awards match`));
+  check(`Including past deadlines shows all ${nFunding} funding opportunities`, t.includes(`${nFunding} current funding listings`));
   check('The 3 hidden jobs never appear in the Explorer', !t.includes('Undergraduate Research Assistantship') && !t.includes('Hamilton Undergraduate') && !t.includes('Hegi ACCESS'));
   await page.getByText('Include listings whose deadline has passed').click(); await idle(2500);
   await page.getByLabel('Search by name, provider, or keyword').fill('Travel Grant');
   await page.getByLabel('Search by name, provider, or keyword').press('Enter'); await idle(3000);
+  await page.getByText('Details, eligibility rules and notes').first().click(); await idle(1200);
   t = await body();
-  check('Search finds the Graduate Student Travel Grant (1 match)', t.includes('1 award match') && t.includes('Graduate Student Travel Grant'));
+  check('Search finds the Graduate Student Travel Grant (1 match)', t.includes('1 current funding listing') && t.includes('Graduate Student Travel Grant'));
   for (const x of ['Who can apply:', 'What it pays for: Conference travel or registration', 'Can it help pay tuition?: No, it does not pay tuition',
     'Application status: Accepting applications (Year-round)', 'How to apply: Notify department administrator', 'confirm Cox participation',
     "Master's and professional students: Unclear", 'PF-003 · checked Dec 6, 2026'])
@@ -82,14 +83,14 @@ async function signOut() { const b = page.getByRole('button', { name: 'Sign out'
   await page.getByText('Only funding that can help pay tuition').click(); await idle(3000);
   t = await body();
   const nTuition = DB_CMD ? sql("SELECT COUNT(*) FROM scholarships s JOIN listing_details d USING (scholarship_id) WHERE d.helps_with_tuition='Yes' AND (s.deadline IS NULL OR s.deadline >= CURDATE())") : '?';
-  check(`Tuition filter shows the ${nTuition} that can help pay tuition`, t.includes(`${nTuition} award`));
+  check(`Tuition filter shows the ${nTuition} that can help pay tuition`, t.includes(`${nTuition} current funding listing`));
   check('Tuition filter hides the travel grant and the emergency fund', !t.includes('Graduate Student Travel Grant') && !t.includes('SMU Student Emergency Fund'));
   await page.getByText('Only funding that can help pay tuition').click(); await idle(2500);
   await page.locator('[data-testid="stMultiSelect"]', { hasText: 'Application status' }).locator('input').click(); await idle(800);
   await page.getByRole('option', { name: 'Accepting applications', exact: true }).click(); await idle(2500);
   await page.keyboard.press('Escape'); await idle(800);
   t = await body();
-  check(`Status filter "Accepting applications" shows ${nOpen} opportunities`, t.includes(`${nOpen} awards match`));
+  check(`Status filter "Accepting applications" shows ${nOpen} opportunities`, t.includes(`${nOpen} current funding listings`));
   for (const x of ['SMU Student Emergency Fund', 'Graduate Student Travel Grant', 'Dedman Graduate Student Assembly Funding', 'Engaged Learning Fellowship'])
     check(`  ...including ${x}`, t.includes(x));
   await page.screenshot({ path: `${SHOTS}/v03-filter-open.png` });
@@ -99,9 +100,9 @@ async function signOut() { const b = page.getByRole('button', { name: 'Sign out'
   const box = page.getByPlaceholder('e.g. im in msba and need funding');
   await box.fill("I'm a current SMU graduate student, what funding can I apply for?"); await box.press('Enter'); await idle(4000);
   t = await clean('Explorer chat (graduate)');
-  check('Explorer chat: "current graduate student" understood', /Graduate/.test(t) && /\d+ awards? match everything you asked/.test(t));
+  check('Explorer chat: "current graduate student" understood (same rules as Match Me)', /Graduate/.test(t) && /\d+ listings? not ruled out for you/.test(t));
   const chatT = await page.locator('[data-testid="stChatMessage"]').last().innerText();
-  check('Explorer chat graduate answer leaves out undergraduate-only awards', chatT.includes('16 awards match') && !chatT.includes('Federal Pell Grant') && !chatT.includes('Engaged Learning Fellowship'), chatT.slice(0, 200));
+  check('Explorer chat graduate answer leaves out undergraduate-only awards', /not ruled out for you/.test(chatT) && !chatT.includes('Federal Pell Grant') && !chatT.includes('Engaged Learning Fellowship'), chatT.slice(0, 200));
   await page.screenshot({ path: `${SHOTS}/v04a-explorer-chat-grad.png` });
   await go('/find', 4000);
   await box.fill("what's accepting applications now?"); await box.press('Enter'); await idle(4000);

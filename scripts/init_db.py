@@ -26,6 +26,8 @@ def main():
     run_sql_file(ROOT / "sql" / "schema.sql")
     run_sql_file(ROOT / "sql" / "reference_data.sql")
     run_sql_file(ROOT / "sql" / "insights.sql")
+    from pony import academic
+    academic.ensure_loaded()
     print("Tables and reference data created.")
     if not a.no_sample:
         text = (ROOT / "data" / "sample_catalog.csv").read_text(encoding="utf-8")

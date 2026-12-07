@@ -10,6 +10,17 @@ SET NAMES utf8mb4;
 
 -- Views and the change log from sql/insights.sql (created again after this file runs).
 DROP VIEW IF EXISTS v_listing_engagement;
+-- The shared academic catalog (sql/academic_catalog.sql) points at users, schools and programs, so it goes first.
+DROP VIEW IF EXISTS v_unresolved_program_mappings;
+DROP TABLE IF EXISTS student_programs;
+DROP TABLE IF EXISTS program_units;
+DROP TABLE IF EXISTS program_aliases;
+DROP TABLE IF EXISTS academic_programs;
+DROP TABLE IF EXISTS credentials;
+DROP TABLE IF EXISTS academic_units;
+DROP TABLE IF EXISTS listing_conditions;
+DROP TABLE IF EXISTS app_meta;
+DROP TABLE IF EXISTS academic_reconciliation;
 DROP TABLE IF EXISTS listing_changes;
 DROP TABLE IF EXISTS application_status_history;
 DROP TABLE IF EXISTS saved_scholarships;

@@ -160,32 +160,49 @@ def award(**kw):
     return base
 
 
-msba = {"level": "Masters", "status": "Incoming", "school_id": 1, "program_id": 5, "gpa": 3.4, "interests": []}
-g, pts, why = matching.check(award(), msba, today)
-check("Match Me: open master's award with no extra rules -> Confirmed match", g == "Confirmed match", why)
-g, pts, why = matching.check(award(program_ids="5", eligible_programs="MSBA", school_ids="1", eligible_schools="Cox"),
-                             msba, today)
-check("Match Me: program + school match earn ranking points (3 + 2 + amount + soon)", g == "Confirmed match" and pts == 7, pts)
-g, _, why = matching.check(award(level_codes="Junior", levels="Junior"), msba, today)
-check("Match Me: wrong class year -> Not a fit", g == "Not a fit", why)
-g, _, why = matching.check(award(student_status="Continuing"), msba, today)
-check("Match Me: continuing-only award for an incoming student -> Not a fit", g == "Not a fit")
-g, _, why = matching.check(award(criteria={"Eligibility": [{"description": "GPA", "min_gpa": Decimal("3.5")}],
-                                           "Selection": [], "Renewal": []}), msba, today)
-check("Match Me: GPA below the minimum -> Not a fit, with the numbers", g == "Not a fit"
+msba = {"levels": {"Masters", "Graduate"}, "status": "Incoming", "school_ids": {1}, "program_ids": {5},
+        "programs_known": True, "undeclared": False, "gpa": 3.4, "interests": []}
+blank = {"levels": None, "status": None, "school_ids": set(), "program_ids": set(), "programs_known": False,
+         "undeclared": False, "gpa": None, "interests": []}
+M = matching
+g, pts, why, _ = matching.check(award(), msba, today)
+check("Match Me: open master's award with no extra rules -> Open to all SMU students", g == M.UNIVERSITY, why)
+g, pts, why, _ = matching.check(award(program_ids="5", eligible_programs="MSBA", school_ids="1",
+                                      eligible_schools="Cox"), msba, today)
+check("Match Me: program + school match -> Made for your program, 3 + 2 + amount + soon points",
+      g == M.PROGRAM and pts == 7, pts)
+g, _, _, _ = matching.check(award(school_ids="1", eligible_schools="Cox"), msba, today)
+check("Match Me: a Cox-only award for a Cox student -> For your school", g == M.SCHOOL)
+g, _, why, _ = matching.check(award(level_codes="Junior", levels="Junior"), msba, today)
+check("Match Me: wrong class year -> Not for you", g == M.EXCLUDED, why)
+g, _, why, _ = matching.check(award(student_status="Continuing"), msba, today)
+check("Match Me: continuing-only award for an incoming student -> Not for you", g == M.EXCLUDED)
+g, _, why, _ = matching.check(award(criteria={"Eligibility": [{"description": "GPA", "min_gpa": Decimal("3.5")}],
+                                              "Selection": [], "Renewal": []}), msba, today)
+check("Match Me: GPA below the minimum -> Not for you, with the numbers", g == M.EXCLUDED
       and any("3.50" in t and "3.40" in t for _, t in why), why)
-g, _, why = matching.check(award(criteria={"Eligibility": [{"description": "GPA", "min_gpa": Decimal("3.5")}],
-                                           "Selection": [], "Renewal": []}), {**msba, "gpa": None}, today)
-check("Match Me: GPA minimum but no GPA entered -> Unknown (never assumed)", g == "Unknown")
-g, _, why = matching.check(award(criteria={"Eligibility": [{"description": "First in your family", "min_gpa": None}],
-                                           "Selection": [], "Renewal": []}), msba, today)
-check("Match Me: a written requirement we can't check -> Possible match", g == "Possible match")
-g, _, _ = matching.check(award(eligibility_status="Needs verification"), msba, today)
-check("Match Me: unverified listing -> Unknown", g == "Unknown")
-g, _, _ = matching.check(award(program_ids="9", eligible_programs="MBA"), {**msba, "program_id": None}, today)
-check("Match Me: program-only award, no program picked -> Unknown", g == "Unknown")
-g, _, _ = matching.check(award(level_codes="Graduate", levels="Graduate (any program)"), msba, today)
-check("Match Me: 'any graduate' award fits a master's student", g == "Confirmed match")
+g, _, why, x = matching.check(award(criteria={"Eligibility": [{"description": "GPA", "min_gpa": Decimal("3.5")}],
+                                              "Selection": [], "Renewal": []}), {**msba, "gpa": None}, today)
+check("Match Me: GPA minimum but no GPA shared -> Conditional (GPA is opt-in, never assumed)",
+      g == M.CONDITIONAL and "3.50" in x["conditions"][0])
+g, _, why, x = matching.check(award(condition_gate=1, decisive_condition="Requires participation in SMU-in-Japan",
+                                    missing_fact="SMU-in-Japan participation"), msba, today)
+check("Match Me: SMU-in-Japan requirement -> Conditional, condition named first",
+      g == M.CONDITIONAL and x["conditions"][0] == "Requires participation in SMU-in-Japan")
+g, _, _, x = matching.check(award(program_ids="9", eligible_programs="MBA"), {**msba, "program_ids": set(),
+                                                                                "programs_known": False}, today)
+check("Match Me: program-only award, no program given -> Needs an answer, names the program",
+      g == M.NEEDS and "your program" in x["missing"])
+g, _, _, _ = matching.check(award(program_ids="9", eligible_programs="MBA"), msba, today)
+check("Match Me: another program's award -> Not for you", g == M.EXCLUDED)
+g, _, _, x = matching.check(award(school_ids="2", eligible_schools="Dedman"), blank, today)
+check("Match Me: blank guest + school-only award -> Needs an answer (school alone never confirms)",
+      g == M.NEEDS and "your class year or degree level" in x["missing"] and "your program or school" in x["missing"])
+g, _, _, _ = matching.check(award(level_codes="Graduate", levels="Graduate (any program)"), msba, today)
+check("Match Me: 'any graduate' award fits a master's student", g == M.UNIVERSITY)
+ug = {**blank, "undergrad_unknown_year": True, "undeclared": True}
+g, _, _, _ = matching.check(award(level_codes="Freshman;Sophomore;Junior;Senior", levels="All undergraduates"), ug, today)
+check("Match Me: undeclared undergraduate sees an all-undergraduate, all-school award", g == M.UNIVERSITY)
 
 # ---- Calendar file ----------------------------------------------------------------------------
 ics, n = calendar_export.saved_deadlines_ics([

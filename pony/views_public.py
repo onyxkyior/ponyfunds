@@ -26,17 +26,22 @@ def home():
     if go and question.strip():
         st.session_state["chat_pending"] = question.strip()
         st.switch_page(common.page("find"))
-    b1, b2, b3, b4 = st.columns([1.1, 1, 1, 1.4])
-    if b4.button("Match my resume", key="home-resume", width="stretch", icon=":material/upload_file:",
+    b1, b2 = st.columns([1.3, 1])
+    if b1.button("Find funding for me", key="home-match", type="primary", width="stretch",
+                 icon=":material/person_search:",
+                 help="Answer what you know (class year, program, incoming or continuing). Skip the rest."):
+        st.switch_page(common.page("match"))
+    if b2.button("Browse all funding", key="home-browse", width="stretch", icon=":material/list:"):
+        st.switch_page(common.page("find"))
+    st.markdown("<span class='pf-muted'>For the class demo: </span>", unsafe_allow_html=True)
+    d1, d2, d3, d4 = st.columns(4)
+    d1.page_link(common.page("insights"), label="Insights (charts, SQL)", icon=":material/insights:")
+    d2.page_link(common.page("ask"), label="Ask the Catalog (SQL-chat)", icon=":material/database:")
+    d3.page_link(common.page("assistant"), label="Knowledge Assistant (RAG)", icon=":material/menu_book:")
+    if d4.button("Match my resume", key="home-resume", icon=":material/upload_file:",
                  help="Opens Ask Pony. Attach a PDF or Word resume; it is read in memory and never saved."):
         from . import chat_widget
         chat_widget.chat_dialog()
-    if b1.button("Browse scholarships", key="home-browse", width="stretch"):
-        st.switch_page(common.page("find"))
-    if b2.button("Match Me", key="home-match", width="stretch"):
-        st.switch_page(common.page("match"))
-    if b3.button("See Insights", key="home-insights", width="stretch"):
-        st.switch_page(common.page("insights"))
     _home_stats()
     st.write("")
     c1, c2, c3 = st.columns(3)
@@ -67,25 +72,24 @@ def home():
 
 
 def _home_stats():
-    """A few live numbers from MySQL, so a visitor sees what the catalog holds right away."""
-    from . import insights
+    """Live numbers from MySQL. Every number here counts the same population as Find funding for me
+    and Browse all funding (repo.search_catalog: shown to students, deadline not passed), so the
+    labels say exactly which slice each one is. tests/test_counts.py checks they stay consistent."""
     try:
-        summ = insights.run(q.INSIGHTS_SUMMARY, "All students")[0]
-        nxt = repo.search_catalog(due_within_days=30)
+        current = repo.search_catalog()
     except Exception:
         return
     c = st.columns(4)
-    accepting = repo.search_catalog(app_statuses=repo.ACCEPTING_NOW)
-    if accepting:
-        c[0].metric("Accepting applications now", len(accepting),
-                    help="Status 'open' in the research sheet on the date checked. "
-                         f"{int(summ['open_awards'])} listings in all.")
-    else:
-        c[0].metric("Open opportunities", int(summ["open_awards"]))
-    c[1].metric("Listed award amounts", f"${float(summ['published_total']):,.0f}",
-                help="The sum of award amounts that providers publish. It is not money available or awarded.")
-    c[2].metric("Due in the next 60 days", int(summ["due_60_days"] or 0))
-    c[3].metric("Closing in 30 days", len(nxt))
+    accepting = [r for r in current if r.get("cycle_status") == "open"]
+    upcoming = [r for r in current if r.get("cycle_status") == "upcoming"]
+    soon = repo.search_catalog(due_within_days=60)
+    c[0].metric("Accepting applications now", len(accepting),
+                help="Of the current funding listings, those whose application status was 'open' on the date checked.")
+    c[1].metric("Current funding listings", len(current),
+                help="Every funding listing shown to students whose deadline has not passed: open, upcoming, "
+                     "recurring-but-unconfirmed and unknown. This is what Find funding for me sorts.")
+    c[2].metric("Opening soon (announced)", len(upcoming))
+    c[3].metric("Published deadline in 60 days", len(soon))
     kinds = {bool(r["is_sample"]) for r in repo.search_catalog()}
     if kinds == {False}:
         accepting = sum(1 for r in repo.search_catalog(app_statuses=repo.ACCEPTING_NOW))
@@ -267,6 +271,14 @@ def _run_chat(message):
     with st.spinner("Searching..."):
         ans = smart_search.answer(message, previous=prev)
     st.session_state["chat_filters"] = ans["filters"]
+    f = ans["filters"]
+    about_me = any(f.get(k) for k in ("year", "level_group", "school", "program", "catalog_programs",
+                                      "student_status")) or f.get("gpa") is not None
+    if about_me and ans.get("grouped"):
+        # Facts about the student go through the same rules as Match Me (pony/matching.py), so the same
+        # profile gives the same listings here. Known exclusions are left out.
+        ans["rows"] = [{**r, "_why": []} for r in ans["grouped"]["rows"]]
+        ans["profile_mode"] = True
     st.session_state.setdefault("chat", []).append({"role": "user", "text": message})
     st.session_state["chat"].append({"role": "assistant", "answer": ans})
     st.session_state["chat"] = st.session_state["chat"][-12:]
@@ -283,7 +295,18 @@ def _answer_block(ans, turn, saved, acts, latest):
     if ans["llm"] == "ok":
         st.caption("Claude helped read your question; every filter was checked against the database.")
     n = len(ans["rows"])
-    if n:
+    if n and ans.get("profile_mode"):
+        from collections import Counter
+        by = Counter(r.get("_group") for r in ans["rows"])
+        st.markdown(f"**{n} listing{'s' if n != 1 else ''} not ruled out for you**: "
+                    + ", ".join(f"{c} {g.lower()}" for g, c in by.items())
+                    + ". Same rules as Match Me; each card says which group and why.")
+        prog_ids = ans["filters"].get("catalog_programs") or []
+        if prog_ids and not by.get("Made for your program"):
+            from . import academic
+            names = ", ".join(r["label"].split(" · ")[0] for r in academic.by_id(prog_ids))
+            st.caption(f"No listing names {names} yet, so these are the broader opportunities that apply.")
+    elif n:
         st.markdown(f"**{n} award{'s' if n != 1 else ''} match everything you asked**"
                     + (" (sorted by amount)" if ans["filters"]["sort"] == "amount" else "") + ".")
     else:
@@ -378,40 +401,11 @@ def find_scholarships():
     if common.is_student():
         _recommended_section(u, saved, acts)
 
-    st.subheader("1. Your class year")
-    year = st.segmented_control("Class year", [common.BROWSE_ALL] + common.CLASS_YEARS, default=common.BROWSE_ALL,
-                                key="f_year", label_visibility="collapsed") or common.BROWSE_ALL
-    degree = "Any"
-    if year == "Graduate":
-        label = st.segmented_control("Graduate degree", list(common.GRAD_DEGREES), default="Any graduate degree",
-                                     key="f_degree") or "Any graduate degree"
-        degree = common.GRAD_DEGREES[label]
-
-    st.subheader("2. Your school and program")
-    schools = repo.schools()
-    names = {sc["school_id"]: sc["school_name"] for sc in schools}
-    st.session_state["_law_school_id"] = next((sc["school_id"] for sc in schools if sc["school_code"] == "LAW"), None)
-    c1, c2 = st.columns(2)
-    with c1:
-        school_id = st.selectbox("School", [None] + list(names), key="f_school",
-                                 format_func=lambda i: "All schools" if i is None else names[i])
-    program_id = None
-    progs = common.programs_for(school_id, year, degree)
-    with c2:
-        if progs:
-            pnames = {p["program_id"]: p["program_name"] for p in progs}
-            if st.session_state.get("f_program") not in [None] + list(pnames):
-                st.session_state.pop("f_program", None)
-            program_id = st.selectbox("Program (optional)", [None] + list(pnames), key="f_program",
-                                      format_func=lambda i: "Any program" if i is None else pnames[i])
-        elif school_id and year == common.BROWSE_ALL:
-            st.caption("Pick a class year to choose a program.")
-    if school_id and year != common.BROWSE_ALL and not progs:
-        _school_year_mismatch(school_id, names[school_id], year, degree)
-    status_label = st.segmented_control("Are you an incoming or a continuing student?", list(common.STATUS_CHOICES),
-                                        default="Incoming or continuing", key="f_status") or "Incoming or continuing"
-    student_status = common.STATUS_CHOICES[status_label]
-
+    from . import matching, profile as shared_profile, views_match
+    views_match.seed_from_account()
+    st.subheader("1. About you (optional: skip anything)")
+    with st.container(border=True):
+        m = shared_profile.editor("ex")
     with st.expander("More filters: search, application status, tuition, interests, funding type, how you're considered"):
         text = st.text_input("Search by name, provider, or keyword", key="f_text", placeholder="e.g. research, analytics")
         f1, f2 = st.columns(2)
@@ -430,29 +424,30 @@ def find_scholarships():
         with g2:
             tuition_only = st.checkbox("Only funding that can help pay tuition", key="f_tuition",
                                        help="Hides wages, stipends, travel reimbursements, and emergency grants.")
-
-    levels = repo.filter_levels(None if year == common.BROWSE_ALL else year, degree)
-    rows = repo.search_catalog(levels=levels, text=text, types=types, include_past=include_past,
-                               school_id=school_id, program_id=program_id, student_status=student_status,
-                               interests=tags, methods=methods, app_statuses=app_statuses,
-                               tuition_only=tuition_only)
-    wide = sum(1 for r in rows if not r["eligible_schools"])
-    summary = f"**{len(rows)} award{'s' if len(rows) != 1 else ''}** match"
-    if school_id:
-        summary += f": {len(rows) - wide} for {names[school_id]} and {wide} open to all SMU schools."
-    else:
-        summary += f". {wide} of them are open to all SMU schools."
-    st.markdown(summary)
-    if year == "Graduate" and degree != "Any":
-        st.caption(f"Showing {common.degree_label(degree)} awards plus awards open to any graduate student.")
+    # The catalog filters are SQL; eligibility is the same rule-by-rule check as Find funding for me.
+    rows = repo.search_catalog(text=text, types=types, include_past=include_past, interests=tags, methods=methods,
+                               app_statuses=app_statuses, tuition_only=tuition_only)
+    st.subheader("2. Results")
     if rows and all(r["is_sample"] for r in rows):
         st.markdown('<div class="pf-notice">These are <b>fictional sample listings</b> made up for our class demo. '
                     'The SMU school and program names are real, but these awards are not, so their links are '
                     'turned off.</div>', unsafe_allow_html=True)
-    for r in rows:
-        ui.listing_card(r, key=f"cat{r['scholarship_id']}", saved_status=saved.get(r["scholarship_id"]), **acts)
+    if m["summary"] == "Nothing answered yet":
+        accepting = sum(1 for r in rows if r.get("cycle_status") == "open")
+        st.markdown(f"**{len(rows)} current funding listing{'s' if len(rows) != 1 else ''}**, {accepting} accepting "
+                    "applications now. Answer any question above to sort them into what fits you.")
+        for r in rows:
+            ui.listing_card(r, key=f"cat{r['scholarship_id']}", saved_status=saved.get(r["scholarship_id"]), **acts)
+    else:
+        result = matching.classify(m, rows=rows)
+        fit = sum(len(result[g]) for g in matching.MATCHES)
+        st.markdown(f"**{len(rows)} listings** checked against your profile: **{fit}** fit every rule we can check, "
+                    f"{len(result[matching.CONDITIONAL])} are conditional, {len(result[matching.NEEDS])} need an answer, "
+                    f"{len(result[matching.EXCLUDED])} are known exclusions.")
+        views_match.zero_program_note(m, result)
+        views_match.render_groups(result, "ex", saved, acts, limit=50)
     if not rows:
-        st.info("No listings match. Try Browse all, All schools, or Any program.")
+        st.info("No listings match these filters. Try clearing a filter under More filters.")
 
 
 # ---------------------------------------------------------------------------
@@ -504,52 +499,22 @@ def scholarship_assistant():
     st.write("Tell us who you are and pick a question. The assistant finds matching awards with SQL, reads "
              "our short guides, and explains your eligibility and next steps in plain language.")
     u = common.user()
-    if "assistant_init" not in st.session_state:  # start from the student's profile, if any
-        st.session_state["assistant_init"] = True
-        if u and u.get("class_year"):
-            y, d = common.split_level(u["class_year"])
-            st.session_state["a_year"] = y
-            st.session_state["a_degree"] = common.degree_label(d)
-            st.session_state["a_school"] = u.get("school_id")
-            st.session_state["a_program"] = u.get("program_id")
-            st.session_state["a_status"] = {"Incoming": "Incoming student", "Continuing": "Continuing student"}.get(
-                u.get("student_status"), "Incoming or continuing")
-    if u and u.get("class_year"):
-        st.caption("Your profile is filled in below. You can change any choice.")
-    year = st.segmented_control("Class year", common.CLASS_YEARS, default="Freshman" if "a_year" not in st.session_state else None,
-                                key="a_year") or "Freshman"
-    degree = "Any"
-    if year == "Graduate":
-        degree = common.GRAD_DEGREES[st.segmented_control("Graduate degree", list(common.GRAD_DEGREES),
-                                                          default="Any graduate degree" if "a_degree" not in st.session_state else None,
-                                                          key="a_degree") or "Any graduate degree"]
-    schools = {sc["school_id"]: sc["school_name"] for sc in repo.schools()}
-    c1, c2 = st.columns(2)
-    with c1:
-        if st.session_state.get("a_school") not in [None] + list(schools):
-            st.session_state.pop("a_school", None)
-        school_id = st.selectbox("School", [None] + list(schools), key="a_school",
-                                 format_func=lambda i: "All schools" if i is None else schools[i])
-    program_id = None
-    with c2:
-        progs = {p["program_id"]: p["program_name"] for p in common.programs_for(school_id, year, degree)}
-        if progs:
-            if st.session_state.get("a_program") not in [None] + list(progs):
-                st.session_state.pop("a_program", None)
-            program_id = st.selectbox("Program (optional)", [None] + list(progs), key="a_program",
-                                      format_func=lambda i: "Any program" if i is None else progs[i])
-    status_label = st.segmented_control("Incoming or continuing?", list(common.STATUS_CHOICES),
-                                        default="Incoming or continuing" if "a_status" not in st.session_state else None,
-                                        key="a_status") or "Incoming or continuing"
+    from . import profile as shared_profile, views_match
+    views_match.seed_from_account()
+    with st.container(border=True):
+        m = shared_profile.editor("ka")
     topic = st.radio("What would you like help with?", list(assistant.TOPICS), key="a_topic")
-    profile = assistant.describe_choices(year, degree, schools.get(school_id), progs.get(program_id), status_label)
+    words = m["summary"]
     if st.button("Get guidance", type="primary"):
         with st.spinner("Finding matching awards and guide passages..."):
-            rows = assistant.matching_listings(repo.filter_levels(year, degree), school_id, program_id,
-                                               common.STATUS_CHOICES[status_label])
-            passages = assistant.retrieve(_guide_index(), year if degree == "Any" else degree, topic)
-            text, reason = assistant.explain(profile, topic, passages, rows)
-        st.session_state["a_result"] = (profile, topic, passages, rows, text, reason)
+            rows, _ = assistant.matching_listings(m)
+            stage = shared_profile.get().get("stage") or ""
+            tip = {"Master's": "Masters", "Professional degree (JD, MDiv)": "Professional",
+                   "Research doctorate (PhD, SJD)": "PhD"}.get(stage, stage if stage in common.CLASS_YEARS else "Freshman"
+                                                               if not stage else "Graduate")
+            passages = assistant.retrieve(_guide_index(), tip, topic)
+            text, reason = assistant.explain(words, topic, passages, rows)
+        st.session_state["a_result"] = (words, topic, passages, rows, text, reason)
     res = st.session_state.get("a_result")
     if not res:
         return
@@ -570,7 +535,7 @@ def scholarship_assistant():
     with right:
         st.markdown("**Sources** (the labels match the citations in the answer)")
         if not rows:
-            st.write("No open awards match these choices.")
+            st.write("No current awards fit these choices.")
         for i, r in enumerate(rows, start=1):
             label, url = ui.next_step(r)
             if r["is_sample"]:
@@ -583,7 +548,7 @@ def scholarship_assistant():
                 st.markdown(f"- **[L{i}]** [{r['title']}]({r.get('info_url') or url}) (real listing, official page)")
         for i, p in enumerate(passages, start=1):
             st.markdown(f"- **[G{i}]** Pony Funds guide: {ui.html.escape(p['doc'])}, {ui.html.escape(p['section'])}")
-    st.markdown("**Matching open awards** (straight from the catalog)")
+    st.markdown("**The awards the assistant used**, grouped by the same rules as Find funding for me")
     saved = repo.my_saved_map(u["user_id"]) if common.is_student() else {}
     acts = common.actions_for_viewer()
     for r in rows:
@@ -593,8 +558,8 @@ def scholarship_assistant():
         for i, p in enumerate(passages, start=1):
             st.markdown(f"**[G{i}] {p['doc']}: {p['section']}**")
             st.write(p["text"].split(". ", 1)[-1])
-    st.caption("Privacy: the assistant receives only the choices on this screen, public guide text, and public "
-               "listing details. It never receives your name, email, interests, notes, or saved list.")
+    st.caption("Privacy: the assistant receives only your profile answers in words (shown above), public guide text, "
+               "and public listing details. It never receives your name, email, notes, or saved list.")
 
 
 # ---------------------------------------------------------------------------

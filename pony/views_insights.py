@@ -238,25 +238,24 @@ def _deadline_section(data, group):
 
 
 def _what_if_section():
-    from . import matching, views_match
+    from . import matching, profile
     st.subheader("What if? Explore by profile")
-    st.write("Change the profile and watch the counts move. This uses the same rules as **Match Me**.")
+    st.write("Change the profile and watch the groups move. This is the same shared profile and the same rules as "
+             "**Find funding for me**, so the two always agree.")
     with st.container(border=True):
-        profile = views_match.profile_inputs("wi")
+        m = profile.editor("wi")
         types = st.multiselect("Funding type", repo_types(), key="wi-types", placeholder="All types")
-        profile["interests"] = []
-    counts = matching.counts(profile, types)
+    counts = matching.counts(m, types or None)
     p = _pal()
-    fig = go.Figure(go.Bar(x=list(counts), y=list(counts.values()), marker_color=[p["main"], p["main"], p["soft"], p["soft"]],
+    colors = [p["main"]] * 3 + [p["soft"]] * 3
+    fig = go.Figure(go.Bar(x=list(counts), y=list(counts.values()), marker_color=colors,
                            text=list(counts.values()), textposition="outside", cliponaxis=False,
-                           hovertemplate="%{x}: %{y} open listings<extra></extra>"))
+                           hovertemplate="%{x}: %{y} current listings<extra></extra>"))
     _layout(fig, 280)
-    fig.update_yaxes(title="Open listings", range=[0, max(counts.values() or [1]) * 1.2])
+    fig.update_yaxes(title="Current listings", range=[0, max(counts.values() or [1]) * 1.2])
     _chart(fig, "ch_whatif")
-    st.caption("**Confirmed match**: every rule we can check fits and the listing has no extra written requirements. "
-               "**Possible match**: rules fit, but it lists requirements only you can confirm. **Unknown**: a detail "
-               "is blank or the listing isn't verified. **Not a fit**: a rule clearly doesn't fit. None of these is an "
-               "eligibility decision; the provider decides.")
+    st.caption("The six groups add up to every current funding listing (shown to students, deadline not passed). "
+               "None of them is an eligibility decision; the provider decides.")
 
 
 def repo_types():
