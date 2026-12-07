@@ -1,5 +1,7 @@
 # Put Pony Funds online (its own website, with a real MySQL database)
 
+**Live now (Dec 7, 2026): <https://ponyfunds-smu.streamlit.app>.** The steps below are how it was set up.
+
 When you finish, Pony Funds has its own web address (like `https://ponyfunds-smu.streamlit.app`)
 that anyone can open, with a real MySQL database behind it. Nobody has to install anything.
 
@@ -30,7 +32,9 @@ website opens, it builds the tables, triggers and view, and loads the listings a
 3. Fill in the **Basics** tab:
    * **Resource group:** click *Create new*, name it `ponyfunds`
    * **Server name:** `ponyfunds-smu` (if it's taken, add a number, like `ponyfunds-smu-5`)
-   * **Region:** *South Central US* (any US region is fine)
+   * **Region:** *Denmark East* (that is what our live server uses). Azure for Students only allows
+     some regions, and MySQL refused East US, Central US, North Central US, Canada Central and Norway
+     East on our subscription. If you see "not allowed" or "restricted", pick another region.
    * **MySQL version:** 8.0 (or 8.4)
    * **Workload type:** click **Dev/Test** (not *Standard* or *Enterprise*: those turn on paid extras
      and the estimate jumps to about $400 a month)
@@ -117,7 +121,14 @@ Pony Funds records exactly the same history itself.
 6. When it opens, the first visit shows *"Setting up the database for the first time"* for about a
    minute. Then the Home page appears with the listings. Done!
 
-Your website: `https://YOUR-APP-URL.streamlit.app`. Share it with Raissa and your instructor.
+7. **Make it open for everyone.** New apps start private (visitors see "You do not have access").
+   On share.streamlit.io open the app's **⋮ menu → Settings → Sharing** and choose **This app is
+   public and searchable**, then **Save**.
+8. If Streamlit says it can't see your repository, it needs permission for private repositories:
+   allow it when GitHub asks.
+
+Your website: `https://YOUR-APP-URL.streamlit.app` (ours: <https://ponyfunds-smu.streamlit.app>).
+Share it with Raissa and your instructor.
 
 ## Good to know
 
@@ -126,6 +137,8 @@ Your website: `https://YOUR-APP-URL.streamlit.app`. Share it with Raissa and you
   and wait a minute.
 * **Changing a secret later** (like adding the API key): on share.streamlit.io, open your app's
   **⋮ menu → Settings → Secrets**, edit, **Save**. The app restarts by itself.
+* **Pages take a few seconds** (about 10 to 15 seconds for a chat answer) because the database is in
+  Denmark and the website runs in the US.
 * **Your data stays.** The database lives in Azure, so listings, saved awards and the change log
   survive restarts. The first-time setup only runs on an empty database; it never erases data.
 * **Reset before a demo:** sign in as `jessica` → *Admin* → *Demo SQL* → *Reset demo data*.
