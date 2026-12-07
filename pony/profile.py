@@ -179,9 +179,10 @@ def editor(prefix, show_interests=False):
         st.multiselect("Your program(s): type a name or abbreviation (e.g. MSAIB, JD, Finance BBA)",
                        list(labels), key=f"{prefix}-programs", on_change=_sync(prefix, "programs", list),
                        format_func=lambda i: labels.get(i, str(i)), placeholder="Not answered (skip)",
-                       max_selections=3,
+                       max_selections=3, select_all=False, filter_mode="contains",
                        help="Pick two for a double major. Undeclared / pre-major is in the list for undergraduates. "
-                            "A * means the school has announced a name change.")
+                            "Typing MSAIB, JD or Finance shows only the programs whose name or abbreviation "
+                            "contains those letters.")
     c5, c6, c7 = st.columns([1.2, 1, 1])
     st.session_state[f"{prefix}-program_not_sure"] = p["program_not_sure"]
     c5.checkbox("I'm not sure of my program", key=f"{prefix}-program_not_sure",

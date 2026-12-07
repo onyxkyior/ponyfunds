@@ -415,7 +415,7 @@ def key_facts_html(r):
     """The five things a student needs first: name (drawn by the caller), what it pays for, application
     status, the decisive eligibility condition, and the next step."""
     e = html.escape
-    pays = r.get("funding_use") or r.get("funding_type") or ""
+    pays = r.get("funding_use") or ("Not stated by the source" if r.get("source_key") else r.get("funding_type")) or ""
     amount = money(r.get("award_amount"))
     if amount and amount != "Not published":
         pays = f"{pays} · {amount}" if pays else amount
