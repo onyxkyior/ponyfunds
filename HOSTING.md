@@ -32,10 +32,16 @@ website opens, it builds the tables, triggers and view, and loads the listings a
    * **Server name:** `ponyfunds-smu` (if it's taken, add a number, like `ponyfunds-smu-5`)
    * **Region:** *South Central US* (any US region is fine)
    * **MySQL version:** 8.0 (or 8.4)
-   * **Workload type:** *For development or hobby projects*
-   * **Compute + storage:** click *Configure server* and choose **Burstable, B1ms**, storage **20 GB**.
-     Azure marks the free-eligible size; if it shows a monthly price, check it says it's covered by
-     your free services.
+   * **Workload type:** click **Dev/Test** (not *Standard* or *Enterprise*: those turn on paid extras
+     and the estimate jumps to about $400 a month)
+   * **Compute + storage:** click *Configure server* and check it says **Burstable, Standard_B1ms**, storage
+     **20 GB**, IOPS left at the default, **Auto scale IOPS off**. Save.
+   * **High availability:** leave it **off** (unticked). It alone adds about $200 a month.
+   * Tick **Add firewall rule for current IP address**.
+   * **Check the price box on the right before you continue:** the *Estimated total* should now be small
+     (about $20 a month or less). Azure for Students pays for this from your free student credit, and it
+     has no credit card on file, so it can't charge you. If the estimate is still in the hundreds, one of
+     the settings above is still on.
    * **Authentication:** *MySQL authentication only*
    * **Admin username:** `ponyadmin`
    * **Password:** make a strong one and **write it down**
