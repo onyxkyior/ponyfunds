@@ -84,10 +84,50 @@ def load_verified_catalog():
     Removes fictional sample listings if any are present.
     Safe to run twice: listings and details are updated in place, never duplicated."""
     imp, det = seed.convert(seed.read_seed(), seed.template_columns())   # always from the seed sheet itself
+    details.rekey(det)                    # a checked update may rename a listing: keep the same row
     rep = importer.run_import(seed.to_csv_text(imp), dataset="real", replace_samples=True, update_existing=True)
     if rep["errors"]:
         return rep, None
     return rep, details.load(seed.to_csv_text(det))
+
+
+def ensure_verified_current():
+    """The live site keeps its database between deploys. When the seed sheet or the fellowship batch changes
+    (seed.version()), load the verified catalog once, in place. Returns the load result or None."""
+    if config.demo_dataset() != "verified":
+        return None
+    key, ver = "funding_seed_version", seed.version()
+    try:
+        row = db.fetch_one("SELECT meta_value FROM app_meta WHERE meta_key = %s", (key,))
+        if row and row["meta_value"] == ver:
+            return None
+        if not db.fetch_one("SELECT 1 AS x FROM scholarships WHERE is_sample = 0 LIMIT 1"):
+            return None                   # empty database: the normal first-time setup loads it
+    except Exception:
+        return None
+    lock = db.connect()
+    try:
+        with lock.cursor() as cur:
+            cur.execute("SELECT GET_LOCK('ponyfunds_seed', 120) AS ok")
+        with db.transaction() as conn, conn.cursor() as cur:   # fresh read: another session may have loaded it
+            cur.execute("SELECT meta_value FROM app_meta WHERE meta_key = %s", (key,))
+            row = cur.fetchone()
+        if row and row["meta_value"] == ver:
+            return None
+        rep, det = load_verified_catalog()
+        if rep["errors"] or (det and (det["errors"] or det["unmatched"])):
+            return {"problems": importer.format_report(rep) if rep["errors"] else details.format_report(det)}
+        with db.transaction() as conn, conn.cursor() as cur:
+            cur.execute("INSERT INTO app_meta (meta_key, meta_value) VALUES (%s, %s) "
+                        "ON DUPLICATE KEY UPDATE meta_value = VALUES(meta_value)", (key, ver))
+        db.invalidate()
+        return {"added": rep["added"], "updated": rep["updated"], "details": det["matched"] if det else 0}
+    finally:
+        try:
+            with lock.cursor() as cur:
+                cur.execute("SELECT RELEASE_LOCK('ponyfunds_seed')")
+        finally:
+            lock.close()
 
 
 def load_demo_catalog():

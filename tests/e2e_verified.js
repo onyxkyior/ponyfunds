@@ -38,14 +38,14 @@ async function signOut() { const b = page.getByRole('button', { name: 'Sign out'
   const nOpen = DB_CMD ? sql("SELECT COUNT(*) FROM listing_details WHERE cycle_status = 'open'") : '?';
   const nShown = DB_CMD ? sql('SELECT COUNT(*) FROM scholarships s JOIN listing_details d USING (scholarship_id) WHERE d.shown_to_students = 1 AND (s.deadline IS NULL OR s.deadline >= CURDATE())') : '?';
   const nFunding = DB_CMD ? sql('SELECT COUNT(*) FROM listing_details WHERE shown_to_students = 1') : '?';
-  check('Funding review: 36 of the 39 are shown to students (3 ordinary jobs kept as records only)', nFunding === '36', nFunding);
-  check('Database holds all 39 seed opportunities', nReal === '39', nReal);
+  check('Funding review: 58 of the 63 are shown to students (5 kept as records only: 3 jobs, McNair, Niemi)', nFunding === '58', nFunding);
+  check('Database holds all 63 opportunities (39 seed + 24 from the Dec 7 fellowship sheet)', nReal === '63', nReal);
 
   // 1. Home: real catalog only
   await go('/home', 4000);
   let t = await clean('Home');
   check('Home counts opportunities accepting applications now', t.includes('Accepting applications now') && t.includes(`${nOpen} are accepting applications`));
-  check('Home says every listing is real and when it was checked', t.includes('Every listing is a real opportunity') && t.includes('Dec 6, 2026'));
+  check('Home says every listing is real and when it was checked', t.includes('Every listing is a real opportunity') && t.includes('Dec 6–7, 2026'));
   check('No fictional "Sample listing" anywhere on Home', !t.includes('Sample listing'));
   await page.screenshot({ path: `${SHOTS}/v01-home.png` });
 

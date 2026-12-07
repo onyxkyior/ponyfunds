@@ -94,7 +94,7 @@ def _home_stats():
     if kinds == {False}:
         accepting = sum(1 for r in repo.search_catalog(app_statuses=repo.ACCEPTING_NOW))
         st.caption(f"Numbers come from the database. Every listing is a real opportunity with an official source "
-                   f"link (checked Dec 6, 2026). {accepting} are accepting applications; the rest show whether they "
+                   f"link (checked Dec 6–7, 2026). {accepting} are accepting applications; the rest show whether they "
                    "are upcoming, closed, or have an unconfirmed cycle on each card.")
     elif kinds == {True}:
         st.caption("Numbers come from the database. The catalog currently holds fictional sample listings.")

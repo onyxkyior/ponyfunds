@@ -12,9 +12,10 @@ ui.setup_page()
 
 @st.cache_resource(show_spinner="Setting up the database for the first time. This takes about a minute...")
 def _first_run_setup():
-    from pony import academic, bootstrap   # bootstrap only acts on a hosted copy with an empty database
+    from pony import academic, bootstrap, demo_data   # bootstrap only acts on a hosted copy with an empty database
     report = bootstrap.ensure_database()
     academic.ensure_loaded()     # the shared SMU program catalog; reloads only when its CSVs change
+    demo_data.ensure_verified_current()   # the funding sheets; reloads in place only when they change
     return report
 
 

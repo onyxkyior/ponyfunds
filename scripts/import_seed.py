@@ -25,6 +25,10 @@ def main():
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     subprocess.run([sys.executable, str(ROOT / "scripts" / "convert_seed_csv.py"), a.csv_path], check=True)
+    if not a.dry_run:   # a checked update may rename a listing: rename the stored row so it is updated in place
+        import csv
+        det_rows = list(csv.DictReader(open(ROOT / "data" / "seed_details.csv", encoding="utf-8")))
+        print(f"Renamed {details.rekey(det_rows)} listing(s) to their checked title/provider.")
     rep = importer.run_import((ROOT / "data" / "seed_import.csv").read_text(encoding="utf-8"), dataset="real",
                               replace_samples=True, update_existing=True, dry_run=a.dry_run)
     print(importer.format_report(rep))

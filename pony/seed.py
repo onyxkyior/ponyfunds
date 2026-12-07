@@ -19,6 +19,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = ROOT / "data" / "pony_funds_smu_seed.csv"
+# Dec 7, 2026 fellowship batch (checked sheet pony_funds_fellowships_checked.xlsx, kept exactly as received):
+# 25 new opportunities (PF-040 .. PF-073) and 9 checked replacements for rows already in the seed.
+BATCH_NEW = ROOT / "data" / "pony_funds_fellowships_new.csv"
+BATCH_UPDATES = ROOT / "data" / "pony_funds_fellowships_updates.csv"
 TEMPLATE = ROOT / "data" / "import_template.csv"
 OUT_IMPORT = ROOT / "data" / "seed_import.csv"
 OUT_DETAILS = ROOT / "data" / "seed_details.csv"
@@ -26,6 +30,8 @@ UG = "Freshman;Sophomore;Junior;Senior"
 
 LEVELS = {"Undergraduate": UG, "Graduate": "Graduate", "Doctoral": "PhD", "Professional master's": "Professional",
           "Undergraduate; Graduate": UG + ";Graduate", "Undergraduate; Graduate; Professional": UG + ";Graduate",
+          "Professional": "Professional", "Graduate; Professional": "Graduate;Professional",
+          "Graduate; Doctoral": "Graduate;PhD", "Graduate; Professional; Doctoral": "Graduate;Professional;PhD",
           # Not a class year in the seed: listed for every level, flagged Needs verification, and the seed's
           # own wording is kept in listing_details.eligible_levels_source.
           "Program-specific": UG + ";Graduate", "Student organization": UG + ";Graduate"}
@@ -34,12 +40,15 @@ LEVEL_OVERRIDES = {"PF-004": "Junior;Senior",            # "Upper-class BBA stud
                    "PF-018": "Sophomore;Junior",         # "Second- or third-year ... Honors students"
                    "PF-028": "Senior", "PF-029": "Senior",  # "Graduating Film and Media Arts majors"
                    "PF-036": "Sophomore;Junior",         # "Sophomore or junior"
-                   "PF-037": "Junior"}                   # "Apply during undergraduate junior ... year"
+                   "PF-037": "Junior",                   # "Apply during undergraduate junior ... year"
+                   "PF-062": "Masters",                  # "pursuing a master's degree in ..."
+                   "PF-070": "Masters"}                  # "Applicants to any SMU Cox MS program"
 TYPE = {"Scholarship": "Scholarship", "External scholarship": "Scholarship", "Scholarship application pool": "Scholarship",
         "Grant": "Grant", "Emergency aid": "Grant", "Travel grant": "Grant", "Research grant": "Grant",
         "Project grant": "Grant", "Internship grant": "Grant", "Organization grant": "Grant",
         "Fellowship": "Fellowship", "Research fellowship": "Fellowship", "Dissertation fellowship": "Fellowship",
         "Project fellowship": "Fellowship", "Paid research": "Assistantship", "Paid internship": "Assistantship",
+        "Paid research assistantship": "Assistantship",
         "Prize": "Award", "Competition": "Award"}
 # (consideration_method, nominator) read from application_route; default is a separate application.
 METHOD = {"PF-009": ("Department nomination", "Your Ph.D. department (ask the director of graduate studies)"),
@@ -50,13 +59,37 @@ METHOD = {"PF-009": ("Department nomination", "Your Ph.D. department (ask the di
           "PF-036": ("Department nomination", "SMU Office of National Undergraduate Fellowships"),
           "PF-037": ("Department nomination", "SMU campus nomination (Office of National Undergraduate Fellowships)"),
           "PF-011": ("Unconfirmed", ""), "PF-023": ("Unconfirmed", ""), "PF-024": ("Unconfirmed", ""),
-          "PF-025": ("Unconfirmed", ""), "PF-026": ("Unconfirmed", ""), "PF-027": ("Unconfirmed", "")}
+          "PF-025": ("Unconfirmed", ""), "PF-026": ("Unconfirmed", ""), "PF-027": ("Unconfirmed", ""),
+          # Dec 7 batch, read from application_route
+          "PF-040": ("Department nomination", "Your Ph.D. department (one nominee per department)"),
+          "PF-041": ("Department nomination", "Your Ph.D. department (limited nominations)"),
+          "PF-042": ("Department nomination", "Your Ph.D. department (one nominee per department)"),
+          "PF-056": ("Department nomination", "Graduate Program in Religious Studies Steering Committee"),
+          "PF-068": ("Department nomination", "Mathematics graduate program"),
+          "PF-065": ("Unconfirmed", ""), "PF-066": ("Unconfirmed", "")}
+# How an applicant is considered automatically (admission_trigger), from application_route.
+TRIGGER = {"PF-045": "Applying to the SMU Economics Ph.D. program",
+           "PF-067": "The Mathematics Ph.D. application (explain what you know about Richard Haberman's work)",
+           "PF-070": "Applying to any SMU Cox MS program",
+           "PF-071": "Answering Yes to ambassador consideration on the Cox MS application",
+           "PF-073": "The Meadows audition or portfolio for admission"}
 # (administering_school, eligible_schools, eligible_programs) only where the seed names the school.
 SCHOOL = {"PF-003": ("MOODY", "", ""), "PF-004": ("COX", "COX", "COX:BBA"), "PF-008": ("DEDMAN", "DEDMAN", ""),
           "PF-009": ("MOODY", "", ""), "PF-010": ("MOODY", "", ""), "PF-011": ("DEDMAN", "", ""),
           "PF-015": ("LYLE", "", ""), "PF-016": ("DEDMAN", "DEDMAN", ""), "PF-017": ("DEDMAN", "DEDMAN", ""),
           "PF-027": ("MEADOWS", "", ""), "PF-028": ("MEADOWS", "MEADOWS", "MEADOWS:BA-FILM"),
-          "PF-029": ("MEADOWS", "MEADOWS", "MEADOWS:BA-FILM"), "PF-038": ("", "PERKINS", "PERKINS:MDIV")}
+          "PF-029": ("MEADOWS", "MEADOWS", "MEADOWS:BA-FILM"), "PF-038": ("", "PERKINS", "PERKINS:MDIV"),
+          # Dec 7 batch
+          "PF-040": ("MOODY", "", ""), "PF-041": ("MOODY", "", ""), "PF-042": ("MOODY", "", ""),
+          "PF-045": ("DEDMAN", "DEDMAN", ""), "PF-052": ("SIMMONS", "", ""),
+          "PF-053": ("MEADOWS", "MEADOWS", ""), "PF-054": ("LAW", "LAW", ""),
+          "PF-055": ("PERKINS", "PERKINS", ""), "PF-056": ("DEDMAN", "DEDMAN", ""),
+          "PF-057": ("PERKINS", "PERKINS;DEDMAN", ""), "PF-058": ("PERKINS", "", ""),
+          "PF-062": ("DEDMAN", "DEDMAN", ""), "PF-063": ("COX", "", ""), "PF-064": ("MEADOWS", "", ""),
+          "PF-065": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"), "PF-066": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"),
+          "PF-067": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"), "PF-068": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"),
+          "PF-069": ("DEDMAN", "DEDMAN", ""), "PF-070": ("COX", "COX", ""), "PF-071": ("COX", "COX", ""),
+          "PF-072": ("LYLE", "LYLE", ""), "PF-073": ("MEADOWS", "MEADOWS", "")}
 # What the money pays for, from funding_use. "Education" stays "Not stated" for tuition: the seed
 # does not split tuition from other education costs.
 PAYS = {"Tuition": ("Tuition and fees", "Yes"), "Tuition and education expenses": ("Tuition and fees", "Yes"),
@@ -97,6 +130,13 @@ TAGS = {"Research": ["PF-008", "PF-009", "PF-010", "PF-011", "PF-012", "PF-013",
         "Business": ["PF-004", "PF-030", "PF-031"], "Arts": ["PF-027", "PF-028", "PF-029"],
         "Public Service": ["PF-006", "PF-007", "PF-020", "PF-037"], "Emergency Aid": ["PF-002"],
         "Community Service": ["PF-007", "PF-020"], "STEM": ["PF-015", "PF-036"]}
+for _tag, _ids in {"Research": ["PF-045", "PF-046", "PF-052", "PF-056", "PF-057", "PF-061", "PF-064", "PF-068",
+                                "PF-069"],
+                   "Public Service": ["PF-054", "PF-061"], "Arts": ["PF-053", "PF-064", "PF-073"],
+                   "Business": ["PF-063", "PF-070", "PF-071"], "Law": ["PF-054"],
+                   "STEM": ["PF-065", "PF-066", "PF-067", "PF-068", "PF-072"], "Engineering": ["PF-072"],
+                   "First-Generation": ["PF-052"], "Study Abroad": ["PF-057"]}.items():
+    TAGS.setdefault(_tag, []).extend(_ids)
 UNSURE = ("confirm", "verify", "unverified", "unclear")
 
 
@@ -111,17 +151,58 @@ NOT_FUNDING = {
               "compensate students for their research time. No stipend or tuition support is named.",
     "PF-019": "Paid internship: the official page says only that students are paid four times during the "
               "internship. No stipend, grant, or tuition support is named.",
+    # Dec 7 fellowship batch, decided by jessica ("yes hide"): kept as records, hidden from students.
+    "PF-052": "No money named: McNair is a research-preparation program; the official page names no stipend, "
+              "grant, or tuition support.",
+    "PF-063": "Paid job: the official page describes paid research placements (wages), with no stipend or "
+              "tuition support.",
 }
+# Not imported yet (still open questions), with the reason. Every real listing needs an official page.
+HOLD = {"PF-071": "Cox MS Admission Ambassador Scholarship: the only source is an admissions office email; "
+                  "there is no public page to link students to."}
+INCOMING_NOTE = "for incoming/admitted applicants"
+# Rows whose text names both new and current students.
+STATUS_OVERRIDES = {"PF-062": "Both",   # SMU undergraduates continuing into a Dedman master's
+                    "PF-072": "Both"}   # "Admitted incoming first-year ... and continuing Lyle students"
+
+
+def pays_for(use):
+    """(pays_for_category, helps_with_tuition) from the sheet's funding_use. The Dec 7 batch lists several
+    uses separated by semicolons (e.g. "Stipend;Tuition;Health insurance"); the strongest one decides."""
+    if use in PAYS:
+        return PAYS[use]
+    parts = {p.strip().lower() for p in (use or "").split(";") if p.strip()}
+    if not parts:
+        return ("Not stated", "Not stated")
+    if "tuition" in parts:
+        return ("Tuition waiver and stipend", "Yes") if "stipend" in parts else ("Tuition and fees", "Yes")
+    if "stipend" in parts:
+        return ("Stipend", "No")
+    if "wages" in parts:
+        return ("Wages for work", "No")
+    if any(w in p for p in parts for w in ("research", "project", "dissertation")):
+        return ("Research and project expenses", "No")
+    if "travel" in parts:
+        return ("Travel reimbursement", "No")
+    if "education" in parts:
+        return ("General education costs", "Not stated")
+    raise KeyError(f"funding_use '{use}' has no pays-for rule in pony/seed.py")
 
 
 def convert(rows, template_cols):
     imp, det = [], []
     for r in rows:
         k = r["opportunity_id"].strip()
+        if k in HOLD:
+            continue
         method, nominator = METHOD.get(k, ("Separate application", ""))
+        if k in TRIGGER:
+            method = "Automatic with admission"
+        incoming = INCOMING_NOTE in (r["eligibility_and_cycle_notes"] or "").lower()
         admin, schools, programs = SCHOOL.get(k, ("", "", ""))
-        pays, tuition = PAYS[r["funding_use"]]
-        bits = [r["funding_use"] + "."]
+        pays, tuition = pays_for(r["funding_use"])
+        use = ", ".join(p.strip() for p in (r["funding_use"] or "").split(";") if p.strip())
+        bits = [(use[:1].upper() + use[1:] + ".") if use else "What it pays for is not stated."]
         if r["amount_terms"]:
             bits.append(r["amount_terms"])
         bits.append(f"Cycle: {r['cycle']} ({r['cycle_status'].replace('_', ' ')} as of {r['checked_on']}).")
@@ -130,9 +211,9 @@ def convert(rows, template_cols):
         tags = [t for t, ids in TAGS.items() if k in ids]
         imp.append({
             "title": r["title"], "provider": r["provider"], "funding_type": TYPE[r["funding_type"]],
-            "eligible_levels": LEVEL_OVERRIDES.get(k, LEVELS[r["eligible_levels"]]), "student_status": "Continuing",
+            "eligible_levels": LEVEL_OVERRIDES.get(k, LEVELS[r["eligible_levels"]]), "student_status": STATUS_OVERRIDES.get(k, "Incoming" if incoming else "Continuing"),
             "administering_school": admin, "eligible_schools": schools, "eligible_programs": programs,
-            "consideration_method": method, "admission_trigger": "", "nominator": nominator,
+            "consideration_method": method, "admission_trigger": TRIGGER.get(k, ""), "nominator": nominator,
             "description": " ".join(bits), "award_amount": r["amount_usd"], "deadline": r["deadline"],
             "official_info_url": r["official_url"], "application_url": "",
             "eligibility_requirements": r["eligibility"], "eligibility_min_gpa": "", "selection_factors": "",
@@ -141,7 +222,7 @@ def convert(rows, template_cols):
         assert list(imp[-1]) == template_cols
         det.append({
             "source_key": k, "title": r["title"], "provider": r["provider"], "opportunity_type": r["funding_type"],
-            "funding_use": r["funding_use"], "pays_for_category": pays, "helps_with_tuition": tuition,
+            "funding_use": use, "pays_for_category": pays, "helps_with_tuition": tuition,
             "amount_terms": r["amount_terms"], "eligible_levels_source": r["eligible_levels"],
             "eligibility_text": r["eligibility"],
             "masters_eligibility": MASTERS.get(k, "Not eligible"),
@@ -157,8 +238,40 @@ def template_columns():
     return next(csv.reader(open(TEMPLATE, encoding="utf-8-sig")))
 
 
-def read_seed(path=SEED):
+def _read(path):
     return list(csv.DictReader(open(path, encoding="utf-8-sig")))
+
+
+def read_seed(path=SEED):
+    """The seed sheet, with the Dec 7 batch applied: each checked update replaces its row (same ID, so the
+    listing and every student save are kept), and the new opportunities are added after."""
+    rows = _read(path)
+    if Path(path) != SEED:
+        return rows                                   # another sheet: import exactly that sheet
+    by_id = {r["opportunity_id"].strip(): i for i, r in enumerate(rows)}
+    if BATCH_UPDATES.exists():
+        for u in _read(BATCH_UPDATES):
+            k = u["opportunity_id"].strip()
+            if k not in by_id:
+                raise ValueError(f"update row {k} is not in the seed sheet")
+            rows[by_id[k]] = u
+    if BATCH_NEW.exists():
+        for n in _read(BATCH_NEW):
+            k = n["opportunity_id"].strip()
+            if k in by_id:
+                raise ValueError(f"new row {k} already exists; put it in the updates sheet")
+            by_id[k] = len(rows)
+            rows.append(n)
+    return rows
+
+
+def version():
+    """Fingerprint of everything that decides the imported listings, so a changed sheet loads once."""
+    import hashlib
+    h = hashlib.sha1()
+    for p in (SEED, BATCH_NEW, BATCH_UPDATES, Path(__file__)):
+        h.update(p.read_bytes() if p.exists() else b"")
+    return h.hexdigest()[:12]
 
 
 def to_csv_text(data):
@@ -174,4 +287,4 @@ def write_outputs(path=SEED):
     imp, det = convert(rows, template_columns())
     OUT_IMPORT.write_text(to_csv_text(imp), encoding="utf-8")
     OUT_DETAILS.write_text(to_csv_text(det), encoding="utf-8")
-    return len(rows)
+    return len(imp)

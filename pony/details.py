@@ -40,6 +40,27 @@ def _date(v, col, probs):
         return None
 
 
+def rekey(det_rows):
+    """Listings are matched by title + provider on import. When a checked update renames a listing (new
+    title or provider under the same source_key), rename the stored listing first, so the import updates it
+    in place (same scholarship_id, student saves kept) instead of adding a second copy. Returns rows renamed."""
+    renamed = 0
+    try:
+        with db.transaction() as conn, conn.cursor() as cur:
+            for r in det_rows:
+                cur.execute("UPDATE scholarships s JOIN listing_details d ON d.scholarship_id = s.scholarship_id "
+                            "SET s.title = %s, s.provider = %s "
+                            "WHERE d.source_key = %s AND (s.title <> %s OR s.provider <> %s)",
+                            (r["title"].strip(), r["provider"].strip(), r["source_key"].strip(),
+                             r["title"].strip(), r["provider"].strip()))
+                renamed += cur.rowcount
+    except Exception:
+        return 0                      # first build: no listing_details rows yet
+    if renamed:
+        db.invalidate()
+    return renamed
+
+
 def load(text, dry_run=False):
     """Returns a report dict: rows, matched, unmatched [(row, title)], errors [(row, message)]."""
     reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))

@@ -384,7 +384,7 @@ def details_html(r):
     if r.get("opens_on"):
         status += f"; opens {short_date(r['opens_on'])}"
     rows = [("Who can apply", f"{r['eligible_levels_source']}" + (f". {r['eligibility_text']}" if r.get("eligibility_text") else "")),
-            ("What it pays for", r.get("funding_use") + (f" ({r['amount_terms']})" if r.get("amount_terms") else "")),
+            ("What it pays for", (r.get("funding_use") or "Not stated") + (f" ({r['amount_terms']})" if r.get("amount_terms") else "")),
             ("Can it help pay tuition?", TUITION_WORDS.get(r["helps_with_tuition"], r["helps_with_tuition"])),
             ("Application status", status),
             ("How to apply", r.get("application_route")),
@@ -398,7 +398,9 @@ def details_html(r):
     links = []
     if r.get("info_url"):
         links.append(f'<a href="{e(r["info_url"])}" target="_blank" rel="noopener">Official source ↗</a>')
-    for n, u in enumerate([x.strip() for x in (r.get("supporting_urls") or "").split("|") if x.strip()], start=1):
+    import re as _re
+    sup = [x.strip() for x in _re.split(r"[|;]", r.get("supporting_urls") or "") if x.strip()]
+    for n, u in enumerate([x for x in sup if x.startswith(("http://", "https://"))], start=1):
         links.append(f'<a href="{e(u)}" target="_blank" rel="noopener">Supporting page {n} ↗</a>')
     checked = f"{e(r['source_key'])} · checked {short_date(r.get('checked_on'))}" if r.get("checked_on") else ""
     foot = " &middot; ".join(x for x in [checked] + links if x)
