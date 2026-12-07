@@ -57,11 +57,29 @@ DARK_WIDGETS = """
   [data-testid="stCode"] pre, [data-testid="stCode"] code, .stApp code {background:var(--pf-soft) !important; color:var(--pf-ink) !important;}
   [data-testid="stCheckbox"] label span, [data-testid="stRadio"] label span {border-color:var(--pf-muted);}
   [data-testid="stMultiSelect"] span[data-baseweb="tag"] {background:var(--pf-chip) !important; color:var(--pf-ink) !important;}
-  [data-testid="stDialog"] > div > div, div[role="dialog"] {background:var(--pf-surface) !important; color:var(--pf-ink) !important;}
+  [data-testid="stDialog"] > div > div, [role="dialog"] {background:var(--pf-surface) !important; color:var(--pf-ink) !important;}
   [data-testid="stTopNavLinkContainer"] a:hover {background:var(--pf-chip) !important;}
   [data-testid="stDataFrame"] {filter:invert(0.88) hue-rotate(180deg);}
   [data-testid="stAlertContainer"] {background:var(--pf-chip) !important; color:var(--pf-ink) !important;}
   [data-testid="stAlertContainer"] p, [data-testid="stAlertContainer"] strong {color:var(--pf-ink) !important;}
+  /* chat: input box, message bubbles, avatars (Dec 2026 dark-mode fix) */
+  [data-testid="stChatInput"], [data-testid="stChatInput"] > div, [data-testid="stChatInput"] div:has(> textarea),
+  [data-testid="stBottom"], [data-testid="stBottomBlockContainer"], [data-testid="stBottom"] > div {
+      background:var(--pf-field) !important; border-color:var(--pf-line) !important;}
+  [data-testid="stBottom"], [data-testid="stBottom"] > div {background:var(--pf-bg) !important;}
+  .stApp [data-testid="stChatInputTextArea"] {background:transparent !important;}
+  [data-testid="stChatInputSubmitButton"] {background:var(--pf-chip) !important; color:var(--pf-ink) !important;}
+  [data-testid="stChatInputSubmitButton"]:not(:disabled) {background:var(--pf-red) !important; color:#FFFFFF !important;}
+  [data-testid="stChatMessage"] {background:var(--pf-soft) !important; border:1px solid var(--pf-line);}
+  [data-testid="stChatMessage"] [data-testid="stChatMessageContent"], [data-testid="stChatMessage"] p {color:var(--pf-ink) !important;}
+  [data-testid^="stChatMessageAvatar"] {background:var(--pf-chip) !important; color:var(--pf-blue) !important;}
+  [data-testid^="stChatMessageAvatar"] svg, [data-testid^="stChatMessageAvatar"] span {color:var(--pf-blue) !important; fill:currentColor;}
+  [data-testid="stPopoverButton"] {border:1px solid var(--pf-line) !important; color:var(--pf-ink) !important;}
+  [data-testid="stPopoverButton"] span, [data-testid="stPopoverButton"] svg {color:var(--pf-blue) !important;}
+  [data-testid="stFileUploaderDropzone"] {background:var(--pf-field) !important; border-color:var(--pf-line) !important;}
+  [data-testid="stFileUploaderDropzone"] span, [data-testid="stFileUploaderDropzone"] small {color:var(--pf-muted) !important;}
+  [data-testid="stFileUploaderFile"] {color:var(--pf-ink) !important;}
+  [data-testid="stSidebar"], [data-testid="stSidebarContent"] {background:var(--pf-surface) !important;}
 """
 
 CSS = """

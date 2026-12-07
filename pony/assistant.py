@@ -93,6 +93,19 @@ def load_passages():
     return passages
 
 
+_index = None
+_index_lock = __import__("threading").Lock()
+
+
+def get_index():
+    """The guide index, built once per server process (the warm-up builds it at start)."""
+    global _index
+    with _index_lock:
+        if _index is None:
+            _index = build_index()
+        return _index
+
+
 def build_index():
     client = chromadb.EphemeralClient()
     col = client.get_or_create_collection("ponyfunds_guides", embedding_function=HashingEmbedding(),

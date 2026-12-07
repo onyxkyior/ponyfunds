@@ -1,0 +1,13 @@
+Alex Rivera
+Dallas, TX | alex.rivera@example.com | (555) 010-2233
+EDUCATION
+Southern Methodist University, Cox School of Business, Dallas, TX
+Master of Science in Business Analytics (MSBA), Expected May 2027
+GPA: 3.72/4.00
+University of Texas at Arlington
+Bachelor of Business Administration, Finance, May 2023
+EXPERIENCE
+Data Analyst Intern, Acme Health, Summer 2026
+- Built Python and SQL dashboards; machine learning model for churn
+LEADERSHIP
+President, SMU Graduate Analytics Club; volunteer tutor (community service)

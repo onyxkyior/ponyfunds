@@ -18,6 +18,8 @@ def _first_run_setup():
 
 try:
     _first_run_setup()
+    from pony import warmup
+    warmup.start()   # fills the in-memory results in the background (once per server start)
 except RuntimeError as e:
     st.markdown(ui.wordmark_html(), unsafe_allow_html=True)
     st.error(f"Pony Funds could not finish its first-time setup: {e}")
@@ -116,6 +118,10 @@ if user:
 # A Save or Track click from a guest sends them to sign in, then back to the listing.
 if st.session_state.pop("go_to", None) == "account" and user is None:
     st.switch_page(pages["account"])
+
+# Ask Pony: the chat assistant button that floats on every page.
+from pony import chat_widget
+chat_widget.floating_button()
 
 current.run()
 ui.footer()

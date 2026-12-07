@@ -412,7 +412,12 @@ def run_readonly(safe_sql):
     Call check_sql first. This is a second, independent safety net: even if a write slipped
     past check_sql, MySQL refuses it inside a read-only transaction.
     Returns (column names, rows as dicts, True if the MAX_ROWS limit was reached, so more may exist).
+    The answer is remembered until data changes (see db.cached), so repeat questions are instant.
     """
+    return db.cached(("readonly", safe_sql), lambda: _run_readonly_now(safe_sql))
+
+
+def _run_readonly_now(safe_sql):
     conn = db.connect(**config.sql_chat_login())
     try:
         with conn.cursor() as cur:

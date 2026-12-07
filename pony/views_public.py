@@ -26,7 +26,11 @@ def home():
     if go and question.strip():
         st.session_state["chat_pending"] = question.strip()
         st.switch_page(common.page("find"))
-    b1, b2, b3, _ = st.columns([1.1, 1, 1, 1.4])
+    b1, b2, b3, b4 = st.columns([1.1, 1, 1, 1.4])
+    if b4.button("Match my resume", key="home-resume", width="stretch", icon=":material/upload_file:",
+                 help="Opens Ask Pony. Attach a PDF or Word resume; it is read in memory and never saved."):
+        from . import chat_widget
+        chat_widget.chat_dialog()
     if b1.button("Browse scholarships", key="home-browse", width="stretch"):
         st.switch_page(common.page("find"))
     if b2.button("Match Me", key="home-match", width="stretch"):
@@ -491,9 +495,8 @@ def suggest_scholarship():
 
 
 # ---------------------------------------------------------------------------
-@st.cache_resource(show_spinner=False)
 def _guide_index():
-    return assistant.build_index()
+    return assistant.get_index()
 
 
 def scholarship_assistant():
