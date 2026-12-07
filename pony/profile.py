@@ -212,6 +212,7 @@ def _option_label(r):
         short = [a for a in r["aliases"] if len(a) <= 8 and a.replace(".", "").isupper() and a not in lab]
         if short:
             lab += f" — also: {', '.join(short[:3])}"
-    if r.get("status_note"):
-        lab += " *"
+    if r.get("status_note") and r.get("display_name") and r.get("program_name") \
+            and r["program_name"].lower() not in lab.lower():
+        lab += f" (registrar name: {r['program_name']})"
     return lab

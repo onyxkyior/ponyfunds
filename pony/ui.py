@@ -179,6 +179,10 @@ CSS = """
     .pf-hero p {font-size:18px;}
     a.pf-wordmark {font-size:26px;}
   }
+  /* Program pickers: tall enough to show a whole school's list (e.g. all 9 Cox master's) at once. */
+  [data-testid="stMultiSelectDropdown"], [data-testid="stSelectboxDropdown"] {max-height:min(640px, 78vh) !important;}
+  [data-testid="stMultiSelectDropdown"] [role="listbox"], [data-testid="stSelectboxDropdown"] [role="listbox"] {
+      max-height:min(636px, calc(78vh - 4px)) !important; height:auto !important;}
   __DARK__
 </style>
 """.replace("__LIGHT__", LIGHT_VARS)
