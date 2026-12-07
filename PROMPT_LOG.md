@@ -251,3 +251,10 @@ What changed: connection reuse, in-memory results and a warm-up (`pony/db.py`, `
 colors for the chat box, chat bubbles and Display button (`pony/ui.py`); Ask Pony, a chat on every page that
 searches MySQL, reads our guides (RAG) and can match an uploaded resume read in memory only
 (`pony/pony_chat.py`, `pony/chat_widget.py`).
+
+## Dec 7, 2026 overnight (round 3 follow-up)
+- Program picker: tall dropdown (all 9 Cox master's at once), registrar name instead of an asterisk, contains
+  search with no "Select all" row (on a phone, typing "msaib" + Enter could pick "Select 8 matches").
+- Imported the checked fellowship sheet (25 new, 9 updates); hid McNair and Niemi as jessica decided; held
+  PF-071 (no public page). Live site reloads the sheets once when they change.
+- Public sign-off screenshots saved to /mnt/project-files/signoff/.

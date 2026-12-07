@@ -137,6 +137,23 @@ sample catalog, the demo students, and the logins `jessica`, `raissa` (admins) a
 * Listings with a missing or unconfirmed detail appear under **Admin Management >
   Needs review**.
 
+## Dec 7 fellowship sheet: now 63 records, 58 shown
+
+The checked fellowship sheet (`pony_funds_fellowships_checked.xlsx`) is in `data/` as two CSVs with the seed's
+18 columns: `pony_funds_fellowships_new.csv` (25 new, PF-040 to PF-073) and
+`pony_funds_fellowships_updates.csv` (9 checked replacements for PF-006, 007, 009, 010, 011, 015, 016, 017, 018).
+`pony/seed.py` applies them on top of the seed: an update replaces its row under the same ID, so the listing
+and every student save are kept. If an update renames a listing, `details.rekey` renames the stored row first,
+so the import never adds a second copy. Running `python scripts/import_seed.py` twice adds 0 the second time.
+
+* **Hidden as records** (kept, not shown to students or either chat): PF-013, PF-016, PF-019 (paid jobs, Dec 7
+  review), PF-052 McNair (no money named) and PF-063 Niemi (paid job), as the team decided.
+* **Held out:** PF-071 Cox MS Admission Ambassador Scholarship. Its only source is an admissions email, and
+  every real listing needs an official page.
+* Incoming-applicant awards (Ph.D. and seminary fellowships, Cox MS merit) are stored as `Incoming`.
+* The live site reloads the sheets once when they change (`demo_data.ensure_verified_current`, version in
+  `app_meta`). Totals now: 63 records, 58 shown, 51 current, 8 accepting applications.
+
 ## The real catalog: the team's 39-record research sheet (Dec 7, 2026)
 
 Setup and **Reset demo data** now load the team's research sheet `data/pony_funds_smu_seed.csv`:
@@ -156,7 +173,7 @@ No fictional listings are loaded. Blank amounts, dates, and other unknowns stay 
   with the reason and hidden from student search and both chats: PF-013 Undergraduate Research Assistantship,
   PF-016 Hamilton Undergraduate Research Scholars Program, and PF-019 Hegi ACCESS Internship Program.
   Admins still see all 39. The rules are in `pony/seed.py` (`NOT_FUNDING`).
-* "Accepting applications" means the sheet records `open` (4 records). "Upcoming", "cycle unconfirmed", and
+* "Accepting applications" means the sheet records `open`. "Upcoming", "cycle unconfirmed", and
   "unknown" are shown as they are, never as open and never as closed.
 * The older 47-listing catalog plus fictional samples is still available: set `PONY_DATASET=classic`
   (or `[demo] dataset = "classic"` in secrets) before setup.

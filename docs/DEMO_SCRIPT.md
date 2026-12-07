@@ -20,7 +20,7 @@ Streamlit secrets (`demo_password`).
 
 | Time | Who | Do this | Say this (short) |
 |---|---|---|---|
-| 0:00 | Jessica | **Home** (public link, on screen or phone) | "Pony Funds is live on the web. 39 real SMU records from official pages; 36 are funding and 4 are accepting applications right now." |
+| 0:00 | Jessica | **Home** (public link, on screen or phone) | "Pony Funds is live on the web. 63 real SMU records from official pages; 58 are funding and 8 are accepting applications right now." |
 | 0:30 | Jessica | Click **Ask Pony** (bottom-right, on every page) → drop `resume_msba.pdf` with the paperclip → Enter | "Our assistant reads a resume in memory only, never saved. It found MSBA, Cox, graduating 2027, GPA 3.72, and matched it to real opportunities, accepting applications first, each with why it may fit and the official link." |
 | 1:15 | Jessica | In the same chat type `only ones accepting applications` | "It remembers the conversation. Every listing comes from MySQL, not from the AI's imagination." |
 | 1:45 | Raissa | **Scholarship Explorer** → open one card's details | "Who can apply, what it pays for, tuition or not, status, how to apply, official source. A JOIN of scholarships and listing_details." |

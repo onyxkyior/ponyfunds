@@ -1,5 +1,28 @@
 # Test report
 
+## Dec 7, 2026 (round 3): shared program catalog, fellowship sheet, public sign-off
+
+Local (cloud container, MariaDB 10.11) after the fellowship import:
+
+| Check | Result |
+|---|---|
+| `tests/e2e_verified.js` (browser, desktop): 63 records, 58 shown, Home and Explorer counts read from the database | 79/79 |
+| `tests/e2e_ask_pony.js` (desktop and phone) | 22/22 (one transient phone failure passed on rerun) |
+| `scripts/import_seed.py` run twice | 1st: 24 added, 39 updated; 2nd: 0 added, 63 updated |
+| Program picker search (contains match): `msaib` 1 result, `MBA` 5, `msm` 3 with full names, `sports management` 1 | pass |
+
+Earlier in round 3 (before the fellowship sheet): test_counts_and_catalog 37/37, test_features 79/79,
+test_smart_search 54/54, test_server_rules 56/56, test_sql_chat 59/59, test_verified_catalog 49/49. These suites
+build their own test database as the MySQL root user and were not rerun after the fellowship import; their
+count expectations still say 39 records in places (`test_verified_catalog.py`).
+
+Public site (https://ponyfunds-smu.streamlit.app, signed out), screenshots in `/mnt/project-files/signoff/`:
+Explorer, Master's, Cox shows all 9 Cox master's programs plus 4 dual degrees on desktop and phone; MSAIB and MBA
+stay selected and carry into Match Me; a fresh Match Me has class year "Not answered" and GPA off; Home shows
+51 current and 8 accepting; Ask the Catalog "Which fellowships for incoming students help pay tuition?" returned
+the same 4 rows as the database (PF-040, 042, 045, 062); "im an incoming msaib student at cox" gives the same
+2 Conditional listings in Explorer search as Match Me.
+
 ## Dec 7, 2026: the team's 39-record research sheet
 
 Run in the cloud container on MariaDB 10.11, after loading `data/pony_funds_smu_seed.csv` as the catalog.
