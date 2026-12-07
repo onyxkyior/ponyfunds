@@ -51,6 +51,8 @@ Admins also get **Analytics** and **Demo SQL** (both CRUD sets' SQL, the view, t
 | **Analytics** | **Insights** (public) and **Analytics** (admin) | `pony/views_insights.py`, `pony/insights.py`, `INSIGHTS_*` queries |
 | **LLM 1: SQL-chat** | **Ask the Catalog** | `pony/sql_chat.py` |
 | **LLM 2: RAG** | **Knowledge Assistant** | `pony/assistant.py` (ChromaDB + Claude) |
+| **Beyond the rubric: Ask Pony** | Chat button on **every page** (bottom-right); **Match my resume** on Home | `pony/pony_chat.py` (resume reading, matching, RAG + Claude), `pony/chat_widget.py` |
+| Speed on a far-away database | Every page after the first visit | `pony/db.py` (connection reuse + remembered results), `pony/warmup.py` |
 | Database features | Demo SQL page | `sql/insights.sql`: 2 history tables, 5 triggers, 1 view |
 
 Both AI features need an Anthropic API key (SETUP.md explains where to paste it). Without

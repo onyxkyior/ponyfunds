@@ -137,8 +137,10 @@ Share it with Raissa and your instructor.
   and wait a minute.
 * **Changing a secret later** (like adding the API key): on share.streamlit.io, open your app's
   **⋮ menu → Settings → Secrets**, edit, **Save**. The app restarts by itself.
-* **Pages take a few seconds** (about 10 to 15 seconds for a chat answer) because the database is in
-  Denmark and the website runs in the US.
+* **Speed:** the database is in Denmark, so the app keeps connections open and remembers results in memory.
+  After the first visit following a restart, pages open in under a second. If you change data outside the
+  app (for example with the import script), the site notices within about a minute; to see it at once,
+  use **⋮ → Reboot** on share.streamlit.io.
 * **Your data stays.** The database lives in Azure, so listings, saved awards and the change log
   survive restarts. The first-time setup only runs on an empty database; it never erases data.
 * **Reset before a demo:** sign in as `jessica` → *Admin* → *Demo SQL* → *Reset demo data*.

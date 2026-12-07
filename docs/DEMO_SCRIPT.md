@@ -1,21 +1,40 @@
-# Pony Funds: 8-minute live demo script
+# Pony Funds: live demo script (5 minutes, Tuesday Dec 8, 2026)
 
-Run the **real Streamlit app**: the public link (see HOSTING.md), or on your laptop with `.\start_windows.bat`. Never the HTML preview.
-Backup screenshots for every step are in `docs/screenshots/demo/` in case something fails live.
+Run the **real Streamlit app** at **https://ponyfunds-smu.streamlit.app** (works from any laptop or phone, no install).
+Never the HTML preview. Backup screenshots are in `docs/screenshots/seed/` in case something fails live.
 
 ## Before class (10 minutes)
 
-1. Start MySQL (it starts with Windows) and run `.\start_windows.bat`.
-2. Sign in as `jessica` → *Admin* → *Demo SQL* → *Rehearsal tools* → tick the box →
-   **Reset demo data**. Sign out.
-3. Open these tabs in the browser, signed out: Home, Insights.
+1. Open https://ponyfunds-smu.streamlit.app about 10 minutes early. If it says the app is asleep, click
+   **Yes, get this app back up** and wait about a minute.
+2. Click through Home, Scholarship Explorer, Insights and Ask the Catalog once. This loads the data into the
+   app's memory, so every page is instant during the demo (the database is in Denmark; without this the
+   first visit to each page takes a few seconds).
+3. Have the demo resume ready on the laptop: `tests/fixtures/resume_msba.pdf` (a made-up MSBA student) or your own.
 4. Zoom the browser to 110-125% so the room can read it.
-5. If you have an API key, check one question on Ask the Catalog works. If not, plan to
-   use the example buttons (they work without a key and say so).
 
-Password for all three demo logins: `PonyFunds-Demo-2026`.
+Logins on the public site: `jessica`, `raissa` (admins) and `maya` (student), with the password you set in
+Streamlit secrets (`demo_password`).
 
-## The demo (about 8 minutes, Tuesday Dec 8, 2026)
+## The 5-minute demo
+
+| Time | Who | Do this | Say this (short) |
+|---|---|---|---|
+| 0:00 | Jessica | **Home** (public link, on screen or phone) | "Pony Funds is live on the web. 39 real SMU records from official pages; 36 are funding and 4 are accepting applications right now." |
+| 0:30 | Jessica | Click **Ask Pony** (bottom-right, on every page) → drop `resume_msba.pdf` with the paperclip → Enter | "Our assistant reads a resume in memory only, never saved. It found MSBA, Cox, graduating 2027, GPA 3.72, and matched it to real opportunities, accepting applications first, each with why it may fit and the official link." |
+| 1:15 | Jessica | In the same chat type `only ones accepting applications` | "It remembers the conversation. Every listing comes from MySQL, not from the AI's imagination." |
+| 1:45 | Raissa | **Scholarship Explorer** → open one card's details | "Who can apply, what it pays for, tuition or not, status, how to apply, official source. A JOIN of scholarships and listing_details." |
+| 2:15 | Raissa | **Insights** → **Graduate students** → **Show the SQL** | "Public analytics, counted live in MySQL, plus a k-means grouping." |
+| 2:45 | Jessica | **Ask the Catalog** → **What funding can I apply for as a current SMU graduate student?** | "LLM feature 1, SQL-chat: question to SQL, checked, run read-only. 12 matches grouped by status." |
+| 3:20 | Jessica | **Knowledge Assistant** → Graduate → *Which awards fit me?* → **Get guidance** | "LLM feature 2, RAG over our guides plus the matching listings." |
+| 3:50 | Raissa | **Sign in** as `jessica` → **Admin Management** → edit one listing → **Change log** | "Admin CRUD, and a trigger records every change. Students have their own CRUD in My Applications." |
+| 4:30 | Both | Optional: switch **Display → Dark** | "Light, dark, or match your phone." Then: "Thank you. Questions?" |
+
+Tip: if a typed question in Ask the Catalog says the AI is off, that is expected without an API key. Use the
+example buttons; Ask Pony and the Explorer chat work fully without a key.
+
+## Longer version (8 minutes, from the earlier plan)
+
 
 The catalog is the team's research sheet: **39 real SMU records** (`data/pony_funds_smu_seed.csv`, checked Dec 6,
 2026). After the funding review, **36** are shown to students. Three are ordinary paid jobs and are kept only as
@@ -42,5 +61,7 @@ records: PF-013 Undergraduate Research Assistantship, PF-016 Hamilton Scholars, 
 * **A page shows an error:** say "let me show you the screenshot" and open the backup.
 * **The app won't start:** check MySQL is running (Windows: Services → MySQL84 or MySQL80 → Start).
 * **Data looks changed from a rehearsal:** Demo SQL → Reset demo data (takes a few seconds).
+* **A page feels slow:** it is loading from the database for the first time since a restart. Wait a few
+  seconds; after that it is instant. (Step 2 of "Before class" avoids this.)
 * **Ask the Catalog says the AI is off:** that is expected without a key. Use the example buttons.
 * **Signed out after refresh:** sign in again and wait for "Signing you in..." to finish.

@@ -240,3 +240,14 @@ The funding review hides 3 ordinary paid jobs from students (kept in the databas
 | "Open" used to mean "deadline not passed", which would call unconfirmed cycles open | "Accepting applications" now comes only from the sheet's `open` status |
 | The template has no place for status, tuition, or how to apply | New 1:1 `listing_details` table, LEFT JOINed into the catalog queries |
 | Closed records with past deadlines disappeared from the default Explorer view | Kept that behavior (they are closed) and the "Include listings whose deadline has passed" box shows them |
+
+## 10. Faster, dark mode, and an assistant on every page (Jessica, Dec 7, 2026)
+
+> "it's so slow ... it's a 5 min presentation we won't have time to wait ... dark mode looks a bit weird ...
+> i don't see a constant chat bot on the screen i can talk to, maybe drop even my resume to get scholarship
+> matches ... think big"
+
+What changed: connection reuse, in-memory results and a warm-up (`pony/db.py`, `pony/warmup.py`); dark-mode
+colors for the chat box, chat bubbles and Display button (`pony/ui.py`); Ask Pony, a chat on every page that
+searches MySQL, reads our guides (RAG) and can match an uploaded resume read in memory only
+(`pony/pony_chat.py`, `pony/chat_widget.py`).

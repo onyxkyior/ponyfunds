@@ -237,3 +237,28 @@ Demo SQL, assistant fallback, phone width, no script errors).
 * **Ask the Catalog in the browser preview (added Dec 2).** The preview now has the page. Its six example questions use queries written ahead of time (labeled "Demo query"), which also pass the real app's Python safety check and return the same row counts on MariaDB. Typed questions are written live by Claude through the viewer's claude.ai account when the published page allows it; otherwise the page says the live AI is needed. The catalog runs in an in-browser SQLite copy (sql.js) that holds only the public tables and is set to read-only. `tests/preview_ask_check.js` covers 25 safety-check cases, all six examples, three refused queries, and the live path with a stand-in for Claude.
 * **Hosting.** The app was not deployed to Streamlit Community Cloud. Follow `docs/DEPLOY.md`.
 * **Pony-head logo.** Not supplied, so the app uses the text wordmark.
+
+## Dec 7, 2026: speed, dark mode, Ask Pony
+
+**Speed.** Each query used to open a new encrypted connection to the database in Denmark, and a page ran
+6 to 40 queries, so pages took 10 to 15 seconds. Now connections are reused and read results are remembered
+in memory (cleared at once by any write through the app, and by a once-a-minute check for outside changes).
+A warm-up loads the busiest results when the app starts. Simulated Denmark delay (0.7 s per new connection,
+0.12 s per query), seconds per page:
+
+| Page | Before | After (warm) |
+|---|---|---|
+| Home | 9.8 | 0.5 |
+| Scholarship Explorer | 6.3 | 0.4 |
+| Insights | 20.6 | 1.7 |
+| Explorer chat question | 12.3 | 0.4 |
+
+**Ask Pony** (`tests/e2e_ask_pony.js`, 22 checks, desktop and 375 px phone, no API key): button on every
+page; graduate question with statuses and official links and no undergraduate-only awards; follow-up keeps
+context; PDF resume (MSBA, GPA 3.72, 2027) and Word resume (junior, CS, GPA 3.45) read correctly; contact details
+never repeated; how-to question answered from the guides; Home "Match my resume" opens the chat.
+
+**Reruns after the change:** test_verified_catalog 49/49, test_features 77/77, test_sql_chat 59/59,
+test_smart_search 51/51, test_server_rules 56/56 (MariaDB 10.11), e2e_verified 79/79.
+Not rerun: e2e_round3 and e2e_demo (they cover the old classic dataset, which the public site does not use).
+Not tested: Ask Pony with a real Anthropic key (the key is empty on the public site).
