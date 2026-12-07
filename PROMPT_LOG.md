@@ -258,3 +258,6 @@ searches MySQL, reads our guides (RAG) and can match an uploaded resume read in 
 - Imported the checked fellowship sheet (25 new, 9 updates); hid McNair and Niemi as jessica decided; held
   PF-071 (no public page). Live site reloads the sheets once when they change.
 - Public sign-off screenshots saved to /mnt/project-files/signoff/.
+- Dec 7 morning: kept PF-071 Cox Ambassador as an email-sourced listing (jessica: "keep as email opportunity").
+  Insights: every stat has "See the listings" and every chart bar/dot opens the listings behind it
+  (tests/e2e_insights_click.js). Live site now reruns its data setup when the sheets or catalog change.
