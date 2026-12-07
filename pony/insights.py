@@ -56,6 +56,76 @@ def load(group):
                          "by_program", "by_week", "completeness")}
 
 
+UG_CODES = {"Freshman", "Sophomore", "Junior", "Senior"}
+GRAD_CODES = {"Graduate", "Masters", "Professional", "PhD"}
+
+
+def band_of(amount):
+    """The same amount ranges as INSIGHTS_AMOUNT_BANDS."""
+    if amount is None:
+        return "Not published"
+    a = float(amount)
+    return ("Under $1,000" if a < 1000 else "$1,000 to $2,499" if a < 2500 else "$2,500 to $4,999" if a < 5000
+            else "$5,000 to $9,999" if a < 10000 else "$10,000 or more")
+
+
+def listings(group):
+    """Every listing the charts count for this group, with the columns each chart groups by."""
+    rows = run(q.INSIGHTS_LISTINGS, group)
+    for r in rows:
+        for col in ("schools", "levels", "level_codes", "programs"):
+            r[col] = [x for x in (r.get(col) or "").split("|") if x]
+        r["band"] = band_of(r["award_amount"])
+        d = r["deadline"]
+        r["week_start"] = date.fromordinal(d.toordinal() - d.weekday()) if d else None
+    return rows
+
+
+def drill(rows, dim, value=None, days=None):
+    """The listings behind one chart bar or one stat. dim names what the chart groups by."""
+    if dim == "all":
+        return list(rows)
+    if dim == "school":
+        if value == "Open to all SMU schools":
+            return [r for r in rows if not r["schools"]]
+        return [r for r in rows if value in r["schools"]]
+    if dim == "level":
+        return [r for r in rows if value in r["levels"]]
+    if dim == "program":
+        return [r for r in rows if value in r["programs"]]
+    if dim == "band":
+        return [r for r in rows if r["band"] == value]
+    if dim == "type":
+        return [r for r in rows if r["funding_type"] == value]
+    if dim == "method":
+        return [r for r in rows if r["consideration_method"] == value]
+    if dim == "source":
+        smu = value == "Run by an SMU school"
+        return [r for r in rows if (r["admin_school_id"] is not None) == smu]
+    if dim == "week":
+        return [r for r in rows if r["week_start"] == value]
+    if dim == "amount":
+        return [r for r in rows if r["award_amount"] is not None]
+    if dim == "due":
+        return [r for r in rows if r["days_left"] is not None and 0 <= r["days_left"] <= (days or 60)]
+    if dim == "has_school":
+        return [r for r in rows if r["schools"]]
+    if dim == "has_program":
+        return [r for r in rows if r["programs"]]
+    if dim == "undergrad":
+        return [r for r in rows if UG_CODES & set(r["level_codes"])]
+    if dim == "grad":
+        return [r for r in rows if GRAD_CODES & set(r["level_codes"])]
+    if dim == "missing":
+        test = {"No published amount": lambda r: r["award_amount"] is None,
+                "No published deadline": lambda r: r["deadline"] is None,
+                "Eligibility needs verification": lambda r: r["eligibility_status"] == "Needs verification",
+                "Process not confirmed": lambda r: r["consideration_method"] == "Unconfirmed",
+                "No official link on file": lambda r: not r["info_url"]}[value]
+        return [r for r in rows if test(r)]
+    raise ValueError(dim)
+
+
 def deadline_window(group, days):
     return run(q.INSIGHTS_DEADLINE_WINDOW, group, leading=(int(days),))
 

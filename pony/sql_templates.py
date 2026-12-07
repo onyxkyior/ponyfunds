@@ -531,6 +531,27 @@ SELECT DATE_SUB(s.deadline, INTERVAL WEEKDAY(s.deadline) DAY) AS week_start,
    {level_condition}
  GROUP BY week_start
  ORDER BY week_start"""
+# The listings behind any chart bar or stat (click to drill down). Same population as every chart above.
+INSIGHTS_LISTINGS = """
+SELECT s.scholarship_id, s.title, s.provider, s.funding_type, s.consideration_method, s.award_amount, s.deadline,
+       s.admin_school_id, s.eligibility_status, s.info_url, s.is_sample,
+       DATEDIFF(s.deadline, CURDATE()) AS days_left,
+       (SELECT GROUP_CONCAT(sc.school_name ORDER BY sc.school_name SEPARATOR '|')
+          FROM scholarship_schools ss JOIN schools sc ON sc.school_id = ss.school_id
+         WHERE ss.scholarship_id = s.scholarship_id)                                  AS schools,
+       (SELECT GROUP_CONCAT(lv.level_label ORDER BY lv.sort_order SEPARATOR '|')
+          FROM scholarship_levels l2 JOIN class_levels lv ON lv.level_code = l2.level_code
+         WHERE l2.scholarship_id = s.scholarship_id)                                  AS levels,
+       (SELECT GROUP_CONCAT(l3.level_code SEPARATOR '|')
+          FROM scholarship_levels l3 WHERE l3.scholarship_id = s.scholarship_id)      AS level_codes,
+       (SELECT GROUP_CONCAT(CONCAT(p.program_name, ' (', sc2.school_code, ')') SEPARATOR '|')
+          FROM scholarship_programs sp JOIN programs p ON p.program_id = sp.program_id
+          JOIN schools sc2 ON sc2.school_id = p.school_id
+         WHERE sp.scholarship_id = s.scholarship_id)                                  AS programs
+  FROM scholarships s
+ WHERE (s.deadline IS NULL OR s.deadline >= CURDATE())
+   {level_condition}
+ ORDER BY s.title"""
 INSIGHTS_COMPLETENESS = """
 SELECT COUNT(*)                                                    AS total,
        SUM(s.award_amount IS NULL)                                 AS no_amount,

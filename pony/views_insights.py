@@ -65,8 +65,56 @@ def _vbar(labels, values, hover, height=300, ytitle="Listings"):
     return fig
 
 
-def _chart(fig, key):
-    st.plotly_chart(fig, width="stretch", config=CHART_CONFIG, key=key)
+def _chart(fig, key, group=None, dim=None, values=None, rows_fn=None, label_fn=None):
+    """Draws a chart. With dim (or rows_fn), every bar is clickable: clicking one lists the listings behind it
+    right under the chart. Double-click the chart (or click the bar again) to clear."""
+    if not (dim or rows_fn):
+        st.plotly_chart(fig, width="stretch", config=CHART_CONFIG, key=key)
+        return
+    fig.update_layout(clickmode="event+select", dragmode=False)
+    ev = st.plotly_chart(fig, width="stretch", config=CHART_CONFIG, key=key, on_select="rerun",
+                         selection_mode="points")
+    pts = []
+    try:
+        pts = list(ev["selection"]["points"]) if ev else []
+    except (KeyError, TypeError):
+        pts = []
+    if not pts:
+        st.caption("Click any bar to see the listings behind it.")
+        return
+    p0 = pts[0]
+    idx = p0.get("point_index", p0.get("point_number"))
+    if idx is None or idx >= len(values):
+        return
+    value = values[idx]
+    label = label_fn(value) if label_fn else str(value)
+    found = rows_fn(value) if rows_fn else insights.drill(insights.listings(group), dim, value)
+    _listing_panel(label, found)
+
+
+def _listing_panel(label, rows):
+    """The listings behind one bar or one number, with links to their official pages."""
+    with st.container(border=True):
+        st.markdown(f"**{ui.html.escape(label)}: {len(rows)} listing{'s' if len(rows) != 1 else ''}**")
+        if not rows:
+            st.write("None.")
+            return
+        st.dataframe(pd.DataFrame([{
+            "Listing": r["title"], "Provider": r.get("provider", ""), "Type": r.get("funding_type", ""),
+            "Amount": ui.money(r.get("award_amount")), "Deadline": ui.deadline_text(r.get("deadline")),
+            "How considered": r.get("consideration_method", ""), "Official page": r.get("info_url") or None}
+            for r in rows]), hide_index=True, width="stretch",
+            column_config={"Official page": st.column_config.LinkColumn("Official page", display_text="Open ↗")})
+        st.caption("Open the Scholarship Explorer or Match Me to save these or see how they fit you.")
+
+
+def _metric(col, label, value, dim, group, help=None, days=None):
+    """A stat with a button under it that lists the listings it counts."""
+    col.metric(label, value, help=help)
+    key = f"insm_{dim}_{label}"
+    if col.button("See the listings", key=key, type="tertiary", icon=":material/list:"):
+        cur = st.session_state.get("ins_metric")
+        st.session_state["ins_metric"] = None if cur and cur[0] == key else (key, label, dim, days)
 
 
 def _awards_hover(rows):
@@ -97,19 +145,24 @@ def insights_page():
                     'deadline charts lean on the samples.</div>', unsafe_allow_html=True)
 
     c = st.columns(4)
-    c[0].metric("Open opportunities", int(s["open_awards"]),
-                help="Listings whose deadline is today or later, or not published yet.")
-    c[1].metric("Listed award amounts", _money(s["published_total"]),
-                help="The sum of award amounts providers publish. It is NOT money available, guaranteed, or awarded. "
-                     f"{int(s['amount_unknown'])} listing(s) publish no amount and are not counted.")
-    c[2].metric("Typical listed amount", _money(s["average_amount"] or 0), help="Average of the published amounts.")
-    c[3].metric("Due in the next 60 days", int(s["due_60_days"] or 0))
+    _metric(c[0], "Open opportunities", int(s["open_awards"]), "all", group,
+            help="Listings whose deadline is today or later, or not published yet.")
+    _metric(c[1], "Listed award amounts", _money(s["published_total"]), "amount", group,
+            help="The sum of award amounts providers publish. It is NOT money available, guaranteed, or awarded. "
+                 f"{int(s['amount_unknown'])} listing(s) publish no amount and are not counted.")
+    _metric(c[2], "Typical listed amount", _money(s["average_amount"] or 0), "amount", group,
+            help="Average of the published amounts.")
+    _metric(c[3], "Due in the next 60 days", int(s["due_60_days"] or 0), "due", group, days=60)
     c = st.columns(4)
-    c[0].metric("SMU schools named", int(cov["schools_named"] or 0),
-                help="Schools that at least one listing is limited to. Many listings are open to every school.")
-    c[1].metric("Programs named", int(cov["programs_named"] or 0))
-    c[2].metric("For undergraduates", int(cov["for_undergrads"] or 0))
-    c[3].metric("For graduate students", int(cov["for_grads"] or 0))
+    _metric(c[0], "SMU schools named", int(cov["schools_named"] or 0), "has_school", group,
+            help="Schools that at least one listing is limited to. Many listings are open to every school.")
+    _metric(c[1], "Programs named", int(cov["programs_named"] or 0), "has_program", group)
+    _metric(c[2], "For undergraduates", int(cov["for_undergrads"] or 0), "undergrad", group)
+    _metric(c[3], "For graduate students", int(cov["for_grads"] or 0), "grad", group)
+    pick = st.session_state.get("ins_metric")
+    if pick:
+        _, label, dim, days = pick
+        _listing_panel(label, insights.drill(insights.listings(group), dim, days=days))
     st.caption("Listed award amounts add up what providers publish for open listings. They are not money available "
                "or awarded, and a student can't receive them all. Unpublished amounts are left out, never guessed.")
     _show_sql(q.INSIGHTS_SUMMARY, group, "The second row comes from INSIGHTS_COVERAGE in pony/sql_templates.py.")
@@ -126,25 +179,26 @@ def insights_page():
                                    key="ins_measure") or "Number of listings"
     dollars = measure == "Listed amounts"
     left, right = st.columns(2)
-    for col, key, title, rows, label, tmpl, note in [
+    for col, key, title, rows, label, tmpl, note, dim in [
         (left, "ch_school", "By school", [r for r in data["by_school"] if r["awards"]], "school", q.INSIGHTS_BY_SCHOOL,
-         "A listing open to several schools counts once for each school."),
+         "A listing open to several schools counts once for each school.", "school"),
         (right, "ch_level", "By class year", data["by_level"], "level_label", q.INSIGHTS_BY_LEVEL,
-         "A listing open to several class years counts once for each year.")]:
+         "A listing open to several class years counts once for each year.", "level")]:
         with col:
             st.markdown(f"**{title}**")
             fig = _hbar([r[label] for r in rows],
                         [round(float(r["funding"])) if dollars else int(r["awards"]) for r in rows], _awards_hover(rows))
             if dollars:
                 fig.update_traces(texttemplate="$%{x:,.0f}")
-            _chart(fig, key)
+            _chart(fig, f"{key}_{'usd' if dollars else 'n'}", group, dim, [r[label] for r in rows])
             st.caption(note)
             _show_sql(tmpl, group)
     st.markdown("**By program** (listings limited to a specific program)")
     rows = data["by_program"]
     if rows:
-        _chart(_hbar([f"{r['program_name']} ({r['school_code']})" for r in rows], [int(r["awards"]) for r in rows],
-                     [f"{int(r['awards'])} listings" for r in rows]), "ch_program")
+        names = [f"{r['program_name']} ({r['school_code']})" for r in rows]
+        _chart(_hbar(names, [int(r["awards"]) for r in rows], [f"{int(r['awards'])} listings" for r in rows]),
+               "ch_program", group, "program", names)
     else:
         st.write("No program-specific listings for this group.")
     _show_sql(q.INSIGHTS_BY_PROGRAM, group)
@@ -156,21 +210,23 @@ def insights_page():
         st.markdown("**Listed amount ranges**")
         rows = data["amount_bands"]
         _chart(_vbar([r["band"] for r in rows], [int(r["awards"]) for r in rows],
-                     [f"{int(r['awards'])} listings" for r in rows]), "ch_bands")
+                     [f"{int(r['awards'])} listings" for r in rows]), "ch_bands", group, "band",
+               [r["band"] for r in rows])
         st.caption("'Not published' is its own bar, so missing amounts are never hidden or guessed.")
         _show_sql(q.INSIGHTS_AMOUNT_BANDS, group)
     with right:
         st.markdown("**Funding type**")
         rows = data["by_type"]
         _chart(_hbar([r["funding_type"] for r in rows], [int(r["awards"]) for r in rows], _awards_hover(rows),
-                     height=300), "ch_type")
+                     height=300), "ch_type", group, "type", [r["funding_type"] for r in rows])
         _show_sql(q.INSIGHTS_BY_TYPE, group)
     left, right = st.columns(2)
     with left:
         st.markdown("**How students are considered**")
         rows = data["by_method"]
         _chart(_hbar([r["consideration_method"] for r in rows], [int(r["awards"]) for r in rows],
-                     _awards_hover(rows), height=260), "ch_method")
+                     _awards_hover(rows), height=260), "ch_method", group, "method",
+               [r["consideration_method"] for r in rows])
         st.caption("Separate application = you fill out a form. Automatic = you're considered when you apply "
                    "for admission. Nomination = a department picks you.")
         _show_sql(q.INSIGHTS_BY_METHOD, group)
@@ -178,7 +234,7 @@ def insights_page():
         st.markdown("**Who runs it**")
         rows = data["by_source"]
         _chart(_hbar([r["source"] for r in rows], [int(r["awards"]) for r in rows], _awards_hover(rows),
-                     height=200), "ch_source")
+                     height=200), "ch_source", group, "source", [r["source"] for r in rows])
         st.caption("'Run by an SMU school' means the listing names an administering SMU school. Everything else "
                    "is run by an outside provider or open university-wide.")
         _show_sql(q.INSIGHTS_BY_SOURCE, group)
@@ -226,7 +282,8 @@ def _deadline_section(data, group):
         _layout(fig, 280)
         fig.update_yaxes(title="Listings due", dtick=1)
         fig.update_xaxes(tickformat="%b %d")
-        _chart(fig, "ch_weeks")
+        _chart(fig, "ch_weeks", group, "week", [r["week_start"] for r in wk],
+               label_fn=lambda d: f"Due the week of {d:%b %d, %Y}")
         st.caption(f"Darker bars fall inside your {days}-day window.")
     if rows:
         st.dataframe(pd.DataFrame([{"Listing": r["title"], "Type": r["funding_type"],
@@ -245,7 +302,8 @@ def _what_if_section():
     with st.container(border=True):
         m = profile.editor("wi")
         types = st.multiselect("Funding type", repo_types(), key="wi-types", placeholder="All types")
-    counts = matching.counts(m, types or None)
+    groups = matching.classify(m, types=types or None)
+    counts = {g: len(v) for g, v in groups.items()}
     p = _pal()
     colors = [p["main"]] * 3 + [p["soft"]] * 3
     fig = go.Figure(go.Bar(x=list(counts), y=list(counts.values()), marker_color=colors,
@@ -253,7 +311,7 @@ def _what_if_section():
                            hovertemplate="%{x}: %{y} current listings<extra></extra>"))
     _layout(fig, 280)
     fig.update_yaxes(title="Current listings", range=[0, max(counts.values() or [1]) * 1.2])
-    _chart(fig, "ch_whatif")
+    _chart(fig, "ch_whatif", rows_fn=lambda g: groups[g], values=list(counts))
     st.caption("The six groups add up to every current funding listing (shown to students, deadline not passed). "
                "None of them is an eligibility decision; the provider decides.")
 
@@ -273,7 +331,9 @@ def _saving_section(data, group):
         if rows:
             _chart(_hbar([r["title"] for r in rows], [int(r["saves"]) for r in rows],
                          [f"{int(r['saves'])} saves: {int(r['applying'])} applying, {int(r['applied'])} applied"
-                          for r in rows]), "ch_saved")
+                          for r in rows]), "ch_saved", rows_fn=lambda t: [x for x in insights.listings(group)
+                                                                          if x["title"] == t],
+                   values=[r["title"] for r in rows])
         else:
             st.write("No saves yet.")
         _show_sql(q.INSIGHTS_MOST_SAVED, group)
@@ -306,7 +366,7 @@ def _completeness_section(data, group):
              ("No official link on file", int(c["no_official_link"]))]
     fig = _hbar([a for a, _ in items], [b for _, b in items], [f"{b} of {total} open listings" for _, b in items],
                 height=260)
-    _chart(fig, "ch_missing")
+    _chart(fig, "ch_missing", group, "missing", [a for a, _ in items])
     st.caption("Pony Funds shows missing details as 'Not published' instead of guessing. Admins see every gap "
                "under Admin Management > Needs review. Sample listings have no official links on purpose.")
     _show_sql(q.INSIGHTS_COMPLETENESS, group)
@@ -339,8 +399,16 @@ def _model_section(points, group):
     fig.update_xaxes(title="Days until the deadline")
     fig.update_yaxes(title="Award amount (log scale)", type="log", tickprefix="$", tickformat=",.0f",
                      tickvals=[250, 500, 1000, 2500, 5000, 10000, 25000, 50000])
-    st.plotly_chart(fig, width="stretch", config=CHART_CONFIG, key="ch_model")
-    st.caption("Each dot is one award. Bigger dots have been saved more often. Hover for details.")
+    fig.update_layout(clickmode="event+select", dragmode=False)
+    ev = st.plotly_chart(fig, width="stretch", config=CHART_CONFIG, key="ch_model", on_select="rerun",
+                         selection_mode="points")
+    st.caption("Each dot is one award. Bigger dots have been saved more often. Click a dot to see that award.")
+    try:
+        picked = {pt["customdata"][0] for pt in ev["selection"]["points"] if pt.get("customdata")} if ev else set()
+    except (KeyError, TypeError):
+        picked = set()
+    if picked:
+        _listing_panel("Selected award", [x for x in insights.listings(group) if x["title"] in picked])
     cols = st.columns(len(groups))
     for col, g, color in zip(cols, groups, p["groups"]):
         with col.container(border=True):
