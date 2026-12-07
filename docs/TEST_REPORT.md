@@ -6,9 +6,9 @@ Local (cloud container, MariaDB 10.11) after the fellowship import:
 
 | Check | Result |
 |---|---|
-| `tests/e2e_verified.js` (browser, desktop): 63 records, 58 shown, Home and Explorer counts read from the database | 79/79 |
+| `tests/e2e_verified.js` (browser, desktop): 64 records, 59 shown, Home and Explorer counts read from the database | 79/79 |
 | `tests/e2e_ask_pony.js` (desktop and phone) | 22/22 (one transient phone failure passed on rerun) |
-| `scripts/import_seed.py` run twice | 1st: 24 added, 39 updated; 2nd: 0 added, 63 updated |
+| `scripts/import_seed.py` run twice | 1st: 24 added (+1 for PF-071 later), 39 updated; 2nd: 0 added, 64 updated |
 | Program picker search (contains match): `msaib` 1 result, `MBA` 5, `msm` 3 with full names, `sports management` 1 | pass |
 
 Earlier in round 3 (before the fellowship sheet): test_counts_and_catalog 37/37, test_features 79/79,
@@ -19,7 +19,7 @@ count expectations still say 39 records in places (`test_verified_catalog.py`).
 Public site (https://ponyfunds-smu.streamlit.app, signed out), screenshots in `/mnt/project-files/signoff/`:
 Explorer, Master's, Cox shows all 9 Cox master's programs plus 4 dual degrees on desktop and phone; MSAIB and MBA
 stay selected and carry into Match Me; a fresh Match Me has class year "Not answered" and GPA off; Home shows
-51 current and 8 accepting; Ask the Catalog "Which fellowships for incoming students help pay tuition?" returned
+52 current and 8 accepting (51 before PF-071 was added); Ask the Catalog "Which fellowships for incoming students help pay tuition?" returned
 the same 4 rows as the database (PF-040, 042, 045, 062); "im an incoming msaib student at cox" gives the same
 2 Conditional listings in Explorer search as Match Me.
 

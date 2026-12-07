@@ -42,7 +42,7 @@ LEVEL_OVERRIDES = {"PF-004": "Junior;Senior",            # "Upper-class BBA stud
                    "PF-036": "Sophomore;Junior",         # "Sophomore or junior"
                    "PF-037": "Junior",                   # "Apply during undergraduate junior ... year"
                    "PF-062": "Masters",                  # "pursuing a master's degree in ..."
-                   "PF-070": "Masters"}                  # "Applicants to any SMU Cox MS program"
+                   "PF-070": "Masters", "PF-071": "Masters"}                  # "Applicants to any SMU Cox MS program"
 TYPE = {"Scholarship": "Scholarship", "External scholarship": "Scholarship", "Scholarship application pool": "Scholarship",
         "Grant": "Grant", "Emergency aid": "Grant", "Travel grant": "Grant", "Research grant": "Grant",
         "Project grant": "Grant", "Internship grant": "Grant", "Organization grant": "Grant",
@@ -157,9 +157,11 @@ NOT_FUNDING = {
     "PF-063": "Paid job: the official page describes paid research placements (wages), with no stipend or "
               "tuition support.",
 }
-# Not imported yet (still open questions), with the reason. Every real listing needs an official page.
-HOLD = {"PF-071": "Cox MS Admission Ambassador Scholarship: the only source is an admissions office email; "
-                  "there is no public page to link students to."}
+# Kept on the team's decision (Dec 7, "keep as email opportunity"): the only source is the Cox Graduate
+# Admissions (MS Programs) email reply of Dec 3, 2026. The app needs one page to link students to, so the link is
+# Cox's MS FAQ page, where applicants reach that office; the notes say the source is the email.
+EMAIL_SOURCE_PAGE = {"PF-071": "https://www.smu.edu/cox/ms-degrees/faqs"}
+HOLD = {}
 INCOMING_NOTE = "for incoming/admitted applicants"
 # Rows whose text names both new and current students.
 STATUS_OVERRIDES = {"PF-062": "Both",   # SMU undergraduates continuing into a Dedman master's
@@ -206,7 +208,7 @@ def convert(rows, template_cols):
         if r["amount_terms"]:
             bits.append(r["amount_terms"])
         bits.append(f"Cycle: {r['cycle']} ({r['cycle_status'].replace('_', ' ')} as of {r['checked_on']}).")
-        unsure = (r["eligible_levels"] in ("Program-specific", "Student organization")
+        unsure = k in EMAIL_SOURCE_PAGE or (r["eligible_levels"] in ("Program-specific", "Student organization")
                   or any(w in (r["eligibility"] + " " + r["eligibility_and_cycle_notes"]).lower() for w in UNSURE))
         tags = [t for t, ids in TAGS.items() if k in ids]
         imp.append({
@@ -215,7 +217,7 @@ def convert(rows, template_cols):
             "administering_school": admin, "eligible_schools": schools, "eligible_programs": programs,
             "consideration_method": method, "admission_trigger": TRIGGER.get(k, ""), "nominator": nominator,
             "description": " ".join(bits), "award_amount": r["amount_usd"], "deadline": r["deadline"],
-            "official_info_url": r["official_url"], "application_url": "",
+            "official_info_url": r["official_url"] or EMAIL_SOURCE_PAGE.get(k, ""), "application_url": "",
             "eligibility_requirements": r["eligibility"], "eligibility_min_gpa": "", "selection_factors": "",
             "renewal_requirements": "", "renewal_min_gpa": "",
             "eligibility_status": "Needs verification" if unsure else "Confirmed", "interest_tags": ";".join(tags)})

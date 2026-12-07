@@ -137,7 +137,7 @@ sample catalog, the demo students, and the logins `jessica`, `raissa` (admins) a
 * Listings with a missing or unconfirmed detail appear under **Admin Management >
   Needs review**.
 
-## Dec 7 fellowship sheet: now 63 records, 58 shown
+## Dec 7 fellowship sheet: now 64 records, 59 shown
 
 The checked fellowship sheet (`pony_funds_fellowships_checked.xlsx`) is in `data/` as two CSVs with the seed's
 18 columns: `pony_funds_fellowships_new.csv` (25 new, PF-040 to PF-073) and
@@ -148,11 +148,12 @@ so the import never adds a second copy. Running `python scripts/import_seed.py` 
 
 * **Hidden as records** (kept, not shown to students or either chat): PF-013, PF-016, PF-019 (paid jobs, Dec 7
   review), PF-052 McNair (no money named) and PF-063 Niemi (paid job), as the team decided.
-* **Held out:** PF-071 Cox MS Admission Ambassador Scholarship. Its only source is an admissions email, and
-  every real listing needs an official page.
+* **Email-sourced:** PF-071 Cox MS Admission Ambassador Scholarship is kept on the team's decision. Its only
+  source is the Cox Graduate Admissions email of Dec 3, 2026, so it links to the Cox MS FAQ page and is marked
+  "Eligibility needs verification".
 * Incoming-applicant awards (Ph.D. and seminary fellowships, Cox MS merit) are stored as `Incoming`.
 * The live site reloads the sheets once when they change (`demo_data.ensure_verified_current`, version in
-  `app_meta`). Totals now: 63 records, 58 shown, 51 current, 8 accepting applications.
+  `app_meta`). Totals now: 64 records, 59 shown, 52 current, 8 accepting applications.
 
 ## The real catalog: the team's 39-record research sheet (Dec 7, 2026)
 
