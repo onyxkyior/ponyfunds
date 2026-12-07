@@ -1,0 +1,47 @@
+PASS  Home: no error on the page
+PASS  Home shows live catalog numbers
+PASS  Home navigation has the eight main pages
+PASS  Explorer after a Home search: no error on the page
+PASS  Home question opens the Explorer chat with the answer
+PASS  Typo is fixed and explained ("fundng" -> "funding")
+PASS  Follow-up keeps MSBA and sorts by amount
+PASS  No exact match: says so and labels broader suggestions
+PASS  The chat shows the SQL behind its search
+PASS  A "Closing soon" badge appears on cards due within 14 days
+PASS  Match Me: no error on the page
+PASS  Match Me shows the four honest groups
+PASS  Match Me explains each rule (fits / can't check / doesn't fit)
+PASS  Insights: no error on the page
+PASS  Insights shows the KPI cards
+PASS  Insights says listed amounts are not money awarded
+PASS  Insights writes a data story from the numbers
+PASS  Every chart has a "Show the SQL" button (13 or more)
+PASS  Insights draws the interactive charts (12 or more)
+PASS  Show the SQL reveals the real query
+PASS  The group filter changes the numbers
+PASS  Deadline intelligence: Closing this week lists a listing
+PASS  Model groups are named in plain words
+PASS  What-if explorer is on the page
+PASS  Public Insights shows no student names or emails
+PASS  Ask the Catalog: no error on the page
+PASS  Example question works with no key (pre-written query, labeled as such)
+PASS  The SQL that ran is shown
+PASS  A chart is drawn from the result
+PASS  Safety tests: all three unsafe queries are refused
+PASS  Knowledge Assistant: no error on the page
+PASS  My Applications: no error on the page
+PASS  My Applications lists maya's saved awards
+PASS  Calendar download button is offered
+PASS  Each record shows its history (recorded by a trigger)
+PASS  My Applications shows its four CRUD statements
+PASS  Admin Management: no error on the page
+PASS  Admin Management has a Change log tab explained in plain words
+PASS  Demo SQL: no error on the page
+PASS  Demo SQL shows database features (view, triggers, EXPLAIN)
+PASS  Reset demo data works and says what it restored
+PASS  Reset really restored the database
+PASS  Phone width /insights: no sideways scrolling
+PASS  Phone width /match: no sideways scrolling
+PASS  Phone width /find: no sideways scrolling
+
+45/45 checks passed

@@ -1,0 +1,544 @@
+{
+ "schools": [
+  {
+   "school_id": 1,
+   "school_code": "COX",
+   "school_name": "Cox School of Business"
+  },
+  {
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "school_id": 3,
+   "school_code": "LAW",
+   "school_name": "Dedman School of Law"
+  },
+  {
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "school_id": 5,
+   "school_code": "MEADOWS",
+   "school_name": "Meadows School of the Arts"
+  },
+  {
+   "school_id": 6,
+   "school_code": "MOODY",
+   "school_name": "Moody School of Graduate and Advanced Studies"
+  },
+  {
+   "school_id": 7,
+   "school_code": "PERKINS",
+   "school_name": "Perkins School of Theology"
+  },
+  {
+   "school_id": 8,
+   "school_code": "SIMMONS",
+   "school_name": "Simmons School of Education and Human Development"
+  },
+  {
+   "school_id": 9,
+   "school_code": "GUILDHALL",
+   "school_name": "SMU Guildhall"
+  }
+ ],
+ "programs": [
+  {
+   "program_id": 6,
+   "program_code": "BBA",
+   "program_name": "Bachelor of Business Administration (BBA)",
+   "degree_type": "Bachelor",
+   "school_id": 1,
+   "school_code": "COX",
+   "school_name": "Cox School of Business"
+  },
+  {
+   "program_id": 2,
+   "program_code": "MBA",
+   "program_name": "Master of Business Administration (MBA)",
+   "degree_type": "Professional",
+   "school_id": 1,
+   "school_code": "COX",
+   "school_name": "Cox School of Business"
+  },
+  {
+   "program_id": 3,
+   "program_code": "MSA",
+   "program_name": "Master of Science in Accounting",
+   "degree_type": "Masters",
+   "school_id": 1,
+   "school_code": "COX",
+   "school_name": "Cox School of Business"
+  },
+  {
+   "program_id": 5,
+   "program_code": "MSBA",
+   "program_name": "Master of Science in Business Analytics (MSBA)",
+   "degree_type": "Masters",
+   "school_id": 1,
+   "school_code": "COX",
+   "school_name": "Cox School of Business"
+  },
+  {
+   "program_id": 4,
+   "program_code": "MSF",
+   "program_name": "Master of Science in Finance",
+   "degree_type": "Masters",
+   "school_id": 1,
+   "school_code": "COX",
+   "school_name": "Cox School of Business"
+  },
+  {
+   "program_id": 1,
+   "program_code": "MSM",
+   "program_name": "Master of Science in Management",
+   "degree_type": "Masters",
+   "school_id": 1,
+   "school_code": "COX",
+   "school_name": "Cox School of Business"
+  },
+  {
+   "program_id": 16,
+   "program_code": "BA-ECON",
+   "program_name": "B.A. in Economics",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 10,
+   "program_code": "BA-ENGL",
+   "program_name": "B.A. in English",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 11,
+   "program_code": "BA-PLSC",
+   "program_name": "B.A. in Political Science",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 12,
+   "program_code": "BA-PSYC",
+   "program_name": "B.A. in Psychology",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 20,
+   "program_code": "BA-BS",
+   "program_name": "B.A. or B.S. in a Dedman College major",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 15,
+   "program_code": "BS-BIOL",
+   "program_name": "B.S. in Biological Sciences",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 14,
+   "program_code": "BS-CHEM",
+   "program_name": "B.S. in Chemistry",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 13,
+   "program_code": "BS-MATH",
+   "program_name": "B.S. in Mathematics",
+   "degree_type": "Bachelor",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 19,
+   "program_code": "MS-STAT",
+   "program_name": "M.S. in Statistical Science",
+   "degree_type": "Masters",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 8,
+   "program_code": "PHD-BIOL",
+   "program_name": "Ph.D. in Biological Sciences",
+   "degree_type": "PhD",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 9,
+   "program_code": "PHD-CHEM",
+   "program_name": "Ph.D. in Chemistry",
+   "degree_type": "PhD",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 18,
+   "program_code": "PHD-ECON",
+   "program_name": "Ph.D. in Economics",
+   "degree_type": "PhD",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 7,
+   "program_code": "PHD-MATH",
+   "program_name": "Ph.D. in Mathematics",
+   "degree_type": "PhD",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 17,
+   "program_code": "PHD-STAT",
+   "program_name": "Ph.D. in Statistical Science",
+   "degree_type": "PhD",
+   "school_id": 2,
+   "school_code": "DEDMAN",
+   "school_name": "Dedman College of Humanities and Sciences"
+  },
+  {
+   "program_id": 25,
+   "program_code": "JD",
+   "program_name": "Juris Doctor (J.D.)",
+   "degree_type": "Professional",
+   "school_id": 3,
+   "school_code": "LAW",
+   "school_name": "Dedman School of Law"
+  },
+  {
+   "program_id": 22,
+   "program_code": "LLM-TAX",
+   "program_name": "LL.M. in Taxation",
+   "degree_type": "Masters",
+   "school_id": 3,
+   "school_code": "LAW",
+   "school_name": "Dedman School of Law"
+  },
+  {
+   "program_id": 24,
+   "program_code": "LLM",
+   "program_name": "Master of Laws (LL.M.)",
+   "degree_type": "Masters",
+   "school_id": 3,
+   "school_code": "LAW",
+   "school_name": "Dedman School of Law"
+  },
+  {
+   "program_id": 23,
+   "program_code": "SJD",
+   "program_name": "Doctor of the Science of Law (S.J.D.)",
+   "degree_type": "PhD",
+   "school_id": 3,
+   "school_code": "LAW",
+   "school_name": "Dedman School of Law"
+  },
+  {
+   "program_id": 30,
+   "program_code": "BS-CE",
+   "program_name": "B.S. in Civil Engineering",
+   "degree_type": "Bachelor",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 35,
+   "program_code": "BS-CPE",
+   "program_name": "B.S. in Computer Engineering",
+   "degree_type": "Bachelor",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 36,
+   "program_code": "BS-CS",
+   "program_name": "B.S. in Computer Science",
+   "degree_type": "Bachelor",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 31,
+   "program_code": "BS-EE",
+   "program_name": "B.S. in Electrical Engineering",
+   "degree_type": "Bachelor",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 32,
+   "program_code": "BS-ME",
+   "program_name": "B.S. in Mechanical Engineering",
+   "degree_type": "Bachelor",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 34,
+   "program_code": "MS-CS",
+   "program_name": "M.S. in Computer Science",
+   "degree_type": "Masters",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 29,
+   "program_code": "MS-EM",
+   "program_name": "M.S. in Engineering Management",
+   "degree_type": "Masters",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 28,
+   "program_code": "MS-ME",
+   "program_name": "M.S. in Mechanical Engineering",
+   "degree_type": "Masters",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 33,
+   "program_code": "PHD-CS",
+   "program_name": "Ph.D. in Computer Science",
+   "degree_type": "PhD",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 26,
+   "program_code": "PHD-EE",
+   "program_name": "Ph.D. in Electrical Engineering",
+   "degree_type": "PhD",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 27,
+   "program_code": "PHD-ME",
+   "program_name": "Ph.D. in Mechanical Engineering",
+   "degree_type": "PhD",
+   "school_id": 4,
+   "school_code": "LYLE",
+   "school_name": "Lyle School of Engineering"
+  },
+  {
+   "program_id": 39,
+   "program_code": "BA-FILM",
+   "program_name": "B.A. in Film and Media Arts",
+   "degree_type": "Bachelor",
+   "school_id": 5,
+   "school_code": "MEADOWS",
+   "school_name": "Meadows School of the Arts"
+  },
+  {
+   "program_id": 40,
+   "program_code": "BA-JOUR",
+   "program_name": "B.A. in Journalism",
+   "degree_type": "Bachelor",
+   "school_id": 5,
+   "school_code": "MEADOWS",
+   "school_name": "Meadows School of the Arts"
+  },
+  {
+   "program_id": 42,
+   "program_code": "BFA",
+   "program_name": "Bachelor of Fine Arts (BFA)",
+   "degree_type": "Bachelor",
+   "school_id": 5,
+   "school_code": "MEADOWS",
+   "school_name": "Meadows School of the Arts"
+  },
+  {
+   "program_id": 41,
+   "program_code": "BM",
+   "program_name": "Bachelor of Music (BM)",
+   "degree_type": "Bachelor",
+   "school_id": 5,
+   "school_code": "MEADOWS",
+   "school_name": "Meadows School of the Arts"
+  },
+  {
+   "program_id": 38,
+   "program_code": "MFA",
+   "program_name": "Master of Fine Arts (MFA)",
+   "degree_type": "Masters",
+   "school_id": 5,
+   "school_code": "MEADOWS",
+   "school_name": "Meadows School of the Arts"
+  },
+  {
+   "program_id": 37,
+   "program_code": "MM",
+   "program_name": "Master of Music (MM)",
+   "degree_type": "Masters",
+   "school_id": 5,
+   "school_code": "MEADOWS",
+   "school_name": "Meadows School of the Arts"
+  },
+  {
+   "program_id": 43,
+   "program_code": "DMIN",
+   "program_name": "Doctor of Ministry (D.Min.)",
+   "degree_type": "Professional",
+   "school_id": 7,
+   "school_code": "PERKINS",
+   "school_name": "Perkins School of Theology"
+  },
+  {
+   "program_id": 46,
+   "program_code": "MDIV",
+   "program_name": "Master of Divinity (M.Div.)",
+   "degree_type": "Professional",
+   "school_id": 7,
+   "school_code": "PERKINS",
+   "school_name": "Perkins School of Theology"
+  },
+  {
+   "program_id": 44,
+   "program_code": "MSM",
+   "program_name": "Master of Sacred Music (M.S.M.)",
+   "degree_type": "Masters",
+   "school_id": 7,
+   "school_code": "PERKINS",
+   "school_name": "Perkins School of Theology"
+  },
+  {
+   "program_id": 45,
+   "program_code": "MTS",
+   "program_name": "Master of Theological Studies (M.T.S.)",
+   "degree_type": "Masters",
+   "school_id": 7,
+   "school_code": "PERKINS",
+   "school_name": "Perkins School of Theology"
+  },
+  {
+   "program_id": 51,
+   "program_code": "BS-EDST",
+   "program_name": "B.S. in Educational Studies",
+   "degree_type": "Bachelor",
+   "school_id": 8,
+   "school_code": "SIMMONS",
+   "school_name": "Simmons School of Education and Human Development"
+  },
+  {
+   "program_id": 52,
+   "program_code": "BS-SPRT",
+   "program_name": "B.S. in Sport Management",
+   "degree_type": "Bachelor",
+   "school_id": 8,
+   "school_code": "SIMMONS",
+   "school_name": "Simmons School of Education and Human Development"
+  },
+  {
+   "program_id": 49,
+   "program_code": "MS-COUN",
+   "program_name": "M.S. in Counseling",
+   "degree_type": "Masters",
+   "school_id": 8,
+   "school_code": "SIMMONS",
+   "school_name": "Simmons School of Education and Human Development"
+  },
+  {
+   "program_id": 50,
+   "program_code": "MED",
+   "program_name": "Master of Education (M.Ed.)",
+   "degree_type": "Masters",
+   "school_id": 8,
+   "school_code": "SIMMONS",
+   "school_name": "Simmons School of Education and Human Development"
+  },
+  {
+   "program_id": 48,
+   "program_code": "MLS",
+   "program_name": "Master of Liberal Studies (M.L.S.)",
+   "degree_type": "Masters",
+   "school_id": 8,
+   "school_code": "SIMMONS",
+   "school_name": "Simmons School of Education and Human Development"
+  },
+  {
+   "program_id": 47,
+   "program_code": "PHD-EDUC",
+   "program_name": "Ph.D. in Education",
+   "degree_type": "PhD",
+   "school_id": 8,
+   "school_code": "SIMMONS",
+   "school_name": "Simmons School of Education and Human Development"
+  },
+  {
+   "program_id": 21,
+   "program_code": "MIT",
+   "program_name": "Master of Interactive Technology",
+   "degree_type": "Masters",
+   "school_id": 9,
+   "school_code": "GUILDHALL",
+   "school_name": "SMU Guildhall"
+  }
+ ],
+ "types": [
+  "Assistantship",
+  "Award",
+  "Fellowship",
+  "Grant",
+  "Scholarship"
+ ],
+ "interests": [
+  "Arts",
+  "Business",
+  "Community Service",
+  "Data Science",
+  "Education",
+  "Engineering",
+  "First-Generation",
+  "Health",
+  "Humanities",
+  "Law",
+  "Leadership",
+  "Pre-Health",
+  "Pre-Law",
+  "Public Service",
+  "Research",
+  "STEM"
+ ]
+}

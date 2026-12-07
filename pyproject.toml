@@ -1,0 +1,21 @@
+[project]
+name = "ponyfunds"
+version = "3.0.0"
+description = "Pony Funds: scholarship and fellowship discovery for SMU students (ITOM6265 Team 5 class project)"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit==1.67.0",
+    "streamlit-authenticator==0.4.2",
+    "PyMySQL==1.2.4",
+    "cryptography==50.0.2",
+    "pandas==3.1.1",
+    "plotly==7.1.0",
+    "chromadb==1.5.9",
+    "anthropic==2.12.0",
+    "PyJWT>=2.8",
+    "sqlglot==30.36.0",
+    "rapidfuzz==3.14.3",
+]
+
+[tool.uv]
+package = false

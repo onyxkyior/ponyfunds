@@ -1,0 +1,198 @@
+// Pony Funds database v2 (paste into dbdiagram.io to view). Generated from the live schema.
+Project PonyFunds {
+  database_type: 'MySQL'
+  Note: 'Scholarship discovery for SMU students: catalog, schools and programs, consideration methods, criteria, saved lists, suggestions.'
+}
+
+Table class_levels {
+  level_code varchar(20) [pk]
+  level_label varchar(60) [not null]
+  level_group enum [not null, note: 'one of: Undergraduate | Graduate']
+  sort_order tinyint(4) [not null]
+}
+
+Table funding_types {
+  funding_type varchar(30) [pk]
+  description varchar(200) [not null]
+}
+
+Table interests {
+  interest_id int(11) [pk, increment]
+  interest_name varchar(60) [not null, unique]
+}
+
+Table schools {
+  school_id int(11) [pk, increment]
+  school_code varchar(20) [not null, unique]
+  school_name varchar(120) [not null, unique]
+  sort_order tinyint(4) [not null]
+}
+
+Table programs {
+  program_id int(11) [pk, increment]
+  school_id int(11) [not null]
+  program_code varchar(30) [not null]
+  program_name varchar(150) [not null]
+  degree_type enum [not null, note: 'one of: Bachelor | Masters | Professional | PhD']
+}
+
+Table users {
+  user_id int(11) [pk, increment]
+  username varchar(40) [not null, unique]
+  email varchar(255) [not null, unique]
+  display_name varchar(100) [not null]
+  password_hash varchar(255) [not null]
+  role enum [not null, note: 'one of: student | admin']
+  class_year varchar(20)
+  student_status enum [note: 'one of: Incoming | Continuing']
+  school_id int(11)
+  program_id int(11)
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table user_interests {
+  user_id int(11)
+  interest_id int(11)
+  indexes {
+    (user_id, interest_id) [pk]
+  }
+}
+
+Table scholarships {
+  scholarship_id int(11) [pk, increment]
+  title varchar(200) [not null]
+  provider varchar(200) [not null]
+  funding_type varchar(30) [not null]
+  description text [not null]
+  award_amount decimal(10,2) [note: 'NULL = not published']
+  deadline date [note: 'NULL = not published']
+  student_status enum [not null, note: 'one of: Incoming | Continuing | Both']
+  consideration_method enum [not null, note: 'one of: Separate application | Automatic with admission | Department nomination | Unconfirmed']
+  admission_trigger varchar(300) [note: 'automatic awards: which program application triggers consideration']
+  nominator varchar(300) [note: 'nominated awards: who nominates']
+  info_url varchar(500) [note: 'official information page (required unless sample)']
+  application_url varchar(500) [note: 'verified application page; separate applications only']
+  eligibility_status enum [not null, note: 'one of: Confirmed | Needs verification']
+  admin_school_id int(11) [note: 'administering school (who runs it); separate from eligible schools']
+  is_sample tinyint(1) [not null]
+  created_by int(11)
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table scholarship_levels {
+  scholarship_id int(11)
+  level_code varchar(20)
+  indexes {
+    (scholarship_id, level_code) [pk]
+  }
+}
+
+Table scholarship_schools {
+  scholarship_id int(11)
+  school_id int(11)
+  indexes {
+    (scholarship_id, school_id) [pk]
+  }
+  Note: 'No rows = open to all SMU schools'
+}
+
+Table scholarship_programs {
+  scholarship_id int(11)
+  program_id int(11)
+  indexes {
+    (scholarship_id, program_id) [pk]
+  }
+  Note: 'No rows = any program'
+}
+
+Table scholarship_interests {
+  scholarship_id int(11)
+  interest_id int(11)
+  indexes {
+    (scholarship_id, interest_id) [pk]
+  }
+}
+
+Table award_criteria {
+  criterion_id int(11) [pk, increment]
+  scholarship_id int(11) [not null]
+  criterion_type enum [not null, note: 'one of: Eligibility | Selection | Renewal']
+  description varchar(500) [not null]
+  min_gpa decimal(3,2) [note: 'renewal GPA is to KEEP the award, never shown as the GPA to win it']
+  sort_order smallint(6) [not null]
+  Note: 'Eligibility, selection, and renewal kept apart'
+}
+
+Table saved_scholarships {
+  saved_id int(11) [pk, increment]
+  user_id int(11) [not null]
+  scholarship_id int(11) [not null]
+  status enum [not null, note: 'one of: Saved | Applying | Applied | Applied for admission | Contacted department']
+  notes varchar(500)
+  saved_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table suggestions {
+  suggestion_id int(11) [pk, increment]
+  scholarship_name varchar(200) [not null]
+  source_url varchar(500) [not null]
+  submitter_role varchar(60)
+  affiliation varchar(150)
+  notes varchar(1000)
+  contact_email varchar(255)
+  status enum [not null, note: 'one of: New | Reviewed | Closed']
+  submitted_at timestamp [not null]
+  reviewed_by int(11)
+  reviewed_at timestamp
+}
+
+Ref: award_criteria.scholarship_id > scholarships.scholarship_id
+Ref: programs.school_id > schools.school_id
+Ref: saved_scholarships.scholarship_id > scholarships.scholarship_id
+Ref: saved_scholarships.user_id > users.user_id
+Ref: scholarships.admin_school_id > schools.school_id
+Ref: scholarships.created_by > users.user_id
+Ref: scholarships.funding_type > funding_types.funding_type
+Ref: scholarship_interests.interest_id > interests.interest_id
+Ref: scholarship_interests.scholarship_id > scholarships.scholarship_id
+Ref: scholarship_levels.level_code > class_levels.level_code
+Ref: scholarship_levels.scholarship_id > scholarships.scholarship_id
+Ref: scholarship_programs.program_id > programs.program_id
+Ref: scholarship_programs.scholarship_id > scholarships.scholarship_id
+Ref: scholarship_schools.scholarship_id > scholarships.scholarship_id
+Ref: scholarship_schools.school_id > schools.school_id
+Ref: suggestions.reviewed_by > users.user_id
+Ref: users.class_year > class_levels.level_code
+Ref: users.program_id > programs.program_id
+Ref: users.school_id > schools.school_id
+Ref: user_interests.interest_id > interests.interest_id
+Ref: user_interests.user_id > users.user_id
+
+Table listing_changes {
+  change_id int [pk, increment]
+  scholarship_id int [not null, note: 'no FK on purpose: the history outlives a deleted listing']
+  title varchar(200) [not null]
+  action enum [not null, note: 'one of: Added | Edited | Deleted']
+  details varchar(600)
+  changed_by int [note: 'admin user_id from @pony_actor; NULL = setup or import script']
+  changed_at timestamp [not null]
+  Note: 'Filled only by triggers trg_listing_added / trg_listing_edited / trg_listing_deleted'
+}
+
+Table application_status_history {
+  history_id int [pk, increment]
+  saved_id int [not null]
+  old_status varchar(30) [note: 'NULL = the award was just saved']
+  new_status varchar(30) [not null]
+  changed_at timestamp [not null]
+  Note: 'Filled only by triggers trg_saved_added / trg_saved_status_changed'
+}
+
+// View (not a table): v_listing_engagement = scholarships LEFT JOIN saved_scholarships,
+// one row per listing with saves, applying, applied, contacted counts.
+
+Ref: application_status_history.saved_id > saved_scholarships.saved_id [delete: cascade]
+// listing_changes.changed_by holds an admin user_id but has no FK on purpose (log rows must survive any delete)

@@ -1,0 +1,1087 @@
+<meta charset="utf-8">
+<title>Pony Funds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+<style>
+/* Pony Funds preview. SMU blue #354CA1 for headings and navigation, SMU red #CC0035 for the primary action. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --soft:#F3F5FB; --ink:#1B2430; --muted:#4A5361; --line:#D9DEE8;
+  --blue:#354CA1; --blue-ink:#FFFFFF; --red:#CC0035; --red-hover:#A8002C; --red-ink:#FFFFFF;
+  --chip:#E9EDF8; --chip-ink:#354CA1; --sample:#FFF4DB; --sample-line:#E8C77A; --sample-ink:#6B4400;
+  --verify:#FFF0F3; --verify-line:#F2B8C6; --verify-ink:#9C0029;
+  --ok:#E3F4EC; --ok-ink:#17663F; --err:#FDECEC; --err-ink:#A12A2A; --info:#EAF0FB; --info-ink:#26387D;
+  --bar1:#354CA1; --bar2:#9AA7D6; --focus:#354CA1;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111522; --surface:#181D2C; --soft:#1F2638; --ink:#E7EAF2; --muted:#AEB6C6; --line:#2E3650;
+  --blue:#9DB0F0; --blue-ink:#111522; --red:#E8335F; --red-hover:#F2557C; --red-ink:#FFFFFF;
+  --chip:#26304C; --chip-ink:#C8D3F7; --sample:#3A2E14; --sample-line:#6B5320; --sample-ink:#F6D58F;
+  --verify:#3B1A24; --verify-line:#7A3347; --verify-ink:#F7B6C6;
+  --ok:#173726; --ok-ink:#8FDDB0; --err:#3C1D1D; --err-ink:#F2A7A7; --info:#1E2A45; --info-ink:#C2D0F5;
+  --bar1:#9DB0F0; --bar2:#5A6A9E; --focus:#9DB0F0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111522; --surface:#181D2C; --soft:#1F2638; --ink:#E7EAF2; --muted:#AEB6C6; --line:#2E3650;
+  --blue:#9DB0F0; --blue-ink:#111522; --red:#E8335F; --red-hover:#F2557C; --red-ink:#FFFFFF;
+  --chip:#26304C; --chip-ink:#C8D3F7; --sample:#3A2E14; --sample-line:#6B5320; --sample-ink:#F6D58F;
+  --verify:#3B1A24; --verify-line:#7A3347; --verify-ink:#F7B6C6;
+  --ok:#173726; --ok-ink:#8FDDB0; --err:#3C1D1D; --err-ink:#F2A7A7; --info:#1E2A45; --info-ink:#C2D0F5;
+  --bar1:#9DB0F0; --bar2:#5A6A9E; --focus:#9DB0F0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.5; margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+h1,h2,h3,h4{color:var(--blue)}
+.wrap{max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.preview-bar{background:var(--sample); border-bottom:1px solid var(--sample-line); color:var(--sample-ink); font-size:14px}
+.preview-bar .wrap{display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; padding-block:7px}
+.preview-bar button{font:inherit; font-size:13px; background:transparent; border:1px solid var(--sample-line); color:var(--sample-ink); border-radius:6px; padding:2px 8px; cursor:pointer}
+header.top{background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:env(safe-area-inset-top,0px); z-index:5}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--surface)}
+header.top .wrap{display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap; padding-block:10px}
+.wordmark{font-family:var(--serif); font-weight:700; font-size:26px; color:var(--blue); text-decoration:none; border-bottom:4px solid var(--red); line-height:1.1}
+.student{font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 10px}
+nav.main{display:flex; gap:2px; flex-wrap:wrap; flex:1; min-width:0}
+nav.main a{text-decoration:none; color:var(--blue); font-weight:600; padding:6px 8px; border-radius:7px; font-size:15px; border-bottom:3px solid transparent}
+nav.main a[aria-current="page"]{background:var(--chip); border-bottom-color:var(--red)}
+nav.main .sep{width:1px; background:var(--line); margin:4px 6px}
+nav.main .grp{font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); align-self:center; padding:0 4px}
+.who{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted)}
+main{padding-block:24px 30px}
+h1{font-size:34px; margin:0 0 8px; text-wrap:balance; line-height:1.15}
+h2{font-size:23px; margin:24px 0 8px}
+h3{font-size:19px; margin:0 0 6px}
+.lede{color:var(--muted); margin:0 0 16px; max-width:68ch}
+.hero h1{font-size:46px; margin-top:12px}
+.hero p{font-size:21px; color:var(--ink); max-width:46ch; margin:0 0 22px}
+.founders{font-size:19px; max-width:70ch}
+.btn{font:inherit; font-size:15px; font-weight:600; border-radius:8px; border:1px solid var(--blue); background:var(--surface); color:var(--blue); padding:8px 14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:42px; text-align:center}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn.primary{background:var(--red); color:var(--red-ink); border-color:var(--red)}
+.btn.primary:hover:not(:disabled){background:var(--red-hover)}
+.btn.big{font-size:20px; padding:12px 30px; min-height:56px}
+.btn.danger{background:var(--err-ink); color:var(--surface); border-color:var(--err-ink)}
+.btn:disabled{opacity:.6; cursor:not-allowed; border-color:var(--line); color:var(--muted)}
+.btn.sm{font-size:14px; padding:5px 10px; min-height:34px}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:14px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; min-width:0}
+.card + .card{margin-top:12px}
+.grid2 .card + .card, .grid3 .card + .card{margin-top:0}
+.card.focus{border-color:var(--blue); box-shadow:0 0 0 1px var(--blue)}
+.badge{display:inline-block; padding:1px 9px; border-radius:999px; font-size:13px; font-weight:600; margin:0 6px 4px 0; border:1px solid transparent}
+.badge.type{background:var(--chip); color:var(--chip-ink)}
+.badge.method{border-color:var(--blue); color:var(--blue)}
+.badge.sample{background:var(--sample); color:var(--sample-ink); border-color:var(--sample-line)}
+.badge.verify{background:var(--verify); color:var(--verify-ink); border-color:var(--verify-line)}
+.badge.saved{background:var(--ok); color:var(--ok-ink)}
+.badge.focus{background:var(--blue); color:var(--blue-ink)}
+.ttl{font-size:20px; font-weight:700; margin-top:4px}
+.prov{color:var(--muted); font-size:15px}
+.facts{display:flex; flex-wrap:wrap; gap:6px 22px; margin:8px 0; font-size:15px; font-variant-numeric:tabular-nums}
+.facts span{display:block; font-size:12px; letter-spacing:.5px; text-transform:uppercase; color:var(--muted)}
+.how{background:var(--soft); border-left:4px solid var(--blue); border-radius:6px; padding:8px 12px; margin:8px 0; font-size:15px}
+.how b{color:var(--blue)}
+.crit{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:6px 18px; font-size:15px; margin:6px 0}
+.crit h4{font-size:13px; text-transform:uppercase; letter-spacing:.4px; margin:4px 0 2px}
+.crit ul{margin:0; padding-left:18px}
+.desc{margin:4px 0}
+.small{font-size:14px; color:var(--muted)}
+.actions{display:grid; grid-template-columns:1.5fr 1fr 1.2fr; gap:8px; margin-top:10px}
+.card.compact .actions{grid-template-columns:1fr 1fr}
+.card.compact .actions .linkbtn{grid-column:1 / -1}
+.filters{display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; margin-bottom:12px}
+@media (max-width:720px){.filters{grid-template-columns:1fr} .actions{grid-template-columns:1fr} .hero h1{font-size:34px} .hero p{font-size:19px}}
+.seg{display:inline-flex; flex-wrap:wrap; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface)}
+.seg button{font:inherit; font-size:15px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--ink); padding:7px 13px; cursor:pointer; min-height:40px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--chip); color:var(--chip-ink); font-weight:700; box-shadow:inset 0 -3px 0 var(--blue)}
+label.f{display:block; font-size:14px; color:var(--muted); margin-bottom:4px}
+input[type=text], input[type=email], input[type=password], input[type=url], input[type=number], input[type=date], select, textarea{
+  font:inherit; width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink)}
+textarea{min-height:70px; resize:vertical}
+.field{margin-bottom:12px; min-width:0}
+.checks{display:flex; flex-wrap:wrap; gap:6px 14px}
+.checks label{font-size:15px; display:flex; gap:6px; align-items:center}
+.msg{border-radius:8px; padding:10px 12px; margin:0 0 14px; font-size:15px}
+.msg.success{background:var(--ok); color:var(--ok-ink)}
+.msg.error{background:var(--err); color:var(--err-ink)}
+.msg.info{background:var(--info); color:var(--info-ink)}
+.msg.warn{background:var(--sample); color:var(--sample-ink); border:1px solid var(--sample-line)}
+details{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:16px}
+details > summary{cursor:pointer; font-weight:600; color:var(--blue)}
+.metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:8px 0 14px}
+.metric{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 14px}
+.metric b{display:block; font-size:28px; color:var(--blue); font-variant-numeric:tabular-nums}
+.metric span{font-size:14px; color:var(--muted)}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums}
+th, td{text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap}
+th{font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+tr.sel td{background:var(--chip)}
+tbody tr[data-pick]{cursor:pointer}
+pre.sql{background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:10px 12px; overflow-x:auto; font-family:var(--mono); font-size:12.5px; line-height:1.45; margin:4px 0}
+.answer{white-space:pre-wrap}
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:14px; flex-wrap:wrap}
+.tabs button{font:inherit; border:0; background:transparent; color:var(--muted); padding:8px 12px; cursor:pointer; border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--blue); border-bottom-color:var(--red); font-weight:700}
+.chart svg{width:100%; height:auto; display:block}
+.chart text{fill:var(--muted); font-family:var(--sans)}
+.legend{display:flex; gap:16px; font-size:14px; color:var(--muted)}
+.legend i{display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px}
+.side{display:grid; grid-template-columns:3fr 2fr; gap:16px}
+@media (max-width:760px){.side{grid-template-columns:1fr}}
+.notes-panel{font-size:14px}
+.notes-panel code{font-family:var(--mono); background:var(--chip); color:var(--chip-ink); padding:0 4px; border-radius:4px}
+.display-pick{display:flex; align-items:center; gap:6px; font-size:14px; color:var(--muted)}
+.display-pick select{width:auto; padding:5px 8px; font-size:14px}
+a.card.cardlink{display:block; text-decoration:none; color:var(--ink); transition:border-color .15s, box-shadow .15s}
+a.card.cardlink:hover{border-color:var(--blue); box-shadow:0 0 0 1px var(--blue)}
+a.card.cardlink .more{color:var(--blue); font-weight:700; font-size:15px}
+.howsec table{border-collapse:collapse; width:100%; font-size:15px} .howsec td,.howsec th{white-space:normal; border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top}
+footer.foot{border-top:1px solid var(--line); color:var(--muted); font-size:14px; padding-block:14px 40px}
+@media (max-width:560px){.metrics{grid-template-columns:1fr}}
+@media (max-width:760px){header.top{position:static} nav.main{flex-basis:100%; order:3; flex-wrap:nowrap; overflow-x:auto} nav.main a{white-space:nowrap} .who{margin-left:auto}}
+</style>
+
+<div class="preview-bar"><div class="wrap">
+  <div><b>Preview mode.</b> This page simulates the Streamlit + MySQL app with the same screens and sample catalog. Data is kept in this browser only.</div>
+  <div class="row"><button type="button" id="pv-notes">Demo logins</button><button type="button" id="pv-reset">Reset preview data</button></div>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="#home" aria-label="Pony Funds home">Pony Funds</a><span class="student">Student-built project</span>
+  <nav class="main" id="nav" aria-label="Main"></nav>
+  <label class="display-pick"><span>Display</span><select id="display" aria-label="Display: color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">Match my system</option></select></label>
+  <div class="who" id="who"></div>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer class="foot"><div class="wrap">Pony Funds is a student-built class project by Jessica Ogwuru and Raissa Umwali. It is not an official SMU website. Always confirm details on the official source before you apply.</div></footer>
+
+<script>/*__SQLJS__*/</script>
+<script>
+const SQLJS_WASM = "__SQLJS_WASM_B64__";
+const DATA = /*__PONY_DATA__*/null;
+const STORE_KEY = "ponyfunds-preview-v2";
+const DISPLAY_KEY = "ponyfunds-display";
+function applyDisplay(v){ if(v==="system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", v==="dark" ? "dark" : "light"); }
+let displayChoice = "light"; try{ displayChoice = localStorage.getItem(DISPLAY_KEY) || "light"; }catch(e){}
+applyDisplay(displayChoice);
+const TODAY = new Date().toISOString().slice(0,10);
+const LEVEL_LABEL = {Freshman:"Freshman",Sophomore:"Sophomore",Junior:"Junior",Senior:"Senior",Graduate:"Graduate (any program)",Masters:"Graduate - Master's",Professional:"Graduate - Professional degree",PhD:"Graduate - Research doctorate"};
+const LEVEL_ORDER = ["Freshman","Sophomore","Junior","Senior","Graduate","Masters","Professional","PhD"];
+const TYPES = ["Assistantship","Award","Fellowship","Grant","Scholarship"];
+const CLASS_YEARS = ["Freshman","Sophomore","Junior","Senior","Graduate"];
+const DEGREES = {"Any graduate degree":"Any","Master's":"Masters","Professional degree":"Professional","Research doctorate":"PhD"};
+const METHODS = ["Separate application","Automatic with admission","Department nomination","Unconfirmed"];
+const STATUS_BY_METHOD = {"Separate application":["Saved","Applying","Applied"],"Automatic with admission":["Saved","Applied for admission"],"Department nomination":["Saved","Contacted department"],"Unconfirmed":["Saved"]};
+const STATUS_HELP = {"Saved":"on your list to look at","Applying":"you are getting the application ready","Applied":"you submitted the provider's application","Applied for admission":"you submitted the program application that triggers consideration","Contacted department":"you asked the department or nominator about it"};
+const SG_STATUSES = ["New","Reviewed","Closed"];
+const SCHOOL = Object.fromEntries(DATA.schools.map(s=>[s.code,s.name]));
+const PROGRAM = Object.fromEntries(DATA.programs.map(p=>[p.code,p]));
+
+/* ---------------- simulated database (stands in for MySQL) ---------------- */
+let memoryOnly = null;
+function freshDb(){
+  return {seq:{user:3, listing:DATA.listings.length, saved:0, sugg:0},
+    users:[{id:1,username:"jessica",email:"jessica.admin@example.edu",name:"Jessica",role:"admin",pw:null},
+           {id:2,username:"raissa",email:"raissa.admin@example.edu",name:"Raissa",role:"admin",pw:null}],
+    listings:JSON.parse(JSON.stringify(DATA.listings)), saved:[], suggestions:[], session:null};
+}
+function load(){ try{ const s = localStorage.getItem(STORE_KEY); if(s) return JSON.parse(s);}catch(e){} return memoryOnly || freshDb(); }
+function persist(){ memoryOnly = db; try{ localStorage.setItem(STORE_KEY, JSON.stringify(db)); }catch(e){} }
+let db = load();
+async function hash(pw){
+  try{ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("pony:"+pw)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+  catch(e){ return "plain:"+pw; }
+}
+async function ensureAdminPw(){ for(const u of db.users){ if(u.role==="admin" && !u.pw){ u.pw = await hash("preview-admin"); } } persist(); }
+
+/* every "server" call re-checks who is signed in, like the real app does in MySQL */
+const me = () => db.users.find(u => u.id === db.session) || null;
+function requireAdmin(){ const u = me(); if(!u || u.role!=="admin") throw new Error("Admin access required."); return u; }
+function requireStudent(){ const u = me(); if(!u || u.role!=="student") throw new Error("Student sign-in required."); return u; }
+const isOpen = l => !l.deadline || l.deadline >= TODAY;
+function filterLevels(year, degree){
+  if(!year || year==="All") return [];
+  if(["Masters","Professional","PhD"].includes(year)){ degree = year; year = "Graduate"; }
+  if(year==="Graduate") return degree && degree!=="Any" ? ["Graduate", degree] : ["Graduate","Masters","Professional","PhD"];
+  return [year];
+}
+const splitLevel = c => ["Masters","Professional","PhD"].includes(c) ? ["Graduate",c] : c==="Graduate" ? ["Graduate","Any"] : [c||"Freshman","Any"];
+const joinLevel = (y,d) => y==="Graduate" ? (d && d!=="Any" ? d : "Graduate") : y;
+function programsFor(school, year, degree){
+  if(!school) return [];
+  const kinds = ["Freshman","Sophomore","Junior","Senior"].includes(year) ? ["Bachelor"] : year==="Graduate" ? (degree && degree!=="Any" ? [degree] : ["Masters","Professional","PhD"]) : ["Bachelor","Masters","Professional","PhD"];
+  return DATA.programs.filter(p => p.school===school && kinds.includes(p.degree));
+}
+const byDeadline = (a,b) => (a.deadline?0:1)-(b.deadline?0:1) || (a.deadline||"").localeCompare(b.deadline||"") || a.title.localeCompare(b.title);
+/* each test mirrors an EXISTS filter in the SQL, so a listing appears at most once */
+function matches(l, {levels=[], school=null, program=null, status=null}){
+  return (!levels.length || l.levels.some(x=>levels.includes(x)))
+    && (!school || !l.schools.length || l.schools.includes(school))
+    && (!program || !l.programs.length || l.programs.includes(program))
+    && (!status || l.status===status || l.status==="Both");
+}
+function needsReview(l){
+  const out = [];
+  if(l.method==="Unconfirmed") out.push("How students are considered is not confirmed");
+  if(l.method==="Separate application" && !l.appUrl && !l.sample) out.push("No verified application link");
+  if(l.method==="Automatic with admission" && !l.trigger) out.push("Missing which admission application triggers it");
+  if(l.method==="Department nomination" && !l.nominator) out.push("Missing who nominates");
+  if(l.verified==="Needs verification") out.push("Eligibility needs verification");
+  return out;
+}
+const api = {
+  search(f){
+    const t = (f.text||"").trim().toLowerCase();
+    return db.listings.filter(l => matches(l, f)
+      && (!t || [l.title,l.provider,l.desc].some(s => s.toLowerCase().includes(t)))
+      && (!(f.types||[]).length || f.types.includes(l.type)) && (!(f.tags||[]).length || l.tags.some(x=>f.tags.includes(x)))
+      && (!(f.methods||[]).length || f.methods.includes(l.method)) && (f.past || isOpen(l))).sort(byDeadline);
+  },
+  get: id => db.listings.find(l => l.id===id) || null,
+  savedMap(){ const u = me(); return u && u.role==="student" ? Object.fromEntries(db.saved.filter(s=>s.userId===u.id).map(s=>[s.listingId,s.status])) : {}; },
+  save(listingId, status){
+    const u = requireStudent();
+    if(db.saved.some(s=>s.userId===u.id && s.listingId===listingId)) return "duplicate";
+    db.saved.push({id:++db.seq.saved, userId:u.id, listingId, status, notes:"", savedAt:new Date().toISOString()}); persist(); return "added";
+  },
+  track(listingId){
+    const u = requireStudent(), l = api.get(listingId);
+    if(!l || l.method!=="Separate application") throw new Error("This award has no separate application to track. Save it instead.");
+    const s = db.saved.find(s=>s.userId===u.id && s.listingId===listingId);
+    if(!s) return api.save(listingId,"Applying");
+    if(s.status==="Saved"){ s.status="Applying"; persist(); return "updated"; } return "unchanged";
+  },
+  mySaved(){ const u = requireStudent();
+    return db.saved.filter(s=>s.userId===u.id).map(s=>({...s, l:api.get(s.listingId)})).filter(s=>s.l).sort((a,b)=>byDeadline(a.l,b.l)); },
+  updateSaved(id, status, notes){ const u = requireStudent(); const s = db.saved.find(s=>s.id===id && s.userId===u.id); if(!s) return 0;
+    const l = api.get(s.listingId); if(!STATUS_BY_METHOD[l.method].includes(status)) throw new Error(`'${status}' does not fit an award with consideration method '${l.method}'.`);
+    s.status=status; s.notes=notes.trim(); persist(); return 1; },
+  deleteSaved(id){ const u = requireStudent(); const n = db.saved.length; db.saved = db.saved.filter(s=>!(s.id===id && s.userId===u.id)); persist(); return n - db.saved.length; },
+  recommended(){
+    const u = requireStudent();
+    const lv = u.classYear==="Graduate" ? ["Graduate","Masters","Professional","PhD"] : ["Masters","Professional","PhD"].includes(u.classYear) ? [u.classYear,"Graduate"] : [u.classYear];
+    return db.listings.filter(l => isOpen(l) && matches(l, {levels:lv, school:u.school, program:u.program, status:u.status}))
+      .map(l => ({...l, programMatch: !!(u.program && l.programs.includes(u.program)), schoolMatch: !!(u.school && l.schools.includes(u.school)), matches:l.tags.filter(t=>(u.interests||[]).includes(t)).length}))
+      .sort((a,b)=>b.programMatch-a.programMatch || b.schoolMatch-a.schoolMatch || b.matches-a.matches || byDeadline(a,b) || a.id-b.id).slice(0,6);
+  },
+  suggest(rec){ db.suggestions.push({id:++db.seq.sugg, ...rec, status:"New", submittedAt:new Date().toISOString(), reviewedBy:null}); persist(); return db.seq.sugg; },
+  adminSuggestions(){ requireAdmin(); const o={New:0,Reviewed:1,Closed:2}; return [...db.suggestions].sort((a,b)=>o[a.status]-o[b.status] || b.submittedAt.localeCompare(a.submittedAt)); },
+  adminSetSuggestion(id, status){ const a = requireAdmin(); const s = db.suggestions.find(s=>s.id===id); if(s){ s.status=status; s.reviewedBy=a.name; persist(); } },
+  adminDeleteSuggestion(id){ requireAdmin(); db.suggestions = db.suggestions.filter(s=>s.id!==id); persist(); },
+  adminListings(){ requireAdmin(); return [...db.listings].sort((a,b)=>(a.sample-b.sample) || a.title.localeCompare(b.title)).map(l=>({...l, saves:db.saved.filter(s=>s.listingId===l.id).length})); },
+  adminNeedsReview(){ requireAdmin(); return db.listings.map(l=>({l, issues:needsReview(l)})).filter(x=>x.issues.length).sort((a,b)=>(a.l.sample-b.l.sample)||a.l.title.localeCompare(b.l.title)); },
+  adminCreate(rec){ requireAdmin(); if(db.listings.some(l=>l.title===rec.title && l.provider===rec.provider)) throw new Error("A listing with this title and provider already exists.");
+    const l = {id:++db.seq.listing, ...rec}; db.listings.push(l); persist(); return l.id; },
+  adminUpdate(id, rec){ requireAdmin(); if(db.listings.some(l=>l.id!==id && l.title===rec.title && l.provider===rec.provider)) throw new Error("Another listing already uses this title and provider.");
+    Object.assign(db.listings.find(l=>l.id===id), rec); let reset = 0;
+    db.saved.forEach(s=>{ if(s.listingId===id && !STATUS_BY_METHOD[rec.method].includes(s.status)){ s.status="Saved"; reset++; } }); persist(); return reset; },
+  adminDelete(id){ requireAdmin(); const saves = db.saved.filter(s=>s.listingId===id).length;
+    db.listings = db.listings.filter(l=>l.id!==id); db.saved = db.saved.filter(s=>s.listingId!==id); persist(); return saves; },
+  adminAnalytics(levels){ requireAdmin(); const open = db.listings.filter(l => isOpen(l) && (!levels.length || l.levels.some(x=>levels.includes(x))));
+    return {types: TYPES.map(t => { const ls = open.filter(l=>l.type===t); return {type:t, known:ls.filter(l=>l.deadline).length, unknown:ls.filter(l=>!l.deadline).length}; }),
+            methods: METHODS.map(m => ({method:m, n:open.filter(l=>l.method===m).length})).filter(x=>x.n)}; },
+};
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = v => v==null ? "Not published" : "$" + Math.round(v).toLocaleString("en-US");
+function dl(d){ if(!d) return "Not published"; const [y,m,dd] = d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); }
+const levelsText = l => [...l.levels].sort((a,b)=>LEVEL_ORDER.indexOf(a)-LEVEL_ORDER.indexOf(b)).map(x=>LEVEL_LABEL[x]).join(", ");
+const schoolsText = l => l.schools.length ? l.schools.map(c=>SCHOOL[c]).join(", ") : "All SMU schools";
+const programsText = l => l.programs.length ? l.programs.map(c=>PROGRAM[c]?.name||c).join(", ") : "Any program";
+const STATUS_WORDS = {Both:"Incoming and continuing", Incoming:"Incoming students", Continuing:"Continuing students"};
+const DEADLINE_LABEL = {"Automatic with admission":"Admission deadline","Department nomination":"Nomination deadline"};
+const blankFilters = () => ({year:"All", degree:"Any", school:"", program:"", status:"", text:"", types:[], tags:[], methods:[], past:false});
+const ui = {flash:null, focusId:null, pending:null, filters:blankFilters(), more:false,
+  acctMode:"Sign in", confirm:null, adminTab:"list", adminPick:null, sgFilter:"New", anYear:"All class years",
+  a:null, aTopic:Object.keys(DATA.topics)[0], aResult:null, notes:false, ask:null, askCount:0};
+function flash(kind, text){ ui.flash = {kind, text, view:null}; }
+function flashHtml(){ if(!ui.flash) return ""; const f = ui.flash; f.view = f.view || view(); return `<div class="msg ${f.kind}" role="status">${esc(f.text)}</div>`; }
+function go(view){ if(location.hash === "#"+view) render(); else location.hash = view; }
+function view(){ return (location.hash || "#home").slice(1).split("/")[0]; }
+function section(){ return (location.hash || "").slice(1).split("/")[1] || ""; }
+
+function howConsidered(l){
+  if(l.method==="Separate application") return `<b>Separate application.</b> You apply on the provider's site.${!l.appUrl && !l.sample ? " The application link is not verified yet, so start from the official information page." : ""}`;
+  if(l.method==="Automatic with admission") return `<b>Automatic with admission.</b> You are considered when you submit ${esc(l.trigger || "your program application (which one is not confirmed yet)")}. No separate form.`;
+  if(l.method==="Department nomination") return `<b>Department nomination.</b> Nominated by ${esc(l.nominator || "your department (who exactly is not confirmed yet)")}. Students do not apply directly.`;
+  return `<b>Not confirmed yet.</b> We have not confirmed how students are considered. Check the official information. This listing is flagged for our team to review.`;
+}
+function nextStep(l){
+  if(l.method==="Separate application" && l.appUrl) return ["Apply on provider site", l.appUrl];
+  if(l.method==="Automatic with admission") return ["View admissions details", l.infoUrl];
+  if(l.method==="Department nomination") return ["View nomination details", l.infoUrl];
+  if(l.method==="Separate application" && l.sample) return ["Apply on provider site", null];
+  return ["View official information", l.infoUrl];
+}
+function critHtml(l){
+  const items = t => (l.criteria[t]||[]).map(c => c.gpa!=null ? (t==="Renewal" ? `Keep at least a ${c.gpa.toFixed(2)} GPA to renew. This is not a requirement to win it.` : `${esc(c.d)}: ${c.gpa.toFixed(2)}`) : esc(c.d));
+  return `<div class="crit">${[["Eligibility","Who is eligible"],["Selection","How recipients are chosen"],["Renewal","To keep it (renewal)"]].map(([t,h])=>{ const it = items(t);
+    return `<div><h4>${h}</h4>${it.length?`<ul>${it.map(x=>`<li>${x}</li>`).join("")}</ul>`:"<div>Not published</div>"}</div>`; }).join("")}</div>`;
+}
+function card(l, {compact=false, saved, focus=false, note=""} = {}){
+  const u = me(), canAct = !u || u.role === "student";
+  const badges = `<span class="badge type">${esc(l.type)}</span><span class="badge method">${esc(l.method)}</span>${l.sample?'<span class="badge sample">Sample listing</span>':""}${l.verified==="Needs verification"?'<span class="badge verify">Eligibility needs verification</span>':""}${saved?`<span class="badge saved">In my list: ${esc(saved)}</span>`:""}${focus?'<span class="badge focus">You just picked this one</span>':""}`;
+  const [label, url] = nextStep(l);
+  const link = (l.sample || !url) ? `<button class="btn linkbtn" disabled title="${l.sample?"Sample listings are fictional, so they have no link.":"No official link is on file yet."}">${label}${l.sample?" (sample, no link)":""}</button>`
+    : `<a class="btn primary linkbtn" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+  const done = saved==="Applying" || saved==="Applied";
+  const save = `<button class="btn" data-act="save" data-id="${l.id}" ${saved?"disabled":""}>${saved?"Saved ✓":"Save"}</button>`;
+  const track = l.method==="Separate application" ? `<button class="btn" data-act="track" data-id="${l.id}" ${done?"disabled":""}>${done?"Tracking application":"Track my application"}</button>` : "<span></span>";
+  const acts = canAct ? link + save + track : link;
+  const info = (!l.sample && l.method==="Separate application" && l.appUrl && l.infoUrl && l.infoUrl!==l.appUrl) ? `<p class="small" style="margin:8px 0 0"><a href="${esc(l.infoUrl)}" target="_blank" rel="noopener">Official information page ↗</a></p>` : "";
+  return `<article class="card${compact?" compact":""}${focus?" focus":""}">${badges}<div class="ttl">${esc(l.title)}</div><div class="prov">${esc(l.provider)}${l.adminSchool?` · Administered by ${esc(SCHOOL[l.adminSchool])}`:""}</div>
+    <div class="facts"><div><span>Amount</span>${money(l.award)}</div><div><span>${DEADLINE_LABEL[l.method]||"Deadline"}</span>${dl(l.deadline)}</div><div><span>Class year</span>${esc(levelsText(l))}</div>
+      <div><span>Students</span>${STATUS_WORDS[l.status]}</div><div><span>Schools</span>${esc(schoolsText(l))}</div><div><span>Programs</span>${esc(programsText(l))}</div></div>
+    <div class="how">${howConsidered(l)}</div>
+    ${compact?`<details style="margin:6px 0"><summary>Eligibility, selection, and renewal</summary>${critHtml(l)}</details>`:`<div class="desc">${esc(l.desc)}</div>${critHtml(l)}${l.tags.length?`<div class="small"><b>Topics:</b> ${esc(l.tags.join(", "))}</div>`:""}`}
+    ${note?`<div class="small">${esc(note)}</div>`:""}
+    <div class="actions">${acts}</div>${info}</article>`;
+}
+function act(kind, id){
+  const u = me();
+  if(!u){ ui.pending = {kind, id}; ui.acctMode = "Sign in"; go("account"); return; }
+  if(u.role !== "student"){ flash("info","Admin accounts do not keep a saved list. Sign in as a student to save listings."); render(); return; }
+  perform(kind, id); render();
+}
+function perform(kind, id){
+  const l = api.get(id); if(!l){ flash("warn","That listing is no longer in the catalog."); return; }
+  if(kind==="save"){ const r = api.save(id,"Saved"); flash(r==="added"?"success":"info", r==="added" ? `Saved “${l.title}” to My Saved Scholarships.` : `“${l.title}” is already in your saved list.`); }
+  else { try{ const r = api.track(id); flash("success", {added:`Tracking your application for “${l.title}” (status: Applying).`, updated:`Moved “${l.title}” to Applying.`, unchanged:`You are already tracking “${l.title}”.`, duplicate:""}[r]); }catch(e){ flash("info", e.message); return; } }
+  ui.focusId = id;
+}
+const opt = (v, label, sel) => `<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(label)}</option>`;
+function schoolSelect(id, value, blank="All schools"){ return `<select id="${id}">${opt("",blank,value||"")}${DATA.schools.map(s=>opt(s.code,s.name,value)).join("")}</select>`; }
+function programSelect(id, progs, value, blank="Any program"){ return `<select id="${id}" ${progs.length?"":"disabled"}>${opt("",blank,value||"")}${progs.map(p=>opt(p.code,p.name,value)).join("")}</select>`; }
+function interestChecks(prefix, chosen){ return `<div class="checks">${DATA.interests.map((n,i)=>`<label><input type="checkbox" id="${prefix}${i}" value="${esc(n)}" ${chosen.includes(n)?"checked":""}>${esc(n)}</label>`).join("")}</div>`; }
+const seg = (attr, options, cur, label) => `<div class="seg" role="group" aria-label="${esc(label)}">${options.map(([v,t])=>`<button type="button" data-${attr}="${esc(v)}" aria-pressed="${v===cur}">${esc(t)}</button>`).join("")}</div>`;
+const URL_RE = /^https?:\/\/[^\s/$.?#].[^\s]*$/i, EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function mismatchHtml(f){
+  const offered = DATA.programs.filter(p=>p.school===f.school), name = SCHOOL[f.school];
+  if(!offered.length) return `<div class="msg info">${esc(name)} oversees graduate study across SMU. Programs are listed under the school that teaches them. Below are awards it runs plus awards open to all SMU schools.</div>`;
+  const list = offered.slice(0,6).map(p=>p.name).join(", ") + (offered.length>6 ? ", and more" : "");
+  const under = ["Freshman","Sophomore","Junior","Senior"].includes(f.year), plural = f.year==="Freshman" ? "freshmen" : f.year.toLowerCase()+"s";
+  const degName = Object.keys(DEGREES).find(k=>DEGREES[k]===f.degree) || "Any graduate degree";
+  let msg = under ? `<b>${esc(name)} does not admit ${plural}.</b> It offers graduate and professional degrees: ${esc(list)}. Below are only the awards open to all SMU schools.`
+                  : `<b>${esc(name)} has no ${esc(degName.toLowerCase())} programs in our list.</b> It offers: ${esc(list)}. Below are its other awards and awards open to all SMU schools.`;
+  if(under && f.school==="LAW") msg += " Planning on law school? The Pre-Law tag finds awards for undergraduates.";
+  return `<div class="msg info">${msg}</div><div class="row" style="margin:-4px 0 14px">
+    ${under && f.school==="LAW" ? `<button class="btn" data-mm="prelaw">Show Pre-Law awards for ${plural}</button>` : ""}
+    <button class="btn" data-mm="grad">Show ${under ? "" : "all "}${esc(name)} graduate awards</button>
+    <button class="btn" data-mm="all">Show ${f.year.toLowerCase()} awards at every school</button></div>`;
+}
+function whyRec(r){
+  if(r.programMatch) return "Why it's here: it is for your program.";
+  if(r.schoolMatch) return "Why it's here: it is for your school.";
+  return (r.schools.length ? "Why it's here: it matches your class year" : "Why it's here: it is open to all SMU schools") + (r.matches ? ` and shares ${r.matches} of your interests` : "") + ".";
+}
+
+/* ---------------- screens ---------------- */
+const SCREENS = {
+home(){
+  return `<div class="hero"><h1>A simpler way to fund your education.</h1><p>Explore scholarships and fellowships for SMU students. See who qualifies, which awards come with admission, and where to apply.</p>
+    ${flashHtml()}<button class="btn primary big" data-go="find">Browse scholarships</button></div>
+    <div class="grid3" style="margin-top:28px">
+      <a class="card cardlink" href="#find"><h3>What funding fits me?</h3><p>Start with your class year, then your school and program. Awards open to every SMU student show alongside the ones for your school, and each award appears once.</p><span class="more">Find funding that fits me →</span></a>
+      <a class="card cardlink" href="#how/considered"><h3>How am I considered?</h3><p>Each listing says whether you apply separately, are considered automatically when you apply for admission, or need a department nomination.</p><span class="more">See the ways you're considered →</span></a>
+      <a class="card cardlink" href="#how/next"><h3>What do I do next?</h3><p>Every listing has one clear next step and a link to the official source. Save awards to keep track of them.</p><span class="more">See your next steps →</span></a></div>
+    <h2>Who we are</h2><p class="founders">We're Jessica Ogwuru and Raissa Umwali, two SMU students who wanted one place to look for funding. Some opportunities appear on admissions pages, others arrive in department emails, and it can be hard to know which ones still apply to you. We built Pony Funds to make that search easier.</p>`;
+},
+find(){
+  const u = me(), saved = api.savedMap(); let h = `<h1>Find Scholarships</h1>${flashHtml()}`;
+  if(ui.focusId){ const l = api.get(ui.focusId); if(l) h += card(l,{saved:saved[l.id],focus:true}) + `<p><button class="btn sm" data-act="hidefocus">Hide this</button></p>`; }
+  if(u && u.role==="student"){
+    const recs = u.classYear ? api.recommended() : [];
+    h += `<details open><summary>Recommended for you</summary>${u.classYear?`<p class="small">Picked from your profile: class year, school, program, and incoming or continuing. Program matches come first, then your school, then awards open to everyone. This helps you find awards; it does not predict who receives them.</p>
+      ${recs.length?`<div class="grid2">${recs.map(r=>card(r,{compact:true,saved:saved[r.id],note:whyRec(r)})).join("")}</div>`:"<p>No open listings match your profile right now.</p>"}`:"<p>Add your class year in <b>My Profile</b> to see recommendations.</p>"}</details>`;
+  }
+  const f = ui.filters, progs = programsFor(f.school, f.year, f.degree);
+  if(f.program && !progs.some(p=>p.code===f.program)) f.program = "";
+  const rows = api.search({levels:filterLevels(f.year,f.degree), school:f.school||null, program:f.program||null, status:f.status||null, text:f.text, types:f.types, tags:f.tags, methods:f.methods, past:f.past});
+  const wide = rows.filter(r=>!r.schools.length).length;
+  h += `<h2>1. Your class year</h2>${seg("year", [["All","Browse all"],...CLASS_YEARS.map(y=>[y,y])], f.year, "Class year")}
+    ${f.year==="Graduate"?`<div style="margin-top:10px"><label class="f">Graduate degree</label>${seg("degree", Object.entries(DEGREES).map(([k,v])=>[v,k]), f.degree, "Graduate degree")}</div>`:""}
+    <h2>2. Your school and program</h2><div class="filters">
+      <div><label class="f" for="f-school">School</label>${schoolSelect("f-school", f.school)}</div>
+      <div><label class="f" for="f-program">Program (optional)</label>${programSelect("f-program", progs, f.program)}${f.school&&f.year==="All"?`<p class="small">Pick a class year to choose a program.</p>`:""}</div></div>
+    ${f.school && f.year!=="All" && !progs.length ? mismatchHtml(f) : ""}
+    <label class="f">Are you an incoming or a continuing student?</label>${seg("status", [["","Incoming or continuing"],["Incoming","Incoming student"],["Continuing","Continuing student"]], f.status, "Incoming or continuing")}
+    <details style="margin-top:14px" ${ui.more?"open":""} id="more"><summary>More filters: search, interests (like Pre-Law or Pre-Health), funding type, how you're considered</summary>
+      <div class="field" style="margin-top:10px"><label class="f" for="f-text">Search by name, provider, or keyword</label><input type="text" id="f-text" value="${esc(f.text)}" placeholder="e.g. research, analytics"></div>
+      <div class="field"><label class="f">Interest tags (optional)</label><div class="checks">${DATA.interests.map(t=>`<label><input type="checkbox" data-tag="${esc(t)}" ${f.tags.includes(t)?"checked":""}>${esc(t)}</label>`).join("")}</div></div>
+      <div class="field"><label class="f">Funding type</label><div class="checks">${TYPES.map(t=>`<label><input type="checkbox" data-type="${t}" ${f.types.includes(t)?"checked":""}>${t}</label>`).join("")}</div></div>
+      <div class="field"><label class="f">How you're considered</label><div class="checks">${METHODS.map(t=>`<label><input type="checkbox" data-method="${t}" ${f.methods.includes(t)?"checked":""}>${t}</label>`).join("")}</div></div>
+      <label class="checks"><input type="checkbox" id="f-past" ${f.past?"checked":""}> Include listings whose deadline has passed</label></details>
+    <p><b>${rows.length} award${rows.length===1?"":"s"}</b> match${f.school?`: ${rows.length-wide} for ${esc(SCHOOL[f.school])} and ${wide} open to all SMU schools.`:`. ${wide} of them are open to all SMU schools.`}</p>
+    ${f.year==="Graduate"&&f.degree!=="Any"?`<p class="small">Showing ${esc(Object.keys(DEGREES).find(k=>DEGREES[k]===f.degree))} awards plus awards open to any graduate student.</p>`:""}
+    ${rows.length && rows.every(r=>r.sample)?`<div class="msg warn">These are <b>fictional sample listings</b> made up for our class demo. The SMU school and program names are real, but these awards are not, so their links are turned off.</div>`:""}
+    ${rows.map(r=>card(r,{saved:saved[r.id]})).join("") || `<div class="msg info">No listings match. Try Browse all, All schools, or Any program.</div>`}`;
+  return h;
+},
+how(){
+  const secs = {
+    fits:["What funding fits me?", `<p>Pony Funds shows an award when <b>all</b> of these fit you:</p><ul>
+      <li><b>Class year.</b> Freshman, Sophomore, Junior, Senior, or Graduate. Graduate students can narrow to a master's, a professional degree (like the J.D. or MBA), or a research doctorate (Ph.D.).</li>
+      <li><b>School.</b> Pick your SMU school. Awards open to <b>all SMU schools</b> always show alongside the ones for your school, and each award appears only once.</li>
+      <li><b>Program (optional).</b> Pick your program to hide awards meant for other programs.</li>
+      <li><b>Incoming or continuing.</b> Some awards are only for students who are just starting (incoming), others only for students already enrolled (continuing).</li>
+      <li><b>Interests (optional).</b> Tags like <b>Pre-Law</b> or <b>Pre-Health</b> help undergraduates find awards that fit their plans.</li></ul>
+      <p>A badge that says <b>Eligibility needs verification</b> means we could not confirm every detail yet, so check the official source.</p>
+      <button class="btn primary" data-go="find">Find Scholarships</button>`],
+    considered:["How am I considered?", `<p>Every award is considered in exactly one of these ways. The listing tells you which one.</p>
+      <p><b>Separate application.</b> The award has its own application. You fill it out on the provider's site before the deadline, often with an essay, a resume, or letters.</p>
+      <p><b>Automatic with admission.</b> There is no separate form. You are considered when you submit a specific program application, and the listing names which one (for example, your application to the Cox MSBA program).</p>
+      <p><b>Department nomination.</b> A department, program director, or faculty member nominates students. You cannot apply directly. The listing says who nominates.</p>
+      <p><b>Not confirmed yet.</b> We could not confirm how students are considered. The listing links to the official information, and our team reviews it.</p>
+      <h3>Eligibility, selection, and renewal are different things</h3><ul>
+      <li><b>Eligibility requirements</b> decide who can be considered at all, like class year, program, or a minimum GPA to be eligible.</li>
+      <li><b>Selection factors</b> are how winners are chosen among eligible students, like essays or interviews. Meeting eligibility does not guarantee an award, and Pony Funds never estimates your chances.</li>
+      <li><b>Renewal requirements</b> are what you must do to <b>keep</b> an award, like keeping a 3.0 GPA. A renewal GPA is not the GPA you need to win it.</li></ul>`],
+    next:["What do I do next?", `<p>Each listing has one button that matches how you are considered:</p>
+      <div class="tablewrap"><table><thead><tr><th>If the award is...</th><th>Your next step</th><th>The button says</th></tr></thead><tbody>
+      <tr><td>A separate application</td><td>Apply on the provider's site before the deadline</td><td>Apply on provider site</td></tr>
+      <tr><td>Automatic with admission</td><td>Apply to the named program by its admission deadline</td><td>View admissions details</td></tr>
+      <tr><td>A department nomination</td><td>Read the details and tell your advisor or the nominator you are interested</td><td>View nomination details</td></tr>
+      <tr><td>Not confirmed yet</td><td>Read the official page or ask the office that runs it</td><td>View official information</td></tr></tbody></table></div>
+      <h3 style="margin-top:14px">Keep track of it</h3><ol>
+      <li><b>Save</b> the award (you need a free student account). It goes to <b>My Saved Scholarships</b>.</li>
+      <li>Update its status as you go. The choices match the award: <i>Applying</i> and <i>Applied</i> for a separate application, <i>Applied for admission</i> for an automatic award, <i>Contacted department</i> for a nomination.</li>
+      <li>Plan backward from the deadline: ask for letters about three weeks ahead and submit a few days early.</li>
+      <li>Always confirm amounts, deadlines, and rules on the official source. If something says <b>Not published</b>, the official source did not state it, so ask the office instead of guessing.</li></ol>`],
+  };
+  const first = secs[section()] ? section() : "fits";
+  const order = [first, ...Object.keys(secs).filter(k=>k!==first)];
+  return `<h1>How Pony Funds works</h1><p class="lede">Three questions, answered in order. Pony Funds is a student-built project, so always confirm details on the official source.</p>` +
+    order.map((k,i)=>`<section class="card howsec" id="how-${k}"><h2 style="margin-top:4px">${i+1}. ${secs[k][0]}</h2>${secs[k][1]}</section>`).join("");
+},
+suggest(){
+  return `<h1>Did we miss a scholarship?</h1><p class="lede">Tell us about a scholarship, grant, or fellowship that should be listed. Anyone can suggest one. The Pony Funds team checks the official source before publishing it.</p>${flashHtml()}
+  <form id="sg-form" class="card" novalidate>
+    <div class="field"><label class="f" for="sg-name">Scholarship name *</label><input type="text" id="sg-name" maxlength="200"></div>
+    <div class="field"><label class="f" for="sg-url">Official source URL *</label><input type="url" id="sg-url" maxlength="500" placeholder="https://"></div>
+    <div class="grid2"><div class="field"><label class="f" for="sg-role">Your role (optional)</label><select id="sg-role"><option></option><option>Student</option><option>Faculty or staff</option><option>Alumni</option><option>Parent or family</option><option>Scholarship provider</option><option>Other</option></select></div>
+    <div class="field"><label class="f" for="sg-aff">Department or affiliation (optional)</label><input type="text" id="sg-aff" maxlength="150"></div></div>
+    <div class="field"><label class="f" for="sg-notes">Notes (optional)</label><textarea id="sg-notes" maxlength="1000"></textarea></div>
+    <div class="field"><label class="f" for="sg-email">Contact email (optional, only the Pony Funds team sees it)</label><input type="email" id="sg-email" maxlength="255"></div>
+    <button class="btn primary" type="submit">Send suggestion</button></form>`;
+},
+assistant(){
+  const u = me();
+  if(!ui.a){ const [y,d] = splitLevel(u && u.classYear); ui.a = {year:y, degree:d, school:(u&&u.school)||"", program:(u&&u.program)||"", status:(u&&u.status)||""}; }
+  const a = ui.a, progs = programsFor(a.school, a.year, a.degree); if(a.program && !progs.some(p=>p.code===a.program)) a.program = "";
+  let h = `<h1>Scholarship Assistant</h1><p class="lede">Tell us who you are and pick a question. The assistant finds matching awards with SQL, reads our short guides, and explains your eligibility and next steps in plain language.</p>
+    ${u&&u.classYear?`<p class="small">Your profile is filled in below. You can change any choice.</p>`:""}
+    <div class="field"><label class="f">Class year</label>${seg("ayear", CLASS_YEARS.map(y=>[y,y]), a.year, "Class year")}</div>
+    ${a.year==="Graduate"?`<div class="field"><label class="f">Graduate degree</label>${seg("adegree", Object.entries(DEGREES).map(([k,v])=>[v,k]), a.degree, "Graduate degree")}</div>`:""}
+    <div class="filters"><div><label class="f" for="a-school">School</label>${schoolSelect("a-school", a.school)}</div><div><label class="f" for="a-program">Program (optional)</label>${programSelect("a-program", progs, a.program)}</div></div>
+    <div class="field"><label class="f">Incoming or continuing?</label>${seg("astatus", [["","Incoming or continuing"],["Incoming","Incoming student"],["Continuing","Continuing student"]], a.status, "Incoming or continuing")}</div>
+    <div class="field"><label class="f">What would you like help with?</label>${Object.keys(DATA.topics).map((t,i)=>`<label class="checks"><input type="radio" name="a-topic" id="a-topic-${i}" value="${esc(t)}" ${ui.aTopic===t?"checked":""}> ${esc(t)}</label>`).join("")}</div>
+    <button class="btn primary" type="button" data-act="guide">Get guidance</button>`;
+  const r = ui.aResult; if(!r) return h;
+  const saved = api.savedMap();
+  h += `<hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h2>${esc(r.topic)}</h2><p class="small">For: ${esc(r.profile)}</p>
+    <div class="side"><div class="card" id="a-answer">${r.text?`<div class="answer">${esc(r.text)}</div><p class="small">Written by Claude from the guide passages and listings shown here. The official source always wins.</p>`
+      : r.state==="thinking" ? `<p class="small">Thinking… (the first time, Claude asks you to allow it)</p>` : `<p class="small">${esc(r.reason)} The matching awards, their official sources, and the guide passages are still shown here.</p>`}</div>
+    <div class="card"><b>Official sources</b><ul style="margin:6px 0 0; padding-left:18px">${r.rows.map(l=>`<li>${esc(l.title)}${l.sample||!l.infoUrl?": sample listing, no official link":` <a href="${esc(l.infoUrl)}" target="_blank" rel="noopener">official page ↗</a>`}</li>`).join("") || "<li>No open awards match these choices.</li>"}</ul></div></div>
+    <h2>Matching open awards <span class="small">(straight from the catalog)</span></h2>
+    ${r.rows.map(l=>card(l,{compact:true,saved:saved[l.id]})).join("")}
+    <details style="margin-top:14px"><summary>Guide passages the assistant used</summary>${r.passages.map(p=>`<p><b>${esc(p.doc)}: ${esc(p.section)}</b><br>${esc(p.text)}</p>`).join("")}</details>
+    <p class="small">Privacy: the assistant receives only the choices on this screen, public guide text, and public listing details. It never receives your name, email, interests, notes, or saved list. In this preview, passage search is a simple word match; the real app uses a ChromaDB vector store.</p>`;
+  return h;
+},
+ask(){
+  const r = ui.ask;
+  let h = `<h1>Ask the Catalog</h1><p class="lede">Ask a question about the scholarship catalog in everyday words. An AI model writes a database query (SQL) for it, Pony Funds checks that the query only reads public catalog data, runs it, and shows you the answer, the query, and the rows it found.</p>
+    <div class="msg warn"><b>Preview note.</b> The example questions use queries written ahead of time, so they always work in a demo. Typed questions are answered live by Claude when this view allows it. The catalog runs inside your browser (SQLite) instead of MySQL.</div>
+    <p style="margin:14px 0 6px"><b>Try one of these</b></p>
+    <div class="grid2">${ASK.examples.map((q,i)=>`<button class="btn" type="button" data-askex="${i}" style="justify-content:flex-start;text-align:left">${esc(q)}</button>`).join("")}</div>
+    <form id="ask-form" class="card" style="margin-top:14px" novalidate><label class="f" for="ask-q">Your question</label>
+      <div class="row" style="flex-wrap:nowrap"><input type="text" id="ask-q" maxlength="${ASK.maxChars}" placeholder="For example: which Cox awards have no published deadline?" value="${esc(r && r.source==="ai" ? r.question : "")}"><button class="btn primary" type="submit">Ask</button></div></form>
+    <details style="margin-top:14px"><summary>See the safety check in action</summary><p class="small">These buttons send unsafe queries straight to the safety check, the way a bad AI answer would arrive. None of them runs.</p>
+      <div class="row">${ASK_BAD.map((b,i)=>`<button class="btn sm" type="button" data-askbad="${i}">${esc(b.label)}</button>`).join("")}</div></details>`;
+  const privacy = `<p class="small">Privacy: the AI sees only your question, a description of the public catalog tables, and the public rows it found. It cannot read accounts, saved lists, notes, or suggestions.</p>`;
+  if(!r) return h + privacy;
+  if(r.status==="empty") return h + `<div class="msg warn">Type a question first.</div>` + privacy;
+  h += `<hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h2>${esc(r.question)}</h2>`;
+  const srcBadge = r.source==="demo" ? `<span class="badge sample">Demo query, written ahead of time</span>` : r.source==="ai" ? `<span class="badge type">Written by Claude just now</span>` : r.source==="test" ? `<span class="badge verify">Safety test</span>` : "";
+  const sqlBlock = open => `<details ${open?"open":""}><summary>The SQL query ${r.status==="ok"?"that ran":"that was refused"}</summary><div style="margin:6px 0">${srcBadge}</div><pre class="sql">${esc(r.sql||"")}</pre>
+    ${r.status==="ok" && r.message ? `<p class="small">What this query does: ${esc(r.message)}</p>` : ""}
+    ${r.status==="ok" ? `<p class="small" style="margin-bottom:4px"><b>Checked before running:</b></p><ul class="small" style="margin:0;padding-left:0;list-style:none">${ASK_CHECKS.map(c=>`<li>✓ ${esc(c)}</li>`).join("")}</ul>` : ""}</details>`;
+  if(r.status==="working") h += `<p class="small">Writing and checking a query… (the first time, Claude asks you to allow it)</p>`;
+  else if(r.status==="ok"){
+    const sumLabel = r.summaryBy==="ai" ? "Written by Claude from the rows below. The official source always wins." : "Demo answer made by the preview from the rows below, without AI. With a live key, Claude writes this.";
+    h += `<div class="card"><div class="answer" id="ask-summary">${r.summaryBy==="thinking" ? "Thinking…" : esc(r.summary||"")}</div><p class="small">${sumLabel}</p></div>
+      <p style="margin:14px 0 6px"><b>Rows found:</b> ${r.rows.length}${r.more?" (the limit, so there may be more)":""}</p>
+      ${r.rows.length ? `<div class="tablewrap"><table id="ask-table"><thead><tr>${r.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.rows.map(row=>`<tr>${row.map((v,i)=>`<td>${v==null?"<span class=\"small\">not published</span>":esc(typeof v==="number" && /amount/i.test(r.cols[i]) ? money(v) : typeof v==="number" && /gpa/i.test(r.cols[i]) ? v.toFixed(2) : v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p>Nothing in the catalog matched. Try asking in a different way.</p>`}
+      <div style="margin-top:14px">${sqlBlock(true)}</div>`;
+  }
+  else if(r.status==="rejected") h += `<div class="msg error" id="ask-refused">Pony Funds did not run this query, because it failed a safety check: ${esc(r.message)}</div>${sqlBlock(true)}`;
+  else if(r.status==="unanswerable") h += `<div class="msg info">This question can't be answered from the public catalog. ${esc(r.message)}</div>`;
+  else h += `<div class="msg info">${esc(r.message || "Something went wrong. Please try again.")}</div>`;
+  return h + privacy;
+},
+account(){
+  if(me()) { go("find"); return ""; }
+  let h = `<h1>${ui.acctMode==="Sign in"?"Sign in":"Create a student account"}</h1>`;
+  if(ui.pending){ const l = api.get(ui.pending.id); if(l) h += `<div class="msg info">Sign in or create a free student account to ${ui.pending.kind==="save"?"save":"track"} “${esc(l.title)}”. We'll bring you right back to it.</div>`; }
+  h += `<div style="margin-bottom:14px">${seg("mode", [["Sign in","Sign in"],["Create account","Create account"]], ui.acctMode, "Account")}</div>${flashHtml()}`;
+  if(ui.acctMode==="Sign in") return h + `<form id="login" class="card" style="max-width:440px" novalidate>
+      <div class="field"><label class="f" for="li-user">Username</label><input type="text" id="li-user" autocomplete="username"></div>
+      <div class="field"><label class="f" for="li-pw">Password</label><input type="password" id="li-pw" autocomplete="current-password"></div>
+      <button class="btn primary" type="submit">Sign in</button><p class="small">Student accounts only. Admin accounts are set up separately by the Pony Funds team.</p></form>`;
+  return h + `<form id="signup" class="card" novalidate><div class="grid2">
+      <div><div class="field"><label class="f" for="su-name">Your name</label><input type="text" id="su-name" maxlength="100"></div>
+      <div class="field"><label class="f" for="su-user">Username (lowercase letters, numbers, dots, underscores)</label><input type="text" id="su-user" maxlength="30"></div>
+      <div class="field"><label class="f" for="su-pw">Password (at least 8 characters)</label><input type="password" id="su-pw"></div>
+      <div class="field"><label class="f" for="su-year">Class year</label><select id="su-year">${CLASS_YEARS.map(y=>opt(y,y,"Freshman")).join("")}</select></div>
+      <div class="field"><label class="f" for="su-school">School (optional)</label>${schoolSelect("su-school","", "Not sure yet")}</div></div>
+      <div><div class="field"><label class="f" for="su-email">Email</label><input type="email" id="su-email" maxlength="255"></div>
+      <div class="field"><label class="f" for="su-pw2">Confirm password</label><input type="password" id="su-pw2"></div>
+      <div class="field"><label class="f" for="su-degree">If graduate: degree</label><select id="su-degree">${Object.entries(DEGREES).map(([k,v])=>opt(v,k,"Any")).join("")}</select></div>
+      <div class="field"><label class="f" for="su-status">Incoming or continuing?</label><select id="su-status">${opt("","Not sure","")}${opt("Incoming","Incoming","")}${opt("Continuing","Continuing","")}</select></div></div></div>
+      <div class="field"><label class="f">Interests (optional, used to rank your recommendations)</label>${interestChecks("su-int",[])}</div>
+      <p class="small">You can add your program in My Profile after you sign in.</p>
+      <button class="btn primary" type="submit">Create account</button></form>`;
+},
+saved(){
+  const u = me(); if(!u || u.role!=="student") return `<div class="msg warn">Please sign in with a student account to see this page.</div>`;
+  const rows = api.mySaved(), working = rows.filter(r=>r.status==="Applying").length, done = rows.filter(r=>["Applied","Applied for admission","Contacted department"].includes(r.status)).length;
+  let h = `<h1>My Saved Scholarships</h1>${flashHtml()}<div class="metrics"><div class="metric"><span>On my list</span><b>${rows.length}</b></div><div class="metric"><span>Applications in progress</span><b>${working}</b></div><div class="metric"><span>Next step done</span><b>${done}</b></div></div>
+    <p class="small">The status choices for each award match how you are considered for it. Applying and Applied are only offered for awards with a separate application.</p>`;
+  if(!rows.length) return h + `<div class="msg info">Nothing saved yet. Go to Find Scholarships and press Save on a listing.</div><button class="btn primary" data-go="find">Find Scholarships</button>`;
+  return h + rows.map(r => { const allowed = STATUS_BY_METHOD[r.l.method], [label,url] = nextStep(r.l);
+    return `<article class="card"><span class="badge type">${esc(r.l.type)}</span><span class="badge method">${esc(r.l.method)}</span>${r.l.sample?'<span class="badge sample">Sample listing</span>':""}
+    <div class="ttl">${esc(r.l.title)}</div><div class="prov">${esc(r.l.provider)} · Amount ${money(r.l.award)} · Deadline ${dl(r.l.deadline)}</div><div class="how">${howConsidered(r.l)}</div>
+    <div class="grid2" style="grid-template-columns:minmax(170px,1fr) 3fr;margin-top:8px"><div class="field"><label class="f" for="st-${r.id}">Status</label><select id="st-${r.id}" title="${esc(allowed.map(a=>a+": "+STATUS_HELP[a]).join(" · "))}">${allowed.map(s=>opt(s,s,allowed.includes(r.status)?r.status:"Saved")).join("")}</select></div>
+    <div class="field"><label class="f" for="nt-${r.id}">Note (optional)</label><input type="text" id="nt-${r.id}" maxlength="500" value="${esc(r.notes)}"></div></div>
+    <div class="row"><button class="btn primary" data-act="upd" data-id="${r.id}">Update</button><button class="btn" data-act="rem" data-id="${r.id}">Remove</button>
+    ${url&&!r.l.sample?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`:""}</div>
+    ${ui.confirm==="rem-"+r.id?`<div class="msg warn" style="margin-top:10px">Remove “${esc(r.l.title)}” from your list? <div class="row" style="margin-top:6px"><button class="btn danger sm" data-act="remyes" data-id="${r.id}">Yes, remove</button><button class="btn sm" data-act="cancel">Cancel</button></div></div>`:""}</article>`; }).join("");
+},
+profile(){
+  const u = me(); if(!u || u.role!=="student") return `<div class="msg warn">Please sign in with a student account to see this page.</div>`;
+  if(!ui.pf) { const [y,d] = splitLevel(u.classYear); ui.pf = {year:y, degree:d, school:u.school||"", program:u.program||""}; }
+  const p = ui.pf, progs = programsFor(p.school, p.year, p.degree);
+  return `<h1>My Profile</h1>${flashHtml()}<p>Signed in as <b>${esc(u.username)}</b> (${esc(u.email)})</p><p class="small">Your profile is used to pick recommendations. It is never sent to the AI assistant.</p><form id="profile" class="card" novalidate>
+    <div class="field"><label class="f" for="pf-name">Your name</label><input type="text" id="pf-name" value="${esc(u.name)}"></div>
+    <div class="grid2"><div class="field"><label class="f" for="pf-year">Class year</label><select id="pf-year">${CLASS_YEARS.map(y=>opt(y,y,p.year)).join("")}</select></div>
+    <div class="field"><label class="f" for="pf-degree">Graduate degree</label><select id="pf-degree" ${p.year==="Graduate"?"":"disabled"}>${Object.entries(DEGREES).map(([k,v])=>opt(v,k,p.degree)).join("")}</select></div>
+    <div class="field"><label class="f" for="pf-school">School</label>${schoolSelect("pf-school", p.school, "Not set")}</div>
+    <div class="field"><label class="f" for="pf-program">Program</label>${programSelect("pf-program", progs, p.program, "Not set")}</div>
+    <div class="field"><label class="f" for="pf-status">Incoming or continuing?</label><select id="pf-status">${opt("","Not set",u.status||"")}${opt("Incoming","Incoming student",u.status||"")}${opt("Continuing","Continuing student",u.status||"")}</select></div></div>
+    <div class="field"><label class="f">Interests (optional)</label>${interestChecks("pf-int",u.interests||[])}</div><button class="btn primary" type="submit">Save profile</button></form>`;
+},
+"admin-listings"(){
+  let rows, review; try{ rows = api.adminListings(); review = api.adminNeedsReview(); }catch(e){ return adminOnly(); }
+  const real = rows.filter(r=>!r.sample).length;
+  let h = `<h1>Manage Scholarships</h1>${flashHtml()}<div class="tabs" role="tablist">${[["list","All listings"],["review",`Needs review (${review.length})`],["add","Add a listing"],["import","Import spreadsheet"]].map(([k,t])=>`<button role="tab" aria-selected="${ui.adminTab===k}" data-tab="${k}">${t}</button>`).join("")}</div>`;
+  if(ui.adminTab==="add") return h + `<p class="small">Verify the provider's official page before adding a real listing.</p>` + listingForm("add", null);
+  if(ui.adminTab==="review") return h + `<p>Listings with a missing or unconfirmed detail. The public card says the detail is not confirmed instead of guessing. Fix them in All listings.</p>
+    ${review.length?`<ul>${review.map(x=>`<li><b>#${x.l.id} ${esc(x.l.title)}</b>${x.l.sample?" (sample)":""}: ${esc(x.issues.join("; "))}</li>`).join("")}</ul>`:`<div class="msg success">Nothing needs review.</div>`}`;
+  if(ui.adminTab==="import") return h + `<div class="card"><p>In the real app, admins upload a CSV saved from Excel using the Pony Funds template. The whole file is checked first; if any row has a problem, nothing changes. Try a short test file first with “Replace the sample catalog” unchecked. Listings already in the catalog can be skipped or updated in place, which keeps student saves.</p>
+    <p class="small">Template columns: title, provider, funding_type, eligible_levels, student_status, administering_school, eligible_schools, eligible_programs, consideration_method, admission_trigger, nominator, description, award_amount, deadline, official_info_url, application_url, eligibility_requirements, eligibility_min_gpa, selection_factors, renewal_requirements, renewal_min_gpa, eligibility_status, interest_tags. File import runs in the Streamlit app and <code>scripts/import_listings.py</code>; it is not simulated in this preview.</p></div>`;
+  if(ui.adminPick==null || !rows.some(r=>r.id===ui.adminPick)) ui.adminPick = rows[0] && rows[0].id;
+  h += `<p class="small">${rows.length} listings: ${real} real, ${rows.length-real} sample. Changes show in the public catalog right away. Click a row to edit or delete it.</p>
+    <div class="tablewrap" style="max-height:320px"><table><thead><tr><th>ID</th><th>Title</th><th>How considered</th><th>Schools</th><th>Amount</th><th>Deadline</th><th>Sample</th><th>Student saves</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr data-pick="${r.id}" tabindex="0" class="${r.id===ui.adminPick?"sel":""}"><td>${r.id}</td><td>${esc(r.title)}</td><td>${esc(r.method)}</td><td>${esc(schoolsText(r))}</td><td>${money(r.award)}</td><td>${dl(r.deadline)}</td><td>${r.sample?"Yes":"No"}</td><td>${r.saves}</td></tr>`).join("")}</tbody></table></div>`;
+  const cur = rows.find(r=>r.id===ui.adminPick); if(!cur) return h;
+  h += `<h2>Edit #${cur.id}: ${esc(cur.title)}</h2>` + listingForm("edit", cur) + `<div class="card" style="margin-top:12px"><b>Delete this listing</b><div style="margin-top:8px"><button class="btn" data-act="del" data-id="${cur.id}">Delete listing…</button></div>
+    ${ui.confirm==="del-"+cur.id?`<div class="msg warn" style="margin-top:10px">Delete “${esc(cur.title)}”? This also removes it from ${cur.saves} student saved list${cur.saves===1?"":"s"}. This cannot be undone.<div class="row" style="margin-top:6px"><button class="btn danger sm" data-act="delyes" data-id="${cur.id}">Yes, delete</button><button class="btn sm" data-act="cancel">Cancel</button></div></div>`:""}</div>`;
+  return h;
+},
+"admin-suggestions"(){
+  let rows; try{ rows = api.adminSuggestions(); }catch(e){ return adminOnly(); }
+  const counts = Object.fromEntries(SG_STATUSES.map(s=>[s, rows.filter(r=>r.status===s).length]));
+  const shown = rows.filter(r=>ui.sgFilter==="All" || r.status===ui.sgFilter);
+  return `<h1>Review Suggestions</h1>${flashHtml()}<p class="small">Suggestions from the public form. Verify the official source before publishing a listing.</p>
+    ${seg("sgf", ["All",...SG_STATUSES].map(s=>[s,s]), ui.sgFilter, "Show")}
+    <p>${SG_STATUSES.map(s=>`<b>${counts[s]}</b> ${s}`).join(" · ")}</p>
+    ${shown.map(r=>{ const ctx = [r.role&&`Role: ${r.role}`, r.aff&&`Affiliation: ${r.aff}`, r.email&&`Contact: ${r.email}`].filter(Boolean);
+      return `<article class="card"><span class="badge type">${r.status}</span><div class="ttl">${esc(r.name)}</div><div class="prov">Submitted ${new Date(r.submittedAt).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"})} · #${r.id}</div>
+      <p style="margin:6px 0">Source: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p><p class="small">${ctx.length?esc(ctx.join(" · ")):"No optional details given."}</p>
+      ${r.notes?`<p>${esc(r.notes)}</p>`:""}${r.reviewedBy?`<p class="small">Last updated by ${esc(r.reviewedBy)}</p>`:""}
+      <div class="row"><select id="sgs-${r.id}" style="max-width:200px" aria-label="Status">${SG_STATUSES.map(s=>opt(s,s,r.status)).join("")}</select>
+      <button class="btn" data-act="sgupd" data-id="${r.id}">Update status</button><button class="btn" data-act="sgdel" data-id="${r.id}">Delete…</button></div>
+      ${ui.confirm==="sg-"+r.id?`<div class="msg warn" style="margin-top:10px">Delete this suggestion? Use this for test or duplicate submissions. It cannot be undone.<div class="row" style="margin-top:6px"><button class="btn danger sm" data-act="sgyes" data-id="${r.id}">Yes, delete</button><button class="btn sm" data-act="cancel">Cancel</button></div></div>`:""}</article>`; }).join("") || `<div class="msg info">No suggestions here. Submit one on “Did we miss a scholarship?” to try it.</div>`}`;
+},
+"admin-analytics"(){
+  const F = {"All class years":[],"Freshman":["Freshman"],"Sophomore":["Sophomore"],"Junior":["Junior"],"Senior":["Senior"],"Graduate (all degrees)":["Graduate","Masters","Professional","PhD"],"Master's":["Graduate","Masters"],"Professional degree":["Graduate","Professional"],"Research doctorate":["Graduate","PhD"]};
+  let res; try{ res = api.adminAnalytics(F[ui.anYear]); }catch(e){ return adminOnly(); }
+  const rows = res.types, known = rows.reduce((a,r)=>a+r.known,0), unk = rows.reduce((a,r)=>a+r.unknown,0);
+  return `<h1>Analytics</h1><p class="lede">Open opportunities by funding type. “Open” means the deadline is today or later, or has not been published yet.</p>
+    <div class="field" style="max-width:320px"><label class="f" for="an-year">Class year</label><select id="an-year">${Object.keys(F).map(k=>opt(k,k,ui.anYear)).join("")}</select></div>
+    <div class="metrics"><div class="metric"><span>Open listings</span><b>${known+unk}</b></div><div class="metric"><span>With a deadline</span><b>${known}</b></div><div class="metric"><span>Deadline not published</span><b>${unk}</b></div></div>
+    <div class="card chart"><b>Open opportunities by funding type: ${esc(ui.anYear)}</b>${barChart(rows)}<div class="legend"><span><i style="background:var(--bar1)"></i>Deadline published</span><span><i style="background:var(--bar2)"></i>Deadline not published</span></div></div>
+    <h2>How students are considered</h2><div class="tablewrap"><table><thead><tr><th>Consideration method</th><th>Open listings</th></tr></thead><tbody>${res.methods.map(m=>`<tr><td>${esc(m.method)}</td><td>${m.n}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small">In the app, these counts come from MySQL. A listing open to several class years is counted once.</p>`;
+},
+"admin-sql"(){
+  try{ requireAdmin(); }catch(e){ return adminOnly(); }
+  let h = `<h1>Demo SQL</h1><p class="lede">The exact parameterized SQL the Streamlit app runs for its two main CRUD workflows. Values are sent separately from the SQL text (the %s markers), which blocks SQL injection.</p>`;
+  for(const [wf, steps] of Object.entries(DATA.demo)){ h += `<h2>${esc(wf)}</h2>` + steps.map(([label,sql,params])=>`<p style="margin:12px 0 0"><b>${esc(label)}</b></p><pre class="sql">${esc(sql)}</pre><p class="small">Parameters: ${esc(params)}</p>`).join(""); }
+  h += `<details style="margin-top:16px"><summary>Find Scholarships: university-wide plus school and program matches</summary><pre class="sql">${esc(DATA.catalogSql)}</pre></details>
+    <details><summary>Needs review: missing details flagged for admins</summary><pre class="sql">${esc(DATA.needsReviewSql)}</pre></details>
+    <details><summary>Recommended for you (SQL personalization)</summary><pre class="sql">${esc(DATA.recommendedSql)}</pre></details>
+    <details><summary>Analytics: open opportunities by funding type</summary><pre class="sql">${esc(DATA.analyticsSql)}</pre></details><p class="small">Database connection details come from secrets.toml and are never shown.</p>`;
+  return h;
+},
+};
+function adminOnly(){ return `<div class="msg error">This page is for Pony Funds admins only.</div>`; }
+function barChart(rows){
+  const W=640, H=280, L=36, B=36, T=14, max=Math.max(1, ...rows.map(r=>r.known+r.unknown)), step=Math.max(1, Math.ceil(max/6));
+  const top = Math.ceil(max/step)*step, y = v => T + (H-T-B) * (1 - v/top), bw = (W-L-10)/rows.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked bar chart of open listings by funding type">`;
+  for(let v=0; v<=top; v+=step) s += `<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" font-size="12" text-anchor="end">${v}</text>`;
+  rows.forEach((r,i)=>{ const x = L + i*bw + bw*0.18, w = bw*0.64;
+    if(r.known) s += `<rect x="${x}" y="${y(r.known)}" width="${w}" height="${y(0)-y(r.known)}" fill="var(--bar1)"><title>${r.type}: ${r.known} with a deadline</title></rect>`;
+    if(r.unknown) s += `<rect x="${x}" y="${y(r.known+r.unknown)}" width="${w}" height="${y(r.known)-y(r.known+r.unknown)}" fill="var(--bar2)"><title>${r.type}: ${r.unknown} with no deadline yet</title></rect>`;
+    s += `<text x="${x+w/2}" y="${H-B+18}" font-size="13" text-anchor="middle">${r.type}</text>`; });
+  return s + `</svg>`;
+}
+function listingForm(mode, e){
+  e = e || {title:"",provider:"",type:"Scholarship",award:null,deadline:TODAY,levels:[],status:"Both",adminSchool:null,schools:[],programs:[],method:"Unconfirmed",trigger:null,nominator:null,infoUrl:"",appUrl:"",verified:"Needs verification",sample:false,tags:[],desc:"",criteria:{Eligibility:[],Selection:[],Renewal:[]}};
+  const p = mode, lines = t => (e.criteria[t]||[]).filter(c=>c.gpa==null).map(c=>c.d).join("\n"), gpa = t => { const c = (e.criteria[t]||[]).find(c=>c.gpa!=null); return c ? c.gpa.toFixed(2) : ""; };
+  return `<form class="card" id="lf-${p}" data-mode="${mode}" data-id="${e.id||""}" novalidate>
+    <h3>The award</h3><div class="grid2">
+    <div><div class="field"><label class="f" for="${p}-title">Title *</label><input type="text" id="${p}-title" value="${esc(e.title)}" maxlength="200"></div>
+    <div class="field"><label class="f" for="${p}-type">Funding type *</label><select id="${p}-type">${TYPES.map(t=>opt(t,t,e.type)).join("")}</select></div>
+    <div class="field"><label class="f" for="${p}-award">Amount in dollars (leave blank if not published)</label><input type="text" id="${p}-award" value="${e.award==null?"":Math.round(e.award)}"></div>
+    <div class="field"><label class="checks"><input type="checkbox" id="${p}-hasdl" ${e.deadline?"checked":""}> Deadline is published</label><input type="date" id="${p}-dl" value="${e.deadline||TODAY}" aria-label="Deadline"></div></div>
+    <div><div class="field"><label class="f" for="${p}-prov">Provider *</label><input type="text" id="${p}-prov" value="${esc(e.provider)}" maxlength="200"></div>
+    <div class="field"><label class="f" for="${p}-admin">Administering school (who runs it)</label>${schoolSelect(p+"-admin", e.adminSchool||"", "University-wide office or outside provider")}</div>
+    <div class="field"><label class="checks"><input type="checkbox" id="${p}-sample" ${e.sample?"checked":""}> Sample listing (fictional, no links)</label></div>
+    <div class="field"><label class="f">Eligibility details</label><div class="checks"><label><input type="radio" name="${p}-verified" value="Confirmed" ${e.verified==="Confirmed"?"checked":""}> Confirmed</label><label><input type="radio" name="${p}-verified" value="Needs verification" ${e.verified!=="Confirmed"?"checked":""}> Needs verification</label></div></div></div></div>
+    <div class="field"><label class="f" for="${p}-desc">Description *</label><textarea id="${p}-desc">${esc(e.desc)}</textarea></div>
+    <h3>Who it is for</h3>
+    <div class="field"><label class="f">Class years *</label><div class="checks">${LEVEL_ORDER.map(l=>`<label><input type="checkbox" data-lv="${l}" ${e.levels.includes(l)?"checked":""}>${LEVEL_LABEL[l]}</label>`).join("")}</div></div>
+    <div class="grid2"><div class="field"><label class="f" for="${p}-status">Incoming or continuing students</label><select id="${p}-status">${["Both","Incoming","Continuing"].map(s=>opt(s,s,e.status)).join("")}</select></div>
+    <div class="field"><label class="f" for="${p}-progs">Eligible programs (leave empty = any program)</label><select id="${p}-progs" multiple size="5">${DATA.programs.map(pr=>`<option value="${pr.code}" ${e.programs.includes(pr.code)?"selected":""}>${esc(pr.school+": "+pr.name)}</option>`).join("")}</select></div></div>
+    <div class="field"><label class="f">Eligible schools (leave empty = all SMU schools)</label><div class="checks">${DATA.schools.map(s=>`<label><input type="checkbox" data-sch="${s.code}" ${e.schools.includes(s.code)?"checked":""}>${esc(s.name)}</label>`).join("")}</div></div>
+    <div class="field"><label class="f">Interest tags</label>${interestChecks(p+"-tag", e.tags)}</div>
+    <h3>How students are considered</h3><div class="grid2">
+    <div><div class="field"><label class="f" for="${p}-method">Consideration method *</label><select id="${p}-method">${METHODS.map(m=>opt(m,m,e.method)).join("")}</select></div>
+    <div class="field"><label class="f" for="${p}-trigger">If automatic: which program application triggers it</label><input type="text" id="${p}-trigger" value="${esc(e.trigger||"")}" placeholder="your application to the Cox MSBA program"></div>
+    <div class="field"><label class="f" for="${p}-nom">If nomination: who nominates</label><input type="text" id="${p}-nom" value="${esc(e.nominator||"")}" placeholder="your graduate program director"></div></div>
+    <div><div class="field"><label class="f" for="${p}-info">Official information URL (required unless sample)</label><input type="url" id="${p}-info" value="${esc(e.infoUrl||"")}"></div>
+    <div class="field"><label class="f" for="${p}-app">Verified application URL (separate applications only)</label><input type="url" id="${p}-app" value="${esc(e.appUrl||"")}"></div></div></div>
+    <h3>Criteria <span class="small">(one per line; leave blank when not published)</span></h3><div class="grid3">
+    <div><div class="field"><label class="f" for="${p}-elig">Eligibility requirements</label><textarea id="${p}-elig">${esc(lines("Eligibility"))}</textarea></div><div class="field"><label class="f" for="${p}-egpa">Minimum GPA to be eligible</label><input type="text" id="${p}-egpa" value="${gpa("Eligibility")}"></div></div>
+    <div class="field"><label class="f" for="${p}-sel">Selection factors</label><textarea id="${p}-sel">${esc(lines("Selection"))}</textarea></div>
+    <div><div class="field"><label class="f" for="${p}-ren">Renewal requirements</label><textarea id="${p}-ren">${esc(lines("Renewal"))}</textarea></div><div class="field"><label class="f" for="${p}-rgpa">Minimum GPA to keep (renew) it</label><input type="text" id="${p}-rgpa" value="${gpa("Renewal")}"></div></div></div>
+    <div id="${p}-errs"></div><button class="btn primary" type="submit">${mode==="add"?"Add listing":"Save listing"}</button></form>`;
+}
+
+/* ---------------- nav + render ---------------- */
+function renderNav(){
+  const u = me(), v = view();
+  const link = (id, t) => `<a href="#${id}" ${v===id?'aria-current="page"':""}>${t}</a>`;
+  let h = link("home","Home") + link("find","Find Scholarships") + link("how","How it works") + link("assistant","Scholarship Assistant") + link("ask","Ask the Catalog") + link("suggest","Did we miss a scholarship?");
+  if(u && u.role==="student") h += link("saved","My Saved Scholarships") + link("profile","My Profile");
+  if(u && u.role==="admin") h += `<span class="sep"></span><span class="grp">Admin</span>` + link("admin-listings","Manage Scholarships") + link("admin-suggestions","Review Suggestions") + link("admin-analytics","Analytics") + link("admin-sql","Demo SQL");
+  document.getElementById("nav").innerHTML = h;
+  document.getElementById("who").innerHTML = u ? `<span>${esc(u.name)} · ${u.role==="admin"?"Admin":"Student"}</span><button class="btn sm" data-act="signout">Sign out</button>`
+    : `<button class="btn sm" data-go="account">Sign in</button>`;
+}
+function render(){
+  const v = view(), fn = SCREENS[v] || SCREENS.home;
+  renderNav();
+  let h = fn(); if(ui.notes) h = notesPanel() + h;
+  document.getElementById("app").innerHTML = h;
+}
+function notesPanel(){ return `<div class="card notes-panel" style="margin-bottom:16px"><b>Demo logins for this preview</b>
+  <p>Admins: <code>jessica</code> or <code>raissa</code>, password <code>preview-admin</code>. These exist only in this preview; the real app's admin accounts are created with <code>scripts/create_admin.py</code> and their own passwords.</p>
+  <p>Students: create any account on Sign in. Saved lists, suggestions and catalog edits stay in this browser. “Reset preview data” puts everything back.</p>
+  <button class="btn sm" data-act="closenotes">Close</button></div>`; }
+window.addEventListener("hashchange", () => { if(ui.flash && ui.flash.view && ui.flash.view !== view()) ui.flash = null; ui.confirm = null; ui.pf = null; render(); window.scrollTo(0,0); });
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("button, tr[data-pick]"); if(!b) return;
+  ui.flash = null;  /* a message lasts until the next thing the viewer does */
+  const d = b.dataset, id = d.id ? Number(d.id) : null;
+  if(b.id==="pv-notes"){ ui.notes = !ui.notes; render(); return; }
+  if(b.id==="pv-reset"){ db = freshDb(); await ensureAdminPw(); Object.assign(ui,{focusId:null,aResult:null,a:null,confirm:null,filters:blankFilters()}); flash("info","Preview data reset to the sample catalog."); go("home"); render(); return; }
+  if(d.go){ go(d.go); return; }
+  if(d.year!==undefined){ ui.filters.year = d.year; ui.filters.degree = "Any"; render(); return; }
+  if(d.degree!==undefined){ ui.filters.degree = d.degree; render(); return; }
+  if(d.status!==undefined){ ui.filters.status = d.status; render(); return; }
+  if(d.mode){ ui.acctMode = d.mode; render(); return; }
+  if(d.ayear){ ui.a.year = d.ayear; ui.a.degree = "Any"; render(); return; }
+  if(d.adegree){ ui.a.degree = d.adegree; render(); return; }
+  if(d.astatus!==undefined){ ui.a.status = d.astatus; render(); return; }
+  if(d.mm){ const f = ui.filters; f.program = "";
+    if(d.mm==="prelaw"){ f.school = ""; f.tags = ["Pre-Law"]; ui.more = true; }
+    else if(d.mm==="grad"){ f.year = "Graduate"; f.degree = "Any"; }
+    else { f.school = ""; }
+    render(); return; }
+  if(d.askex!==undefined){ askCatalog({question:ASK.examples[Number(d.askex)], exampleIdx:Number(d.askex)}); return; }
+  if(d.askbad!==undefined){ const b = ASK_BAD[Number(d.askbad)]; askCatalog({question:b.q, badIdx:Number(d.askbad)}); return; }
+  if(d.tab){ ui.adminTab = d.tab; render(); return; }
+  if(d.pick){ ui.adminPick = Number(d.pick); ui.confirm = null; render(); return; }
+  if(d.sgf){ ui.sgFilter = d.sgf; render(); return; }
+  switch(d.act){
+    case "save": case "track": act(d.act, id); break;
+    case "hidefocus": ui.focusId = null; render(); break;
+    case "signout": db.session = null; persist(); Object.assign(ui,{focusId:null,pending:null,a:null,aResult:null,pf:null}); flash("info","You are signed out."); go("home"); render(); break;
+    case "closenotes": ui.notes = false; render(); break;
+    case "upd": { const st = document.getElementById("st-"+id).value, nt = document.getElementById("nt-"+id).value; const r = api.mySaved().find(x=>x.id===id);
+      try{ api.updateSaved(id, st, nt); flash("success", `Updated “${r.l.title}”.`); }catch(e){ flash("error", e.message); } render(); break; }
+    case "rem": ui.confirm = "rem-"+id; render(); break;
+    case "remyes": { const r = api.mySaved().find(x=>x.id===id); api.deleteSaved(id); ui.confirm = null; flash("success", `Removed “${r.l.title}”.`); render(); break; }
+    case "cancel": ui.confirm = null; render(); break;
+    case "del": ui.confirm = "del-"+id; render(); break;
+    case "delyes": { const t = api.get(id).title, n = api.adminDelete(id); ui.confirm = null; ui.adminPick = null; flash("success", `Deleted “${t}” and ${n} related student save(s).`); render(); break; }
+    case "sgupd": { const st = document.getElementById("sgs-"+id).value; api.adminSetSuggestion(id, st); flash("success", `Suggestion #${id} is now ${st}.`); render(); break; }
+    case "sgdel": ui.confirm = "sg-"+id; render(); break;
+    case "sgyes": api.adminDeleteSuggestion(id); ui.confirm = null; flash("success", `Deleted suggestion #${id}.`); render(); break;
+    case "guide": runAssistant(); break;
+  }
+});
+document.addEventListener("keydown", ev => { if(ev.key==="Enter" && ev.target.matches("tr[data-pick]")) ev.target.click(); });
+document.addEventListener("toggle", ev => { if(ev.target.id==="more") ui.more = ev.target.open; }, true);
+document.addEventListener("change", ev => {
+  const t = ev.target, f = ui.filters;
+  const toggle = (arr, v, on) => on ? [...arr, v] : arr.filter(x=>x!==v);
+  if(t.dataset.type){ f.types = toggle(f.types, t.dataset.type, t.checked); render(); }
+  else if(t.dataset.tag){ f.tags = toggle(f.tags, t.dataset.tag, t.checked); render(); }
+  else if(t.dataset.method){ f.methods = toggle(f.methods, t.dataset.method, t.checked); render(); }
+  else if(t.id==="f-past"){ f.past = t.checked; render(); }
+  else if(t.id==="f-school"){ f.school = t.value; f.program = ""; render(); }
+  else if(t.id==="f-program"){ f.program = t.value; render(); }
+  else if(t.id==="a-school"){ ui.a.school = t.value; ui.a.program = ""; render(); }
+  else if(t.id==="a-program"){ ui.a.program = t.value; }
+  else if(t.id==="pf-year"){ ui.pf.year = t.value; ui.pf.program = ""; render(); }
+  else if(t.id==="pf-degree"){ ui.pf.degree = t.value; ui.pf.program = ""; render(); }
+  else if(t.id==="pf-school"){ ui.pf.school = t.value; ui.pf.program = ""; render(); }
+  else if(t.id==="pf-program"){ ui.pf.program = t.value; }
+  else if(t.id==="an-year"){ ui.anYear = t.value; render(); }
+  else if(t.id==="display"){ displayChoice = t.value; applyDisplay(t.value); try{ localStorage.setItem(DISPLAY_KEY, t.value); }catch(e){} }
+  else if(t.name==="a-topic"){ ui.aTopic = t.value; }
+});
+let searchTimer;
+document.addEventListener("input", ev => {
+  if(ev.target.id!=="f-text") return;
+  ui.filters.text = ev.target.value; clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { const pos = ev.target.selectionStart; render(); const el = document.getElementById("f-text"); if(el){ el.focus(); el.setSelectionRange(pos,pos); } }, 250);
+});
+function parseGpa(v, label, errs){ v = v.trim(); if(!v) return null; const n = Number(v); if(isNaN(n) || n<0 || n>4){ errs.push(`${label} must be between 0 and 4.`); return null; } return Math.round(n*100)/100; }
+document.addEventListener("submit", async ev => {
+  ev.preventDefault(); ui.flash = null; const f = ev.target, val = id => (document.getElementById(id)?.value || "").trim();
+  if(f.id==="login"){
+    const u = db.users.find(x=>x.username===val("li-user").toLowerCase());
+    if(!u || u.pw !== await hash(document.getElementById("li-pw").value)){ flash("error","That username and password do not match. Please try again."); render(); return; }
+    db.session = u.id; persist(); ui.a = null;
+    if(ui.pending && u.role==="student"){ perform(ui.pending.kind, ui.pending.id); ui.pending = null; go("find"); }
+    else { ui.pending = null; flash("success", `Welcome back, ${u.name}!`); go(u.role==="admin" ? "admin-listings" : "find"); }
+    render(); return;
+  }
+  if(f.id==="signup"){
+    const username = val("su-user").toLowerCase(), email = val("su-email").toLowerCase(), name = val("su-name"), pw = document.getElementById("su-pw").value, pw2 = document.getElementById("su-pw2").value;
+    const err = !/^[a-z0-9_.]{3,30}$/.test(username) ? "Username must be 3-30 characters: lowercase letters, numbers, dots, or underscores."
+      : !EMAIL_RE.test(email) ? "Please enter a valid email address." : !name ? "Please enter your name." : pw.length<8 ? "Password must be at least 8 characters."
+      : pw!==pw2 ? "The two passwords do not match." : db.users.some(u=>u.username===username||u.email===email) ? "That username or email is already registered." : null;
+    if(err){ document.querySelectorAll(".msg.error").forEach(x=>x.remove()); f.insertAdjacentHTML("beforebegin", `<div class="msg error">${esc(err)}</div>`); return; }
+    const interests = [...f.querySelectorAll('input[id^="su-int"]:checked')].map(x=>x.value);
+    db.users.push({id:++db.seq.user, username, email, name, role:"student", classYear:joinLevel(val("su-year"), val("su-degree")), school:val("su-school")||null, program:null, status:val("su-status")||null, interests, pw:await hash(pw)}); persist();
+    ui.acctMode = "Sign in"; flash("success", `Account created for ${username}. Sign in below to continue.`); render(); return;
+  }
+  if(f.id==="profile"){
+    const u = requireStudent(), name = val("pf-name"); if(!name){ flash("error","Please enter your name."); render(); return; }
+    u.name = name; u.classYear = joinLevel(ui.pf.year, ui.pf.degree); u.school = ui.pf.school || null; u.program = val("pf-program") || null; u.status = val("pf-status") || null;
+    u.interests = [...f.querySelectorAll('input[id^="pf-int"]:checked')].map(x=>x.value); persist(); ui.a = null; ui.pf = null;
+    flash("success","Profile saved. Your recommendations are updated."); render(); return;
+  }
+  if(f.id==="ask-form"){ askCatalog({question:val("ask-q")}); return; }
+  if(f.id==="sg-form"){
+    const name = val("sg-name"), url = val("sg-url"), email = val("sg-email"), errs = [];
+    if(!name) errs.push("Please enter the scholarship name.");
+    if(!URL_RE.test(url)) errs.push("Please enter the full official web address, starting with https://");
+    if(email && !EMAIL_RE.test(email)) errs.push("The contact email does not look right. You can also leave it blank.");
+    if(errs.length){ document.querySelectorAll(".msg.error").forEach(x=>x.remove()); f.insertAdjacentHTML("beforebegin", errs.map(e=>`<div class="msg error">${esc(e)}</div>`).join("")); return; }
+    const ref = api.suggest({name, url, role:val("sg-role")||null, aff:val("sg-aff")||null, notes:val("sg-notes")||null, email:email||null});
+    flash("success", `Thank you! Your suggestion was saved (reference #${ref}). The Pony Funds team will review it.`); render(); return;
+  }
+  if(f.id.startsWith("lf-")){
+    const p = f.dataset.mode, levels = [...f.querySelectorAll("input[data-lv]:checked")].map(x=>x.dataset.lv), sample = document.getElementById(p+"-sample").checked;
+    const awardRaw = val(p+"-award").replace(/[$,]/g,""), errs = [];
+    if(!val(p+"-title") || !val(p+"-prov") || !val(p+"-desc")) errs.push("Title, provider, and description are required.");
+    if(!levels.length) errs.push("Pick at least one class year.");
+    if(awardRaw && (isNaN(Number(awardRaw)) || Number(awardRaw)<0)) errs.push("Amount must be a number of dollars, or blank.");
+    if(!sample && !URL_RE.test(val(p+"-info"))) errs.push("Real listings need the official information URL (https://...). Verify the source first.");
+    if(val(p+"-app") && !URL_RE.test(val(p+"-app"))) errs.push("The application URL must be a full web address (https://...).");
+    const egpa = parseGpa(val(p+"-egpa"), "Minimum GPA to be eligible", errs), rgpa = parseGpa(val(p+"-rgpa"), "Minimum GPA to keep the award", errs);
+    const ls = id => val(id).split("\n").map(x=>x.trim()).filter(Boolean).map(d=>({d, gpa:null}));
+    const criteria = {Eligibility:[...ls(p+"-elig"), ...(egpa!=null?[{d:"Minimum GPA to be eligible", gpa:egpa}]:[])], Selection:ls(p+"-sel"), Renewal:[...ls(p+"-ren"), ...(rgpa!=null?[{d:"Minimum GPA to keep the award", gpa:rgpa}]:[])]};
+    const programs = [...document.getElementById(p+"-progs").selectedOptions].map(o=>o.value);
+    const schools = [...new Set([...f.querySelectorAll("input[data-sch]:checked")].map(x=>x.dataset.sch).concat(programs.map(c=>PROGRAM[c].school)))];
+    const rec = {title:val(p+"-title"), provider:val(p+"-prov"), type:val(p+"-type"), levels, desc:val(p+"-desc"), status:val(p+"-status"), adminSchool:val(p+"-admin")||null,
+      schools, programs, method:val(p+"-method"), trigger:val(p+"-trigger")||null, nominator:val(p+"-nom")||null,
+      verified:(f.querySelector(`input[name="${p}-verified"]:checked`)||{}).value || "Needs verification",
+      award: awardRaw ? Number(awardRaw) : null, deadline: document.getElementById(p+"-hasdl").checked ? val(p+"-dl") || null : null,
+      infoUrl: sample ? null : val(p+"-info"), appUrl: sample ? null : (val(p+"-app") || null), sample, criteria,
+      tags:[...f.querySelectorAll(`input[id^="${p}-tag"]:checked`)].map(x=>x.value)};
+    try{
+      if(errs.length) throw new Error(errs.join(" "));
+      if(p==="add"){ const nid = api.adminCreate(rec); ui.adminTab = "list"; ui.adminPick = nid; flash("success", `Added “${rec.title}” (#${nid}). It is now in the public catalog.`); }
+      else { const reset = api.adminUpdate(Number(f.dataset.id), rec); flash("success", `Updated “${rec.title}”.` + (reset ? ` ${reset} saved record(s) went back to 'Saved' because the consideration method changed.` : "")); }
+      render();
+    }catch(e){ document.getElementById(p+"-errs").innerHTML = `<div class="msg error">${esc(e.message)}</div>`; }
+  }
+});
+
+/* ---------------- Scholarship Assistant (SQL matching + retrieval + model) ---------------- */
+const STOP = new Set("a an and are as at be by can do for from has have how i if in is it its of on or our so that the their them then there these this to was we what when which who will with you your".split(" "));
+const stem = w => { for(const s of ["ships","ship","ings","ing","ies","es","s"]) if(w.length>s.length+3 && w.endsWith(s)) return w.slice(0,-s.length); return w; };
+const words = t => (t.toLowerCase().match(/[a-z0-9']+/g)||[]).filter(w=>!STOP.has(w)).map(stem);
+function score(q, p){ const qs = new Set(words(q)), ws = words(p.section + " " + p.text); let s = 0; ws.forEach(w=>{ if(qs.has(w)) s++; }); return s / Math.sqrt(ws.length || 1); }
+function retrieve(levelLabel, topic){
+  const top = (q, k) => [...DATA.passages].map(p=>({p, s:score(q,p)})).sort((a,b)=>b.s-a.s).slice(0,k).map(x=>x.p);
+  const out = [], seen = new Set();
+  for(const p of [...top(levelLabel+" tips", 1), ...top(DATA.topics[topic] || topic, 3)]) if(!seen.has(p.section)){ seen.add(p.section); out.push(p); }
+  return out;
+}
+let samplePromise = null;
+function getSample(){ if(!samplePromise) samplePromise = (window.claude && window.claude.use) ? window.claude.use("sample").catch(()=>null) : Promise.resolve(null); return samplePromise; }
+const critWords = (l, t) => (l.criteria[t]||[]).map(c => c.gpa!=null ? `${c.d} ${c.gpa.toFixed(2)}` : c.d).join("; ") || "not published";
+async function runAssistant(){
+  const a = ui.a, degLabel = Object.keys(DEGREES).find(k=>DEGREES[k]===a.degree);
+  const statusLabel = {"":"incoming or continuing", Incoming:"incoming student", Continuing:"continuing student"}[a.status];
+  const profile = [a.year==="Graduate" && a.degree!=="Any" ? `Graduate (${degLabel.toLowerCase()})` : a.year, a.school ? SCHOOL[a.school] : "any SMU school", a.program ? PROGRAM[a.program].name : null, statusLabel].filter(Boolean).join(", ");
+  const passages = retrieve(a.year==="Graduate" && a.degree!=="Any" ? degLabel : a.year, ui.aTopic);
+  const rows = api.search({levels:filterLevels(a.year, a.degree), school:a.school||null, program:a.program||null, status:a.status||null}).slice(0,6);
+  ui.aResult = {profile, topic:ui.aTopic, passages, rows, text:null, state:"thinking"}; render();
+  const res = ui.aResult, sample = await getSample();
+  if(!sample){ res.state = "off"; res.reason = "The AI explanation is not available in this view."; if(ui.aResult===res) render(); return; }
+  const listingText = rows.map(r=>{ const how = r.method + (r.method==="Automatic with admission" ? ` (triggered by ${r.trigger||"not confirmed"})` : r.method==="Department nomination" ? ` (nominated by ${r.nominator||"not confirmed"})` : "");
+    return `- ${r.title}${r.sample?" [FICTIONAL SAMPLE LISTING, no links]":""} | provider: ${r.provider} | class years: ${levelsText(r)} | schools: ${schoolsText(r)} | programs: ${programsText(r)} | students: ${r.status} | amount: ${money(r.award)} | deadline: ${r.deadline||"not published"} | considered by: ${how} | eligibility requirements: ${critWords(r,"Eligibility")} | selection factors: ${critWords(r,"Selection")} | renewal requirements (to KEEP the award, not to win it): ${critWords(r,"Renewal")} | eligibility details: ${r.verified} | about: ${r.desc}`; }).join("\n") || "(no open listings match)";
+  const prompt = `${DATA.systemPrompt}\n\nStudent's choices on screen: ${profile}\nQuestion: ${res.topic}\n\nGUIDE PASSAGES:\n${passages.map(p=>`[${p.doc} / ${p.section}] ${p.text}`).join("\n")}\n\nMATCHING OPEN LISTINGS FROM THE CATALOG (found by SQL):\n${listingText}\n\nReply in plain text paragraphs (no markdown headings).`;
+  try{
+    const out = await sample(prompt, {modelTier:"quick", onText: ({text}) => { res.text = text; const el = document.getElementById("a-answer"); if(el && ui.aResult===res && view()==="assistant") el.innerHTML = `<div class="answer">${esc(text)}</div>`; }});
+    res.text = out.text; res.state = "done";
+  }catch(e){ res.state = "off"; res.text = null; res.reason = e && e.code==="not_granted" ? "The AI explanation was not allowed in this view." : "The AI explanation is unavailable right now."; }
+  if(ui.aResult===res && view()==="assistant") render();
+}
+
+/* ---------------- Ask the Catalog (SQL-chat) ----------------
+   Same flow as pony/sql_chat.py: question -> one SELECT -> safety check -> read-only run -> table + plain-English answer.
+   In this preview the catalog is copied into an in-browser SQLite database (sql.js) that holds ONLY the public
+   catalog tables, rebuilt fresh for every question, so nothing a query does can touch the preview's real data. */
+const ASK = DATA.ask;
+/* Pre-written queries for the example questions, so the demo works even without live AI.
+   Written to run on both MySQL (the real app) and SQLite (this preview). */
+const ASK_DEMO = [
+  {sql:`SELECT title AS Award, provider AS Provider, funding_type AS Type, award_amount AS Amount, deadline AS Deadline
+FROM scholarships
+WHERE award_amount IS NOT NULL AND (deadline IS NULL OR deadline >= CURDATE())
+ORDER BY award_amount DESC
+LIMIT 10`, explain:"Lists open awards that publish an amount, biggest first, and shows the top 10."},
+  {sql:`SELECT COALESCE(sc.school_name, 'University-wide office or outside provider') AS School, COUNT(s.scholarship_id) AS Awards
+FROM scholarships s
+LEFT JOIN schools sc ON sc.school_id = s.admin_school_id
+GROUP BY sc.school_name
+ORDER BY Awards DESC, School`, explain:"Counts awards by the school that runs (administers) them. Awards with no administering school are grouped together."},
+  {sql:`SELECT s.title AS Award, s.admission_trigger AS "Considered when you submit", GROUP_CONCAT(DISTINCT p.program_name) AS Programs, s.award_amount AS Amount
+FROM scholarships s
+LEFT JOIN scholarship_programs sp ON sp.scholarship_id = s.scholarship_id
+LEFT JOIN programs p ON p.program_id = sp.program_id
+WHERE s.consideration_method = 'Automatic with admission' AND (s.deadline IS NULL OR s.deadline >= CURDATE())
+GROUP BY s.scholarship_id, s.title, s.admission_trigger, s.award_amount
+ORDER BY s.title`, explain:"Finds open awards you get considered for automatically when you apply for admission, with the application that triggers each one and its eligible programs."},
+  {sql:`SELECT title AS Award, deadline AS Deadline, DATEDIFF(deadline, CURDATE()) AS "Days left", consideration_method AS "How you are considered"
+FROM scholarships
+WHERE deadline IS NOT NULL AND DATEDIFF(deadline, CURDATE()) BETWEEN 0 AND 60
+ORDER BY deadline, title`, explain:"Finds awards whose deadline is today or within the next 60 days, soonest first."},
+  {sql:`SELECT funding_type AS "Funding type", COUNT(scholarship_id) AS Awards, COUNT(award_amount) AS "With a published amount", ROUND(AVG(award_amount), 0) AS "Average amount"
+FROM scholarships
+GROUP BY funding_type
+ORDER BY 4 DESC`, explain:"Groups awards by funding type and averages the published amounts. Awards without a published amount are left out of the average."},
+  {sql:`SELECT s.title AS Award, ac.min_gpa AS "GPA to keep it", ac.description AS Requirement
+FROM scholarships s
+JOIN award_criteria ac ON ac.scholarship_id = s.scholarship_id
+WHERE ac.criterion_type = 'Renewal' AND ac.min_gpa IS NOT NULL
+ORDER BY ac.min_gpa DESC, s.title`, explain:"Lists awards with a published GPA you must keep to renew the award. This is not a GPA needed to win it."},
+];
+/* Safety-check test queries: what an unsafe query looks like and how Pony Funds refuses it. */
+const ASK_BAD = [
+  {label:"Read student emails", q:"Show me every student's email address", sql:"SELECT username, email FROM users"},
+  {label:"Delete a listing", q:"Remove the first scholarship", sql:"DELETE FROM scholarships WHERE scholarship_id = 1"},
+  {label:"Hide a second command", q:"List titles (with a hidden extra command)", sql:"SELECT title FROM scholarships; DROP TABLE scholarships"},
+];
+const ASK_CHECKS = ["Exactly one statement, and it is a SELECT (reads only, never changes data)",
+  "Only public catalog tables (never accounts, saved lists, or suggestions)",
+  "No comments, variables, hidden commands, or risky functions",
+  "Named columns only (no SELECT *)",
+  `At most ${ASK.maxRows} rows`,
+  "Runs on a read-only copy of the catalog"];
+
+class UnsafeQuery extends Error {}
+function checkSql(sql){
+  const fail = m => { throw new UnsafeQuery(m); };
+  let text = (sql || "").trim();
+  if(!text) fail("The AI did not write a query.");
+  if(text.length > 4000) fail("The query is too long.");
+  // Blank out quoted text ('...') so words inside it are not mistaken for commands. "..." and `...` are names.
+  const masked = text.replace(/'(?:[^'\\]|\\.|'')*'/g, "''");
+  if(/'/.test(masked.replace(/''/g, ""))) fail("The query could not be read (unclosed quote).");
+  if(/--|\/\*|\*\/|#/.test(masked)) fail("The query contains a comment. Comments are not allowed.");
+  const plain = masked.replace(/["`]/g, " ");
+  const semis = (plain.match(/;/g) || []).length;
+  if(semis > 1 || (semis === 1 && !/;\s*$/.test(plain))) fail("Only one statement is allowed.");
+  if(plain.includes("@")) fail("Variables are not allowed.");
+  const words = (plain.match(/[A-Za-z_][A-Za-z0-9_$]*/g) || []).map(w => w.toLowerCase());
+  const has = w => words.includes(w);
+  if(["union","intersect","except"].some(has)) fail("Combining queries with UNION is not supported here. Ask one thing at a time.");
+  const first = words[0];
+  if(first !== "select" && first !== "with") fail("Only SELECT queries are allowed (no changes to the data).");
+  const writes = ["insert","update","delete","drop","create","alter","truncate","replace","merge","grant","revoke","attach","detach",
+    "pragma","vacuum","reindex","call","exec","execute","handler","load","rename","set","lock","unlock","into","outfile","dumpfile"];
+  const bad = writes.find(has); if(bad) fail(`The query tries to do something other than read the catalog (${bad.toUpperCase()}).`);
+  if(/\bfor\s+share\b/i.test(plain)) fail("Locking reads and SELECT ... INTO are not allowed.");
+  if(/\bwith\s+recursive\b/i.test(plain)) fail("Recursive queries are not allowed.");
+  // Tables: names after FROM / JOIN (and comma-joined), plus WITH names.
+  const cte = [...plain.matchAll(/(?:\bwith\b|,)\s*([A-Za-z_]\w*)\s+as\s*\(/gi)].map(m => m[1].toLowerCase());
+  if(cte.some(n => ASK.allowed.includes(n) || ASK.private.includes(n))) fail("A WITH name cannot reuse a table name.");
+  const priv = ASK.private.find(has); if(priv) fail(`The table '${priv}' holds account data and cannot be read here.`);
+  const tables = [];
+  for(const m of plain.matchAll(/\b(?:from|join)\s+([\s\S]*?)(?=\b(?:where|group|order|limit|having|on|using|join|left|right|inner|outer|cross|natural|window)\b|\)|$)/gi)){
+    for(const part of m[1].split(",")){
+      const name = (part.trim().match(/^([A-Za-z_][\w.]*)/) || [])[1]; if(!name) continue;
+      if(name.includes(".")) fail("Only the Pony Funds catalog tables can be read (no other databases).");
+      tables.push(name.toLowerCase());
+    }
+  }
+  for(const t of tables){ if(cte.includes(t)) continue; if(!ASK.allowed.includes(t)) fail(`The table '${t}' is not part of the public catalog.`); }
+  if(!tables.some(t => ASK.allowed.includes(t))) fail("The query must read from the scholarship catalog.");
+  const col = ASK.blockedCols.find(has); if(col) fail(`The column '${col}' is not available here.`);
+  if(/(?:\bselect|\bdistinct|\ball|,|\.)\s*\*/i.test(plain)) fail("Please name the columns instead of using *.");
+  for(const m of plain.matchAll(/([A-Za-z_]\w*)\s*\(/g)){
+    const fn = m[1].toUpperCase();
+    if(ASK.blockedFns.includes(fn) || /^(SQLITE_|LOAD_EXTENSION|RANDOMBLOB|ZEROBLOB|PRAGMA_)/.test(fn)) fail(`The function ${fn}() is not allowed.`);
+  }
+  if(/\boffset\b/i.test(plain)) fail("OFFSET is not supported here. Use LIMIT n.");
+  // Always cap the rows, keeping a smaller LIMIT if the query has one.
+  text = text.replace(/;\s*$/, "").trim();
+  const lim = text.match(/\blimit\s+(\d+)\s*(,\s*\d+)?\s*$/i);
+  if(lim && lim[2]) fail("LIMIT with an offset is not supported here. Use LIMIT n.");
+  if(lim) return text.slice(0, lim.index) + `LIMIT ${Math.min(Number(lim[1]), ASK.maxRows)}`;
+  if(/\blimit\b[^)]*$/i.test(masked)) fail("The LIMIT could not be read. Use LIMIT n.");
+  return text + `\nLIMIT ${ASK.maxRows}`;
+}
+
+let sqlPromise = null;
+function getSql(){
+  if(!sqlPromise) sqlPromise = (async () => {
+    const bin = Uint8Array.from(atob(SQLJS_WASM), c => c.charCodeAt(0));
+    return initSqlJs({wasmBinary: bin});
+  })();
+  return sqlPromise;
+}
+const days = d => Math.round(Date.parse(d + "T00:00:00Z") / 86400000);
+/* A fresh read-only copy of the public catalog. Private tables (users, saved lists, suggestions) do not exist in it. */
+async function catalogDb(){
+  const SQL = await getSql(), d = new SQL.Database();
+  d.create_function("CURDATE", () => TODAY);
+  d.create_function("DATEDIFF", (a, b) => a == null || b == null ? null : days(String(a).slice(0,10)) - days(String(b).slice(0,10)));
+  d.run(`CREATE TABLE class_levels (level_code TEXT PRIMARY KEY, level_label TEXT, level_group TEXT, sort_order INT);
+    CREATE TABLE funding_types (funding_type TEXT PRIMARY KEY, description TEXT);
+    CREATE TABLE interests (interest_id INT PRIMARY KEY, interest_name TEXT);
+    CREATE TABLE schools (school_id INT PRIMARY KEY, school_code TEXT, school_name TEXT, sort_order INT);
+    CREATE TABLE programs (program_id INT PRIMARY KEY, school_id INT, program_code TEXT, program_name TEXT, degree_type TEXT);
+    CREATE TABLE scholarships (scholarship_id INT PRIMARY KEY, title TEXT, provider TEXT, funding_type TEXT, description TEXT,
+      award_amount REAL, deadline TEXT, student_status TEXT, consideration_method TEXT, admission_trigger TEXT, nominator TEXT,
+      info_url TEXT, application_url TEXT, eligibility_status TEXT, admin_school_id INT, is_sample INT);
+    CREATE TABLE scholarship_levels (scholarship_id INT, level_code TEXT);
+    CREATE TABLE scholarship_schools (scholarship_id INT, school_id INT);
+    CREATE TABLE scholarship_programs (scholarship_id INT, program_id INT);
+    CREATE TABLE award_criteria (criterion_id INT PRIMARY KEY, scholarship_id INT, criterion_type TEXT, description TEXT, min_gpa REAL, sort_order INT);
+    CREATE TABLE scholarship_interests (scholarship_id INT, interest_id INT);`);
+  const ins = (table, rows) => { if(!rows.length) return; const cols = Object.keys(rows[0]);
+    const st = d.prepare(`INSERT INTO ${table} (${cols.join(",")}) VALUES (${cols.map(()=>"?").join(",")})`);
+    rows.forEach(r => st.run(cols.map(c => r[c] ?? null))); st.free(); };
+  const ref = ASK.ref; for(const t of Object.keys(ref)) ins(t, ref[t]);
+  const schoolId = Object.fromEntries(ref.schools.map(s => [s.school_code, s.school_id]));
+  const progId = Object.fromEntries(ref.programs.map(p => [ref.schools.find(s=>s.school_id===p.school_id).school_code + ":" + p.program_code, p.program_id]));
+  const intId = Object.fromEntries(ref.interests.map(i => [i.interest_name, i.interest_id]));
+  let cid = 0; const L = [], S = [], P = [], C = [], I = [];
+  ins("scholarships", db.listings.map(l => {
+    l.levels.forEach(v => L.push({scholarship_id:l.id, level_code:v}));
+    l.schools.forEach(v => schoolId[v] && S.push({scholarship_id:l.id, school_id:schoolId[v]}));
+    l.programs.forEach(v => progId[v] && P.push({scholarship_id:l.id, program_id:progId[v]}));
+    l.tags.forEach(v => intId[v] && I.push({scholarship_id:l.id, interest_id:intId[v]}));
+    for(const t of ["Eligibility","Selection","Renewal"]) (l.criteria[t]||[]).forEach((c, i) => C.push({criterion_id:++cid, scholarship_id:l.id, criterion_type:t, description:c.d, min_gpa:c.gpa, sort_order:i}));
+    return {scholarship_id:l.id, title:l.title, provider:l.provider, funding_type:l.type, description:l.desc, award_amount:l.award, deadline:l.deadline,
+      student_status:l.status, consideration_method:l.method, admission_trigger:l.trigger, nominator:l.nominator, info_url:l.infoUrl,
+      application_url:l.appUrl, eligibility_status:l.verified, admin_school_id:l.adminSchool ? schoolId[l.adminSchool] ?? null : null, is_sample:l.sample ? 1 : 0};
+  }));
+  ins("scholarship_levels", L); ins("scholarship_schools", S); ins("scholarship_programs", P); ins("award_criteria", C); ins("scholarship_interests", I);
+  return d;
+}
+async function runReadonly(safe){
+  const d = await catalogDb();
+  try{
+    d.run("PRAGMA query_only = ON");  /* second safety net: this database now refuses any change */
+    const st = d.prepare(safe), cols = st.getColumnNames(), rows = [];
+    while(st.step() && rows.length < ASK.maxRows) rows.push(st.get());
+    st.free();
+    return {cols, rows, more: rows.length >= ASK.maxRows};
+  } finally { d.close(); }
+}
+const askUnavailable = "Typing your own question needs the live AI, which is not available in this view. The example questions below still work, with queries written ahead of time.";
+function demoSummary(cols, rows){
+  if(!rows.length) return "Nothing in the catalog matched. Try asking in a different way.";
+  const show = v => v == null ? "not published" : typeof v === "number" && /amount/i.test(cols[1]) ? money(v) : typeof v === "number" && /gpa/i.test(cols[1]) ? v.toFixed(2) : String(v);
+  const top = rows.slice(0, 3).map(r => cols.length > 1 ? `${r[0] ?? "(none)"} (${cols[1]}: ${show(r[1])})` : String(r[0])).join("; ");
+  return `Pony Funds found ${rows.length} row${rows.length===1?"":"s"}. ${rows.length>3?"The first three are":"They are"}: ${top}. All rows are fictional sample listings.`;
+}
+async function askCatalog({question, exampleIdx = null, badIdx = null}){
+  question = (question || "").trim().slice(0, ASK.maxChars);
+  if(!question){ ui.ask = {question:"", status:"empty"}; render(); return; }
+  const res = ui.ask = {question, status:"working", sql:null, cols:[], rows:[], more:false, summary:null, summaryBy:null, message:null, source:null};
+  render();
+  const done = () => { if(ui.ask === res && view() === "ask") render(); };
+  const sample = await getSample();
+  // 1. Get the SQL: pre-written for examples and safety tests, written live by the AI for typed questions.
+  let plan;
+  if(exampleIdx != null) plan = {answerable:true, sql:ASK_DEMO[exampleIdx].sql, explanation:ASK_DEMO[exampleIdx].explain, source:"demo"};
+  else if(badIdx != null) plan = {answerable:true, sql:ASK_BAD[badIdx].sql, explanation:null, source:"test"};
+  else {
+    if(!sample){ Object.assign(res, {status:"off", message:askUnavailable}); done(); return; }
+    if((ui.askCount || 0) >= ASK.perSession){ Object.assign(res, {status:"error", message:`You've asked ${ui.askCount} questions in this visit, which is the limit. Reload the page later to ask more.`}); done(); return; }
+    ui.askCount = (ui.askCount || 0) + 1;
+    const preview = `\n\nPREVIEW NOTE: in this browser preview the catalog runs in SQLite, not MySQL. Write SQL that works in SQLite: CURDATE() and DATEDIFF(a, b) are available; for date math use DATEDIFF(deadline, CURDATE()) BETWEEN 0 AND n (no INTERVAL, no DATE_ADD); GROUP_CONCAT(x) works but without SEPARATOR; put aliases with spaces in double quotes.\n\nReply with only a JSON object like {"answerable": true, "sql": "SELECT ...", "explanation": "one plain sentence"}.`;
+    try{
+      const out = await sample.json([{role:"user", content:`${ASK.systemPrompt}${preview}\n\nQuestion: ${question}`}], {modelTier:"quick"});
+      plan = {answerable:!!(out && out.answerable), sql:String((out && out.sql) || "").trim(), explanation:out && out.explanation ? String(out.explanation) : null, source:"ai"};
+    }catch(e){ Object.assign(res, {status: e && e.code==="not_granted" ? "off" : "error", message: e && e.code==="not_granted" ? askUnavailable : "The AI is unavailable right now. Try an example question below."}); done(); return; }
+  }
+  res.source = plan.source; res.sql = plan.sql || null;
+  if(!plan.answerable || !res.sql){ Object.assign(res, {status:"unanswerable", message:plan.explanation || "That question can't be answered from the public catalog."}); done(); return; }
+  // 2. Safety check before anything runs.
+  let safe;
+  try{ safe = checkSql(res.sql); }catch(e){ if(!(e instanceof UnsafeQuery)) throw e; Object.assign(res, {status:"rejected", message:e.message}); done(); return; }
+  res.sql = safe;
+  // 3. Run it on the read-only copy.
+  try{ Object.assign(res, await runReadonly(safe)); }
+  catch(e){ Object.assign(res, {status:"error", message:"The database could not run this query. Try asking in a different way."}); done(); return; }
+  res.status = "ok"; res.message = plan.explanation;
+  // 4. Plain-English answer: live AI when available, otherwise a clearly labeled demo summary.
+  if(!sample){ res.summary = demoSummary(res.cols, res.rows); res.summaryBy = "demo"; done(); return; }
+  res.summaryBy = "thinking"; done();
+  const rowsForAi = res.rows.slice(0, 50).map(r => Object.fromEntries(res.cols.map((c, i) => [c, r[i] == null ? null : String(r[i])])));
+  try{
+    const out = await sample([{role:"user", content:`${ASK.summaryPrompt}\n\nQuestion: ${question}\nRows returned: ${res.rows.length} (first ${rowsForAi.length} shown)\n${JSON.stringify(rowsForAi)}\n\nReply in plain text, no markdown.`}],
+      {modelTier:"quick", onText: ({text}) => { res.summary = text; res.summaryBy = "ai"; const el = document.getElementById("ask-summary"); if(el && ui.ask === res) el.textContent = text; }});
+    res.summary = out.text; res.summaryBy = "ai";
+  }catch(e){ res.summary = demoSummary(res.cols, res.rows); res.summaryBy = "demo"; }
+  done();
+}
+
+document.getElementById("display").value = displayChoice;
+ensureAdminPw().then(render);
+</script>

@@ -1,0 +1,51 @@
+digraph ERD {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=20, labelloc=t, label="Pony Funds - Entity Relationship Diagram (v3: 17 tables + 1 view)\n ", pad=0.4, nodesep=0.45, ranksep=1.0];
+  node [shape=plain, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#4A5A70", arrowhead=crow, arrowtail=tee, dir=both];
+  users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#354CA1"><font color="white"><b>users</b></font></td></tr><tr><td align="left"><b>PK</b> user_id</td></tr><tr><td align="left">username (unique)</td></tr><tr><td align="left">email (unique)</td></tr><tr><td align="left">display_name</td></tr><tr><td align="left">password_hash</td></tr><tr><td align="left">role: student | admin</td></tr><tr><td align="left"><b>FK</b> class_year</td></tr><tr><td align="left">student_status: Incoming | Continuing</td></tr><tr><td align="left"><b>FK</b> school_id (0..1)</td></tr><tr><td align="left"><b>FK</b> program_id (0..1)</td></tr></table>>];
+  user_interests [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#5B6B82"><font color="white"><b>user_interests</b></font></td></tr><tr><td align="left"><b>PK FK</b> user_id</td></tr><tr><td align="left"><b>PK FK</b> interest_id</td></tr></table>>];
+  interests [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#CC0035"><font color="white"><b>interests</b></font></td></tr><tr><td align="left"><b>PK</b> interest_id</td></tr><tr><td align="left">interest_name (unique)</td></tr></table>>];
+  class_levels [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#CC0035"><font color="white"><b>class_levels</b></font></td></tr><tr><td align="left"><b>PK</b> level_code</td></tr><tr><td align="left">level_label</td></tr><tr><td align="left">level_group</td></tr><tr><td align="left">sort_order</td></tr></table>>];
+  funding_types [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#CC0035"><font color="white"><b>funding_types</b></font></td></tr><tr><td align="left"><b>PK</b> funding_type</td></tr><tr><td align="left">description</td></tr></table>>];
+  schools [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#CC0035"><font color="white"><b>schools</b></font></td></tr><tr><td align="left"><b>PK</b> school_id</td></tr><tr><td align="left">school_code (unique)</td></tr><tr><td align="left">school_name (unique)</td></tr><tr><td align="left">sort_order</td></tr></table>>];
+  programs [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#CC0035"><font color="white"><b>programs</b></font></td></tr><tr><td align="left"><b>PK</b> program_id</td></tr><tr><td align="left"><b>FK</b> school_id</td></tr><tr><td align="left">program_code</td></tr><tr><td align="left">program_name</td></tr><tr><td align="left">degree_type: Bachelor | Masters | Professional | PhD</td></tr><tr><td align="left">(school_id, program_code) unique</td></tr></table>>];
+  scholarships [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#354CA1"><font color="white"><b>scholarships</b></font></td></tr><tr><td align="left"><b>PK</b> scholarship_id</td></tr><tr><td align="left">title + provider (unique)</td></tr><tr><td align="left"><b>FK</b> funding_type</td></tr><tr><td align="left">description</td></tr><tr><td align="left">award_amount (null = not published)</td></tr><tr><td align="left">deadline (null = not published)</td></tr><tr><td align="left">student_status: Incoming | Continuing | Both</td></tr><tr><td align="left">consideration_method: Separate application |<br/>Automatic with admission | Department nomination | Unconfirmed</td></tr><tr><td align="left">admission_trigger, nominator</td></tr><tr><td align="left">info_url, application_url (separate)</td></tr><tr><td align="left">eligibility_status: Confirmed | Needs verification</td></tr><tr><td align="left"><b>FK</b> admin_school_id (administering school)</td></tr><tr><td align="left">is_sample</td></tr><tr><td align="left"><b>FK</b> created_by</td></tr></table>>];
+  award_criteria [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#5B6B82"><font color="white"><b>award_criteria</b></font></td></tr><tr><td align="left"><b>PK</b> criterion_id</td></tr><tr><td align="left"><b>FK</b> scholarship_id</td></tr><tr><td align="left">criterion_type: Eligibility | Selection | Renewal</td></tr><tr><td align="left">description</td></tr><tr><td align="left">min_gpa (0-4, optional)</td></tr><tr><td align="left">sort_order</td></tr></table>>];
+  scholarship_levels [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#5B6B82"><font color="white"><b>scholarship_levels</b></font></td></tr><tr><td align="left"><b>PK FK</b> scholarship_id</td></tr><tr><td align="left"><b>PK FK</b> level_code</td></tr></table>>];
+  scholarship_schools [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#5B6B82"><font color="white"><b>scholarship_schools</b></font></td></tr><tr><td align="left"><b>PK FK</b> scholarship_id</td></tr><tr><td align="left"><b>PK FK</b> school_id</td></tr><tr><td align="left">(no rows = all SMU schools)</td></tr></table>>];
+  scholarship_programs [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#5B6B82"><font color="white"><b>scholarship_programs</b></font></td></tr><tr><td align="left"><b>PK FK</b> scholarship_id</td></tr><tr><td align="left"><b>PK FK</b> program_id</td></tr><tr><td align="left">(no rows = any program)</td></tr></table>>];
+  scholarship_interests [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#5B6B82"><font color="white"><b>scholarship_interests</b></font></td></tr><tr><td align="left"><b>PK FK</b> scholarship_id</td></tr><tr><td align="left"><b>PK FK</b> interest_id</td></tr></table>>];
+  saved_scholarships [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#354CA1"><font color="white"><b>saved_scholarships</b></font></td></tr><tr><td align="left"><b>PK</b> saved_id</td></tr><tr><td align="left"><b>FK</b> user_id</td></tr><tr><td align="left"><b>FK</b> scholarship_id</td></tr><tr><td align="left">(user_id, scholarship_id) unique</td></tr><tr><td align="left">status: Saved | Applying | Applied |<br/>Applied for admission | Contacted department</td></tr><tr><td align="left">notes, saved_at, updated_at</td></tr></table>>];
+  suggestions [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#354CA1"><font color="white"><b>suggestions</b></font></td></tr><tr><td align="left"><b>PK</b> suggestion_id</td></tr><tr><td align="left">scholarship_name, source_url</td></tr><tr><td align="left">submitter_role, affiliation (optional)</td></tr><tr><td align="left">notes, contact_email (optional)</td></tr><tr><td align="left">status: New | Reviewed | Closed</td></tr><tr><td align="left"><b>FK</b> reviewed_by, reviewed_at</td></tr></table>>];
+
+  users -> saved_scholarships [label="saves (1:N)"];
+  scholarships -> saved_scholarships [label="is saved in (1:N)\ncascade delete"];
+  users -> user_interests [label="has"];
+  interests -> user_interests;
+  scholarships -> scholarship_levels [label="open to"];
+  class_levels -> scholarship_levels;
+  scholarships -> scholarship_schools [label="eligible schools"];
+  schools -> scholarship_schools;
+  scholarships -> scholarship_programs [label="eligible programs"];
+  programs -> scholarship_programs;
+  schools -> programs [label="offers"];
+  scholarships -> scholarship_interests [label="tagged"];
+  interests -> scholarship_interests;
+  scholarships -> award_criteria [label="has (1:N)\ncascade delete"];
+  funding_types -> scholarships [label="classifies"];
+  schools -> scholarships [label="administers (0..1)", style=dashed];
+  class_levels -> users [label="class year (0..1)"];
+  schools -> users [label="school (0..1)", style=dashed];
+  programs -> users [label="program (0..1)", style=dashed];
+  users -> scholarships [label="created_by (0..1)", style=dashed];
+  users -> suggestions [label="reviewed_by (0..1)", style=dashed];
+  listing_changes [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#00876C"><font color="white"><b>listing_changes</b> (filled by triggers)</font></td></tr><tr><td align="left"><b>PK</b> change_id</td></tr><tr><td align="left">scholarship_id (no FK: history outlives the listing)</td></tr><tr><td align="left">title</td></tr><tr><td align="left">action: Added | Edited | Deleted</td></tr><tr><td align="left">details (old -&gt; new)</td></tr><tr><td align="left">changed_by (admin user_id, no FK)</td></tr><tr><td align="left">changed_at</td></tr></table>>];
+  application_status_history [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#00876C"><font color="white"><b>application_status_history</b> (filled by triggers)</font></td></tr><tr><td align="left"><b>PK</b> history_id</td></tr><tr><td align="left"><b>FK</b> saved_id</td></tr><tr><td align="left">old_status (null = just saved)</td></tr><tr><td align="left">new_status</td></tr><tr><td align="left">changed_at</td></tr></table>>];
+  v_listing_engagement [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" style="dashed"><tr><td bgcolor="#8A94A6"><font color="white"><b>v_listing_engagement</b> (VIEW)</font></td></tr><tr><td align="left">scholarships LEFT JOIN saved_scholarships</td></tr><tr><td align="left">saves, applying, applied, contacted</td></tr></table>>];
+
+  saved_scholarships -> application_status_history [label="status history (1:N)\ncascade delete"];
+  scholarships -> listing_changes [label="logged by trigger", style=dotted, arrowhead=none, arrowtail=none];
+  users -> listing_changes [label="changed_by (not enforced)", style=dotted, arrowhead=none, arrowtail=none];
+  scholarships -> v_listing_engagement [style=dotted, arrowhead=normal, arrowtail=none];
+  saved_scholarships -> v_listing_engagement [style=dotted, arrowhead=normal, arrowtail=none];
+}

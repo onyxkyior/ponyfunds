@@ -1,0 +1,60 @@
+PASS  'im in msba' -> MSBA program, graduate master's, Cox
+PASS  'business grad students' -> graduate + Cox, no funding-type filter
+PASS  '3.5 gpa' -> GPA 3.5
+PASS  'engineering students' -> Lyle School of Engineering
+PASS  'closing soon' -> due within 30 days
+PASS  'international' is flagged (catalog has no citizenship data, so a note is shown)
+PASS  'cant afford tuition' -> financial need
+PASS  'fellowships for research' -> Fellowship type + Research topic
+PASS  'dont have a 4.0' -> GPA worry, not a 4.0 GPA filter
+PASS  misspellings fixed: scholorship, enginering
+PASS  misspelled 'enginering' still finds Lyle
+PASS  'fellowshps' -> Fellowship
+PASS  'phd cs' -> Ph.D. in Computer Science
+PASS  'undergrad cs' -> B.S. in Computer Science
+PASS  'JD' -> Juris Doctor, professional degree
+PASS  'frosh' -> Freshman
+PASS  'biggest' -> sort by amount; 'juniors' -> Junior
+PASS  'in 14 days' -> 14-day window
+PASS  'automatic' -> Automatic with admission
+PASS  contradiction 'freshman phd' is explained, not silently mixed
+PASS  undergraduate year + graduate program: program dropped with a note
+PASS  unknown program 'nursing' is reported, not guessed
+PASS  empty message -> no filters
+PASS  very long input is cut and handled
+PASS  injection text becomes no filters and no keywords
+PASS  Claude's answer is checked: unknown school/program/type/topic/GPA/days are dropped
+PASS  validate_llm survives non-dict output
+PASS  no API key -> layer 1 only (no crash)
+PASS  Claude API failure -> falls back quietly (returns None + reason)
+PASS  combine() with no Claude answer keeps the rule-based filters
+PASS  student's exact words win over Claude; Claude fills gaps
+PASS  follow-up 'only ones still open' keeps MSBA and adds open-only
+PASS  follow-up 'which gives the most money' keeps MSBA and sorts by amount
+PASS  'start over' clears the earlier context
+PASS  a new school replaces the old program but keeps the sort
+PASS  Match Me: open master's award with no extra rules -> Confirmed match
+PASS  Match Me: program + school match earn ranking points (3 + 2 + amount + soon)
+PASS  Match Me: wrong class year -> Not a fit
+PASS  Match Me: continuing-only award for an incoming student -> Not a fit
+PASS  Match Me: GPA below the minimum -> Not a fit, with the numbers
+PASS  Match Me: GPA minimum but no GPA entered -> Unknown (never assumed)
+PASS  Match Me: a written requirement we can't check -> Possible match
+PASS  Match Me: unverified listing -> Unknown
+PASS  Match Me: program-only award, no program picked -> Unknown
+PASS  Match Me: 'any graduate' award fits a master's student
+PASS  Calendar: one event per saved deadline (no-deadline awards skipped)
+PASS  Calendar: all-day event on the deadline with a 3-day reminder
+PASS  Calendar: commas, semicolons, new lines escaped; CRLF line ends; lines <= 75 chars
+2026-12-02 02:09:46.168 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-02 02:09:46.247 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 02:09:46.253 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 02:09:46.258 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 02:09:46.261 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 02:09:46.326 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 02:09:46.326 Session state does not function when running a script without `streamlit run`
+PASS  Ask the Catalog: label + number -> bar chart
+PASS  Ask the Catalog: single row -> no chart
+PASS  Ask the Catalog: text only -> no chart
+
+51/51 checks passed

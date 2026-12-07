@@ -1,0 +1,8 @@
+.streamlit/secrets.toml
+tests/secrets.test.toml
+venv/
+__pycache__/
+*.pyc
+shots/
+tests/secrets.mysql8.test.toml
+tests/secrets.mysql8.app.toml

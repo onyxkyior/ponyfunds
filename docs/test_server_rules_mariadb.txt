@@ -1,0 +1,59 @@
+Database: ponyfunds_test on 10.11.14-MariaDB-0ubuntu0.24.04.1
+PASS  incoming Cox MSBA applicant finds an automatic award
+PASS  MSBA filter keeps university-wide awards alongside Cox ones
+PASS  graduate-program filter excludes awards limited to other programs (e.g. the MBA grant)
+PASS  PhD in Computer Science filter excludes the economics-only fellowship and other schools
+PASS  continuing undergraduate finds a separate-application award
+PASS  incoming-only awards are hidden from continuing students
+PASS  university-wide multi-year award appears exactly once (browse all)
+PASS  university-wide multi-year award appears exactly once (all graduate levels)
+PASS  university-wide multi-year award appears exactly once (Cox + incoming)
+PASS  a renewal GPA is stored and shown only as a renewal rule
+PASS  unpublished amount stays unknown (NULL, shown as 'Not published')
+PASS  each consideration method has its own action label
+PASS  separate application without a verified link falls back to official information
+PASS  duplicate save is rejected
+PASS  other student cannot update someone else's save
+PASS  other student cannot delete someone else's save
+PASS  owner still has the save, unchanged
+PASS  application-tracking status is refused for an automatic award
+PASS  automatic award accepts 'Applied for admission'
+PASS  Track application is refused for an automatic award
+PASS  Track application works for a separate application
+PASS  saved record is stored in the database (read back on a new connection)
+PASS  admin creates a listing; the catalog shows it with its program's school linked
+PASS  missing application link is flagged in Needs review
+PASS  admin update shows in the catalog (amount and method changed)
+PASS  statuses that no longer fit go back to Saved after a method change
+PASS  admin deletes the listing; it leaves the catalog and the student's list
+PASS  student blocked from admin action: list suggestions
+PASS  student blocked from admin action: create listing
+PASS  student blocked from admin action: delete listing
+PASS  student blocked from admin action: needs review
+PASS  student blocked from admin action: analytics
+PASS  student blocked from admin action: import
+PASS  analytics counts each listing once (16 = 16 catalog rows)
+PASS  MSBA student's recommendations start with program matches
+PASS  recommendations stay inside the student's school or university-wide, and incoming-friendly
+PASS  recommendations carry no probability or score of winning
+PASS  invalid spreadsheet reports its bad row and changes nothing
+PASS  short test import adds 2 real rows and keeps the sample catalog
+PASS  version 1 spreadsheet still imports (official_url -> both links, method Separate application)
+PASS  re-importing the sample catalog updates in place and keeps student saves
+PASS  full import replaces samples, keeps real rows and accounts
+PASS  retrieval finds the consideration-method guide for 'How am I considered?'
+PASS  assistant matching uses the same SQL filters
+PASS  assistant degrades gracefully with no API key (listings still shown)
+PASS  model gets only public context: no emails, usernames, notes, or saved list
+PASS  model context keeps renewal apart from eligibility
+PASS  SQL-chat: no key means a clear message and nothing runs
+PASS  SQL-chat: a checked query runs and returns catalog rows
+PASS  SQL-chat: results stop at the row limit
+PASS  SQL-chat: the read-only transaction refuses a write even without the checker
+PASS  SQL-chat: question -> SQL -> rows -> plain answer
+PASS  SQL-chat: the AI is told only about public tables
+PASS  SQL-chat: AI SQL that reads accounts is refused and never run
+PASS  SQL-chat: AI SQL that deletes is refused and saved lists are untouched
+PASS  SQL-chat: questions outside the catalog get a plain explanation
+
+56/56 checks passed on ponyfunds_test

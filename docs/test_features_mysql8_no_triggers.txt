@@ -1,0 +1,85 @@
+PASS  setup_local.py finishes without errors
+PASS  setup wrote a settings file with the app's own login, a cookie key, and no API key
+PASS  setup output never prints the MySQL root password
+2026-12-03 01:51:47.356 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-03 01:51:47.385 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 01:51:47.386 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 01:51:47.387 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 01:51:47.387 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Database: ponyfunds_t3_test on 8.0.46-0ubuntu0.24.04.5
+PASS  all tables and the view exist
+PASS  no-trigger mode: triggers removed, the app's backup history is in charge
+PASS  admin logins jessica and raissa exist
+PASS  demo student maya exists
+PASS  demo password works for jessica (stored only as a bcrypt hash)
+PASS  49 fictional sample listings loaded, all marked as samples
+PASS  47 real SMU listings loaded, none marked as samples, each with an official SMU source link
+PASS  demo students saved only sample listings (no made-up activity on real awards)
+PASS  17 demo students with saved awards
+PASS  change log starts empty
+PASS  sample deadlines are moved so the soonest is 5 days away (demo of 'closing soon')
+PASS  demo student activity: every saved status fits the award's consideration method
+PASS  CHECK constraint: a negative award amount is refused
+PASS  FOREIGN KEY: saving a listing that doesn't exist is refused
+PASS  UNIQUE: the same student can't save the same listing twice
+PASS  ENUM: an unknown saved status is refused
+PASS  UNIQUE: duplicate usernames are refused
+PASS  Admin Create: listing added
+PASS  Trigger logs the add, naming the admin who did it
+PASS  Admin Update + trigger logs exactly what changed
+PASS  Admin Delete: listing gone and its student save removed with it (ON DELETE CASCADE)
+PASS  Trigger logs the delete, and the history outlives the listing
+PASS  a student cannot create listings
+PASS  Student Create: save a listing
+PASS  Student Read + Update: status and note stored
+PASS  Trigger records the application history Saved -> Applying -> Applied
+PASS  Another student cannot change maya's record
+PASS  Another student cannot delete maya's record
+PASS  A status that doesn't fit the award ('Applying' to an automatic award) is refused
+PASS  Student Delete: record removed, and its history goes with it
+PASS  Insights: open listings = catalog search count
+PASS  Insights: listed amounts = sum of published amounts
+PASS  Insights: 'amount not published' counted, not guessed
+PASS  Insights: due-in-60-days matches
+PASS  Insights: 'open to all schools' = listings with no school limits
+PASS  Insights: amount bands add up to all open listings
+PASS  Insights: process chart adds up
+PASS  Insights: 'who runs it' adds up
+PASS  View v_listing_engagement: saves add up to the saved table
+PASS  Insights funnel matches a direct count
+PASS  Insights group filter (Undergraduates) matches the catalog search
+PASS  Insights group filter works in the two-part (UNION) school query
+PASS  Deadline window: 7-day list matches
+PASS  Data story is written from the numbers
+PASS  Public Insights never returns student-level columns
+PASS  k-means gives the same answer every run (fixed seed)
+PASS  k-means: 3 non-empty groups covering every award
+PASS  Groups are ordered by how soon they're due (Group A soonest)
+PASS  More groups -> tighter groups (elbow curve goes down)
+PASS  Search: 'im in msba...' finds the MSBA Incoming Merit Award first
+PASS  Search follow-up keeps MSBA and sorts by amount
+PASS  Search: misspelled query gives the same results as the correct one
+PASS  Search: every result is a Fellowship when asked for fellowships
+PASS  Search with no exact match: says so, offers ways to widen, and labels broader suggestions
+PASS  Search: a GPA filter hides higher-minimum awards and says how many (never loosened silently)
+PASS  Search: awards with no published amount are listed last when sorting by money, with a note
+PASS  Search: listings without a deadline are not counted as closing soon
+PASS  Search: approximate award name suggests the real title
+PASS  Search: SQL-looking input is just text (table still there, parameterized SQL)
+PASS  Match Me: the four groups cover every open listing exactly once
+PASS  Match Me: MSBA applicant's top match is the MSBA award
+PASS  Match Me: every 'Not a fit' listing shows at least one ❌ reason
+PASS  Ask the Catalog (no key) example works: Which open scholarships have the biggest awar...
+PASS  Ask the Catalog (no key) example works: How many awards does each school administer?...
+PASS  Ask the Catalog (no key) example works: Which awards are automatic with admission, an...
+PASS  Ask the Catalog (no key) example works: Which awards close in the next 60 days?...
+PASS  Ask the Catalog (no key) example works: What is the average award amount by funding t...
+PASS  Ask the Catalog (no key) example works: Which awards have a renewal GPA requirement, ...
+PASS  Ask the Catalog: typed question without a key says the AI is off
+PASS  Read-only run: even a write that skipped the checker is refused by MySQL
+PASS  RAG: ChromaDB returns guide passages for a question
+PASS  RAG: listings sent to the model are labeled [L1], [L2] and marked FICTIONAL SAMPLE
+PASS  RAG: no key -> clear reason, no crash
+PASS  Reset demo: back to 49 sample + the real SMU listings and 17 students, admins kept, change log empty
+
+77/77 checks passed on ponyfunds_t3_test

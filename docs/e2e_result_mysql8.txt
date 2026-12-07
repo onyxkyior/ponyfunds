@@ -1,0 +1,57 @@
+PASS  Opens on Home with the exact headline and sub-text
+PASS  Founder section text is exact
+PASS  Identified as a student-built project, not an official SMU site
+PASS  SMU blue headings, SMU red primary button, white background (even when the device is in dark mode)  ({"h1":"rgb(53, 76, 161)","btn":"rgb(204, 0, 53)","bg":"rgb(255, 255, 255)"})
+PASS  Keyboard focus is visible  ({"tag":"A","outline":"solid 3px"})
+PASS  "Browse scholarships" opens Find Scholarships
+PASS  Clicking the wordmark returns home
+PASS  Clicking the "How am I considered?" card opens its explanation
+PASS  Clicking the "What do I do next?" card opens next steps
+PASS  Clicking the "What funding fits me?" card opens Find Scholarships
+PASS  Display setting switches to Dark and back to Light  (rgb(17, 21, 34) / rgb(255, 255, 255))
+PASS  Freshman + law school explains the mismatch
+PASS  "Show Pre-Law awards" switches to Pre-Law awards at every school
+PASS  Law school lists its programs (J.D., LL.M., S.J.D.)  (Any program|Juris Doctor (J.D.)|LL.M. in Taxation|Master of Laws (LL.M.)|Doctor of the Science of Law (S.J.D.))
+PASS  Find Scholarships is reachable from other pages (header button)
+PASS  Incoming Cox MSBA applicant finds an automatic award  (47 -> 3 awards)
+PASS  Program filter excludes unrelated programs (no MBA grant, no J.D., no PhD awards)
+PASS  University-wide award shows alongside Cox awards, exactly once
+PASS  Renewal GPA is shown as a renewal rule only
+PASS  Continuing undergraduate finds a separate-application award
+PASS  Incoming-only awards are hidden for continuing students
+PASS  Sample listings are labeled and their links are disabled
+PASS  Save as guest asks to sign in
+PASS  Student account created
+PASS  After sign-in, returns to the listing and saves it
+PASS  Recommendations explain why, without probabilities
+PASS  Read: My Saved lists the record
+PASS  Update: status Applying with a note
+PASS  Separate-application award offers Saved / Applying / Applied  (Saved|Applying|Applied)
+PASS  The update is stored in the database  (Applying	Asked Prof. Lee for a letter)
+PASS  Signed out (back on Home)
+PASS  Re-read after signing in again: status and note persisted
+PASS  Delete: record removed after confirmation
+PASS  The delete is reflected in the database
+PASS  MSBA profile recommends the MSBA award first, as a program match  (keyboard_arrow_down |  | Recommended for you |  | Picked by SQL from your profile: class year, school, program, and incoming or continuing. Program matches come first, then your school, then awards open to everyone. This helps you find awards; it does not predict who receives them. | )
+PASS  Track application is not offered for an automatic award
+PASS  Automatic award offers Saved / Applied for admission (no application-tracking words)  (Saved|Applied for admission)
+PASS  Suggestion saved and confirmed
+PASS  Admin signs in and lands on Manage Scholarships
+PASS  Needs review lists unconfirmed details
+PASS  Create: admin adds a test listing
+PASS  Public catalog shows the new listing with "Apply on provider site"
+PASS  View: admin opens the listing in the edit form
+PASS  Update: admin edits the listing
+PASS  Public catalog reflects the edit (amount, method, action)
+PASS  Delete asks for confirmation and names affected saves
+PASS  Delete: listing removed
+PASS  Public catalog no longer shows it
+PASS  Analytics shows chart and consideration-method counts
+PASS  Demo SQL shows parameterized SQL and no password
+PASS  Assistant shows SQL matches with official sources beside the answer
+PASS  Assistant explains the model status and keeps listings usable  (no key configured: fallback shown)
+PASS  Assistant privacy note is shown
+PASS  Phone width /: no sideways scrolling, Find Scholarships visible  (scrollWidth 390)
+PASS  Phone width /find: no sideways scrolling, Find Scholarships visible  (scrollWidth 390)
+
+55/55 checks passed

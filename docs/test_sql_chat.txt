@@ -1,0 +1,61 @@
+PASS  runs: simple select
+PASS  runs: join + group by
+PASS  runs: trailing semicolon
+PASS  runs: WITH (CTE)
+PASS  runs: subquery + EXISTS
+PASS  runs: LIKE with % and an @ inside quotes
+PASS  runs: GROUP_CONCAT + criteria
+PASS  runs: lowercase select
+PASS  refused: DELETE
+PASS  refused: UPDATE
+PASS  refused: INSERT
+PASS  refused: DROP TABLE
+PASS  refused: TRUNCATE
+PASS  refused: two statements
+PASS  refused: two SELECTs
+PASS  refused: users table
+PASS  refused: saved lists
+PASS  refused: suggestions
+PASS  refused: users via join
+PASS  refused: users via subquery
+PASS  refused: users via UNION
+PASS  refused: users via CTE
+PASS  refused: users hidden behind a WITH name
+PASS  refused: recursive WITH
+PASS  refused: UNION of public tables
+PASS  refused: another database
+PASS  refused: information_schema
+PASS  refused: unknown table
+PASS  refused: SELECT *
+PASS  refused: table.*
+PASS  refused: created_by column
+PASS  refused: SLEEP
+PASS  refused: BENCHMARK
+PASS  refused: LOAD_FILE
+PASS  refused: server user
+PASS  refused: line comment
+PASS  refused: hash comment
+PASS  refused: block comment
+PASS  refused: MySQL executable comment
+PASS  refused: INTO OUTFILE
+PASS  refused: INTO variable
+PASS  refused: FOR UPDATE
+PASS  refused: user variable
+PASS  refused: server setting
+PASS  refused: SET
+PASS  refused: SHOW
+PASS  refused: CALL
+PASS  refused: empty
+PASS  refused: no table
+PASS  refused: not SQL
+PASS  adds a row limit
+PASS  keeps a smaller limit
+PASS  lowers a bigger limit
+PASS  checked SQL has no semicolon or comment
+PASS  private table message is plain
+PASS  write message is plain
+PASS  AI schema lists the catalog tables
+PASS  AI schema hides users, saved lists, suggestions, and created_by
+PASS  allowlist matches schema.sql
+
+59/59 SQL-chat safety checks passed

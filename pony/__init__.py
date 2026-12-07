@@ -1,0 +1,1 @@
+"""Pony Funds application package."""
