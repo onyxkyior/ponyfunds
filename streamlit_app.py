@@ -11,7 +11,9 @@ st.set_page_config(page_title="Pony Funds", page_icon="assets/favicon.svg", layo
 ui.setup_page()
 
 @st.cache_resource(show_spinner="Setting up the database for the first time. This takes about a minute...")
-def _first_run_setup():
+def _first_run_setup(data_version):
+    """data_version is only a cache key: the hosted app keeps running when new code arrives, so a changed
+    funding sheet or program catalog must give a new key for this setup step to run again."""
     from pony import academic, bootstrap, demo_data   # bootstrap only acts on a hosted copy with an empty database
     report = bootstrap.ensure_database()
     academic.ensure_loaded()     # the shared SMU program catalog; reloads only when its CSVs change
@@ -20,7 +22,8 @@ def _first_run_setup():
 
 
 try:
-    _first_run_setup()
+    from pony import academic as _ac, seed as _seed
+    _first_run_setup(f"{_ac.CATALOG_VERSION}|{_seed.version()}")
     from pony import warmup
     warmup.start()   # fills the in-memory results in the background (once per server start)
 except RuntimeError as e:
