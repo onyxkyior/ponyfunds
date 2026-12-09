@@ -17,6 +17,7 @@ How it works, in plain words:
    can only read the catalog tables ([sql_chat] in secrets.toml, see sql/sql_chat_readonly_user.sql).
 5. The page shows the question, the SQL, the rows, and a short plain-English answer.
 """
+import copy
 import json
 import logging
 import re
@@ -647,9 +648,52 @@ def summarize(question, cols, rows):
         return None
 
 
-def ask(question):
+def summary_stream(question, cols, rows):
+    """Same answer as summarize(), but handed over piece by piece so the page can show it while it is
+    written. Returns None when the AI is off."""
+    client, s = _client()
+    if client is None:
+        return None
+    from . import llm_stream
+    sample = [{c: (str(r[c]) if r[c] is not None else None) for c in cols} for r in rows[:50]]
+    return llm_stream.stream_text(
+        client, model=s["model"], max_tokens=2000, system=SUMMARY_PROMPT,
+        output_config={"effort": "low"},
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        messages=[{"role": "user", "content":
+                   f"Question: {question}\nRows returned: {len(rows)} (first {len(sample)} shown)\n"
+                   f"{json.dumps(sample, default=str)}"}])
+
+
+# Finished answers are remembered for the same question (ignoring case and extra spaces), so asking it
+# again, or clicking the same example button, is instant. Any change to the data forgets them all.
+_answers = {}
+_ANSWERS_MAX = 200
+
+
+def _answer_key(question):
+    return (db._generation, " ".join((question or "").lower().split()))
+
+
+def remembered(question):
+    hit = _answers.get(_answer_key(question))
+    return copy.deepcopy(hit) if hit else None
+
+
+def remember(result):
+    if result.get("status") not in ("ok", "unanswerable") or result.get("summary_pending"):
+        return
+    if len(_answers) >= _ANSWERS_MAX:
+        _answers.clear()
+    _answers[_answer_key(result["question"])] = copy.deepcopy(result)
+
+
+def ask(question, summarize_now=True):
     """The whole flow for the page. Returns a dict the page can show:
     status: 'ok' | 'off' | 'unanswerable' | 'rejected' | 'error'
+
+    summarize_now=False skips the AI summary and sets result["summary_pending"], so the page can show
+    the rows at once and stream the summary in (see summary_stream).
     """
     question = (question or "").strip()[:MAX_QUESTION_CHARS]
     result = {"question": question, "sql": None, "cols": [], "rows": [], "more": False,
@@ -680,7 +724,10 @@ def ask(question):
                                               "Try asking in a different way.")
         return result
     summary = None
-    if result["source"] == "ai":
+    if result["source"] == "ai" and not summarize_now and config.llm_settings()["api_key"]:
+        result["summary_pending"] = True
+        result["summary_by"] = "ai"
+    elif result["source"] == "ai":
         summary = summarize(question, cols, rows)
         result["summary_by"] = "ai"
     elif plan.get("summarize"):

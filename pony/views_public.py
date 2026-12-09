@@ -501,6 +501,25 @@ def _guide_index():
     return assistant.get_index()
 
 
+def _stream_guidance(profile, topic, passages, rows):
+    """Shows the assistant's answer as it is written. Returns (text, reason) like assistant.explain."""
+    from . import llm_stream
+    pieces = assistant.explain_stream(profile, topic, passages, rows)
+    if pieces is None:
+        text, reason = None, "The AI explanation is turned off because no LLM API key is configured."
+    else:
+        with st.container(border=True):
+            c = llm_stream.Collector(pieces)
+            st.write_stream(c)
+            text = c.text.strip() if not c.failed else None
+            if text:
+                st.caption("Written by an AI model from the guide passages and listings shown here. "
+                           "The official source always wins.")
+        reason = None if text else "The assistant is unavailable right now."
+    st.session_state["a_result"] = (profile, topic, passages, rows, text, reason)
+    return text, reason
+
+
 def scholarship_assistant():
     st.title("Knowledge Assistant")
     st.write("Tell us who you are and pick a question. The assistant finds matching awards with SQL, reads "
@@ -520,8 +539,8 @@ def scholarship_assistant():
                    "Research doctorate (PhD, SJD)": "PhD"}.get(stage, stage if stage in common.CLASS_YEARS else "Freshman"
                                                                if not stage else "Graduate")
             passages = assistant.retrieve(_guide_index(), tip, topic)
-            text, reason = assistant.explain(words, topic, passages, rows)
-        st.session_state["a_result"] = (words, topic, passages, rows, text, reason)
+        # The AI answer is written into the page word by word below (text None = still to come).
+        st.session_state["a_result"] = (words, topic, passages, rows, None, "pending")
     res = st.session_state.get("a_result")
     if not res:
         return
@@ -531,12 +550,14 @@ def scholarship_assistant():
     st.caption(f"For: {profile}")
     left, right = st.columns([3, 2])
     with left:
-        if text:
+        if reason == "pending":
+            text, reason = _stream_guidance(profile, topic, passages, rows)
+        elif text:
             with st.container(border=True):
                 st.markdown(text)
                 st.caption("Written by an AI model from the guide passages and listings shown here. "
                            "The official source always wins.")
-        else:
+        if not text:
             st.info(f"{reason} The matching awards, their official sources, and the guide passages are still "
                     "shown here.")
     with right:
@@ -594,6 +615,26 @@ def sql_chat_chart(df):
     return fig
 
 
+def _stream_catalog_summary(res, box):
+    """Writes the AI summary into box word by word, then keeps it so later reruns show it instantly."""
+    from . import llm_stream
+    with box:
+        pieces = sql_chat.summary_stream(res["question"], res["cols"], res["rows"])
+        got = None
+        if pieces is not None:
+            c = llm_stream.Collector(pieces)
+            st.write_stream(c)
+            got = c.text.strip() if not c.failed else None
+        if got:
+            st.caption("Written by an AI model from the rows below. The official source always wins.")
+        else:
+            st.caption("The AI summary isn't available right now. The rows below are the full answer.")
+    res["summary"], res["summary_pending"] = got, False
+    st.session_state["sqlc_result"] = res
+    if got:
+        sql_chat.remember(res)
+
+
 def ask_catalog():
     """SQL-chat: a plain-English question becomes one checked, read-only SELECT on the public catalog."""
     st.title("Ask the Catalog")
@@ -629,9 +670,14 @@ def ask_catalog():
             st.warning(f"You've asked {used} questions in this visit, which is the limit. "
                        "Reload the page later to ask more.")
         else:
-            st.session_state["sqlc_count"] = used + 1
-            with st.spinner("Writing and checking a query..."):
-                st.session_state["sqlc_result"] = sql_chat.ask(q)
+            hit = sql_chat.remembered(q)       # same question asked before: instant, no AI call
+            if hit:
+                st.session_state["sqlc_result"] = hit
+            else:
+                st.session_state["sqlc_count"] = used + 1
+                with st.spinner("Writing and checking a query..."):
+                    st.session_state["sqlc_result"] = sql_chat.ask(q, summarize_now=False)
+                sql_chat.remember(st.session_state["sqlc_result"])   # keeps "can't answer" replies too
     with st.expander("Safety tests: watch Pony Funds refuse unsafe SQL"):
         st.caption("These are written on purpose to break the rules. They go through the exact check that every "
                    "AI-written query goes through, and none of them reaches the database.")
@@ -654,12 +700,15 @@ def ask_catalog():
         st.markdown('<span class="pf-badge type">Written by Claude just now, then checked</span>',
                     unsafe_allow_html=True)
     if res["status"] == "ok":
+        summary_box = None
         if res["summary"]:
             with st.container(border=True):
                 st.markdown(res["summary"])
                 st.caption("Written by an AI model from the rows below. The official source always wins."
                            if res.get("summary_by") == "ai" else
                            "Written from the database rows below (no AI). The official source always wins.")
+        elif res.get("summary_pending"):
+            summary_box = st.container(border=True)   # filled in below, after the rows are on screen
         n = len(res["rows"])
         st.markdown(f"**Rows found:** {n}{' (the limit, so there may be more)' if res['more'] else ''}")
         if n:
@@ -679,6 +728,8 @@ def ask_catalog():
                 st.caption(f"What the AI says this query does: {res['message']}")
             st.caption(f"Checked before running: one SELECT only, public catalog tables only, at most "
                        f"{sql_chat.MAX_ROWS} rows, run read-only with a {sql_chat.TIMEOUT_SECONDS}-second time limit.")
+        if summary_box is not None:
+            _stream_catalog_summary(res, summary_box)
     elif res["status"] == "rejected":
         st.warning("Pony Funds did not run the query the AI wrote, because it failed a safety check: "
                    f"{res['message']} Try asking in a different way.")

@@ -19,6 +19,15 @@ FAB_CSS = """
 """
 
 
+def _live(pieces):
+    """Shows Claude's reply word by word while it is written; returns the full text, or None if it failed."""
+    from . import llm_stream
+    with st.chat_message("assistant", avatar=":material/school:"):
+        c = llm_stream.Collector(pieces)
+        st.write_stream(c)
+    return None if c.failed else c.text
+
+
 def _ask(text, resume):
     state = st.session_state.setdefault("askpony_state", {})
     msgs = st.session_state.setdefault("askpony_msgs", [])
@@ -29,8 +38,10 @@ def _ask(text, resume):
     from . import profile
     if not state.get("filters") and profile.describe() != "Nothing answered yet":
         state["filters"] = profile.to_filters()      # start from the answers given on the other pages
+    with st.chat_message("user", avatar=":material/person:"):
+        st.markdown(shown)
     with st.spinner("Reading and searching..." if resume else "Searching..."):
-        out = pony_chat.reply(text, state, resume=resume)
+        out = pony_chat.reply(text, state, resume=resume, live=_live)
     if state.get("filters") and profile.describe() == "Nothing answered yet":
         p = profile.from_filters(state["filters"])   # a resume or a first message fills a blank profile
         profile.update(**{k: p[k] for k in ("stage", "programs", "school_id", "status", "gpa_on", "gpa")})

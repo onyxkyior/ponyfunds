@@ -227,6 +227,27 @@ Rules:
 - End by reminding the student to confirm details on the official source."""
 
 
+def explain_stream(profile, topic, passages, rows):
+    """Same answer as explain(), handed over piece by piece so the page shows it while it is written.
+
+    Returns None when no API key is set."""
+    s = config.llm_settings()
+    if not s["api_key"]:
+        return None
+    import anthropic
+    from . import llm_stream
+    client = anthropic.Anthropic(api_key=s["api_key"], timeout=45.0, max_retries=1)
+    guide = "\n".join(f"[G{i}] ({p['doc']} / {p['section']}) {p['text']}" for i, p in enumerate(passages, start=1))
+    user = (f"Student's choices on screen: {profile}\nQuestion: {topic}\n\n"
+            f"GUIDE PASSAGES:\n{guide}\n\nMATCHING OPEN LISTINGS FROM THE CATALOG (found by SQL):\n"
+            f"{_listing_context(rows)}")
+    return llm_stream.stream_text(
+        client, model=s["model"], max_tokens=2000, system=SYSTEM_PROMPT,
+        output_config={"effort": "low"},
+        betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+        messages=[{"role": "user", "content": user}])
+
+
 def explain(profile, topic, passages, rows):
     """Calls the LLM. Returns (text, None) or (None, reason it is unavailable).
 

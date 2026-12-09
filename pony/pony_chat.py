@@ -305,7 +305,9 @@ one reason it may fit). If a resume summary is given, use it only to explain fit
 personal contact details. Do not invent awards that are not in the listings."""
 
 
-def _llm_reply(question, prof_line, rows, passages, history):
+def _llm_reply(question, prof_line, rows, passages, history, live=None):
+    """live: optional function that shows the answer while it is written. It gets the pieces and returns
+    the full text (or None if it failed)."""
     s = config.llm_settings()
     if not s["api_key"]:
         return None
@@ -318,10 +320,13 @@ def _llm_reply(question, prof_line, rows, passages, history):
                 f"{prof_line or 'not given'}\nQuestion: {question}\n\nGUIDE PASSAGES:\n{guide or '(none)'}\n\n"
                 f"MATCHING LISTINGS FROM THE CATALOG (found by SQL, best first):\n"
                 f"{assistant._listing_context(rows[:6])}")
-        resp = client.beta.messages.create(
-            model=s["model"], max_tokens=900, system=LLM_SYSTEM, output_config={"effort": "low"},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-            messages=[{"role": "user", "content": user}])
+        request = dict(model=s["model"], max_tokens=900, system=LLM_SYSTEM, output_config={"effort": "low"},
+                       betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+                       messages=[{"role": "user", "content": user}])
+        if live is not None:
+            from . import llm_stream
+            return (live(llm_stream.stream_text(client, **request)) or "").strip() or None
+        resp = client.beta.messages.create(**request)
         if resp.stop_reason == "refusal":
             return None
         text = "".join(b.text for b in resp.content if b.type == "text").strip()
@@ -330,7 +335,7 @@ def _llm_reply(question, prof_line, rows, passages, history):
         return None
 
 
-def reply(message, state, resume=None, lk=None):
+def reply(message, state, resume=None, lk=None, live=None):
     """One turn. state is a dict kept in the visitor's session (filters, profile line, history).
 
     resume: optional (filename, bytes). Returns {"text", "rows", "source", "profile"}; never raises."""
@@ -373,7 +378,7 @@ def reply(message, state, resume=None, lk=None):
     passages = _rag(message, class_year) if (is_how or not rows) else _rag(message, class_year, k=1)
     history = state.setdefault("history", [])
     prof_line = profile_summary(prof) if prof else None
-    text = _llm_reply(message, prof_line, rows, passages, history)
+    text = _llm_reply(message, prof_line, rows, passages, history, live=live)
     source = "ai" if text else "rules"
     if text:
         if intro:
