@@ -128,8 +128,10 @@ def main():
           not any(w in schema for w in ("TABLE users", "saved_scholarships", "suggestions",
                                         "password_hash", "created_by")))
 
-    # Every allowed table really exists in schema.sql (so the allowlist and the database agree).
-    ddl = (ROOT / "sql" / "schema.sql").read_text()
+    # Every allowed table really exists in schema.sql or academic_catalog.sql (so the allowlist and the
+    # database agree).
+    ddl = (ROOT / "sql" / "schema.sql").read_text() + (ROOT / "sql" / "academic_catalog.sql").read_text().replace(
+        "CREATE TABLE IF NOT EXISTS ", "CREATE TABLE ")
     check("allowlist matches schema.sql", all(f"CREATE TABLE {t} (" in ddl for t in sql_chat.ALLOWED_TABLES)
           and all(f"CREATE TABLE {t} (" in ddl for t in sql_chat.PRIVATE_TABLES))
 

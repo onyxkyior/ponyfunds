@@ -39,7 +39,7 @@ QUESTIONS_PER_SESSION = 20  # keeps one visitor from spending the whole API budg
 ALLOWED_TABLES = {
     "scholarships", "scholarship_levels", "scholarship_schools", "scholarship_programs",
     "award_criteria", "scholarship_interests", "schools", "programs", "class_levels",
-    "funding_types", "interests", "listing_details",
+    "funding_types", "interests", "listing_details", "listing_citizenship",
 }
 # Named here only so the error message can say why they are refused.
 PRIVATE_TABLES = {"users", "user_interests", "saved_scholarships", "suggestions"}
@@ -90,6 +90,7 @@ CURRENT_STUDENT_QUESTIONS = [
     "I'm a current Cox MSBA student. Which opportunities explicitly say I can apply?",
     "Which opportunities can help with tuition, and which only reimburse travel or project expenses?",
     "Which opportunities are accepting applications now, and how do I apply?",
+    "I'm an international student. Which opportunities can I apply for?",
 ]
 STATUS_ORDER = "FIELD(d.cycle_status, 'open', 'upcoming', 'recurring_unconfirmed', 'unknown', 'closed')"
 STATUS_WORDS = {"open": "accepting applications", "upcoming": "upcoming, not open yet",
@@ -150,6 +151,19 @@ WHERE s.is_sample = 0
   AND d.cycle_status = 'open'
   AND (s.deadline IS NULL OR s.deadline >= CURDATE())
 ORDER BY s.deadline IS NULL, s.deadline, s.title"""
+
+_INTL_SQL = """SELECT s.title AS Opportunity, c.intl_access AS "Citizenship rule",
+       c.citizenship_rule AS "Who it is for", c.evidence AS "What the source says", c.note AS Note,
+       d.cycle_status AS Status, d.eligible_levels_source AS Level, c.checked_on AS "Checked on",
+       s.info_url AS "Official source"
+FROM scholarships s
+JOIN listing_details d ON d.scholarship_id = s.scholarship_id
+JOIN listing_citizenship c ON c.source_key = d.source_key
+WHERE s.is_sample = 0
+  AND d.shown_to_students = 1
+  AND d.personal_aid = 1
+ORDER BY FIELD(c.intl_access, 'For international applicants', 'Open to all citizenships',
+               'No citizenship rule listed', 'U.S. status required'), s.title"""
 
 
 def _fmt_day(v):
@@ -260,6 +274,32 @@ def _summarize_open(cols, rows):
     return "\n".join(out)
 
 
+def _summarize_intl(cols, rows):
+    if not rows:
+        return "I couldn't find citizenship rules in the catalog yet."
+    g = {}
+    for r in rows:
+        g.setdefault(r["Citizenship rule"], []).append(r)
+    out = []
+    made, open_, none, us = (g.get(k, []) for k in ("For international applicants", "Open to all citizenships",
+                                                    "No citizenship rule listed", "U.S. status required"))
+    if made or open_:
+        out.append("**Your strongest options** (the official page says international students can get them):")
+        for r in made + open_:
+            out.append(f"- {_link(r['Opportunity'], r['Official source'])}: {r['Who it is for'].rstrip('.')}. "
+                       f"Source: \"{r['What the source says']}\"")
+    if none:
+        out.append(f"\n**{len(none)} more list no citizenship rule** on their official page, so they may be open to "
+                   "you. That is not a promise: ask the office before you apply. Examples: " + "; ".join(
+                       _link(r["Opportunity"], r["Official source"]) for r in none[:8]) + (" and more." if len(none) > 8 else "."))
+    if us:
+        out.append(f"\n**{len(us)} need U.S. citizenship, residency or work status**, so skip these: " + "; ".join(
+            f"{_link(r['Opportunity'], r['Official source'])} ({r['Who it is for']})" for r in us) + ".")
+    out.append(f"\nWe read each official page on {_fmt_day(rows[0]['Checked on'])}. For visa and work questions, "
+               "ask SMU International Student and Scholar Services (intloffice@smu.edu).")
+    return "\n".join(out)
+
+
 DEMO_PLANS.update({
     CURRENT_STUDENT_QUESTIONS[0]: {"sql": _GRAD_SQL, "summarize": _summarize_grad,
         "explanation": "Finds real opportunities for continuing students whose source names graduate, doctoral, or "
@@ -272,6 +312,9 @@ DEMO_PLANS.update({
     CURRENT_STUDENT_QUESTIONS[3]: {"sql": _OPEN_SQL, "summarize": _summarize_open,
         "explanation": "Finds real opportunities recorded as accepting applications on the date checked, with how "
                        "to apply and the official link."},
+    CURRENT_STUDENT_QUESTIONS[4]: {"sql": _INTL_SQL, "summarize": _summarize_intl,
+        "explanation": "Joins every real opportunity to its citizenship rule (read from the official page) and "
+                       "puts the ones open to international students first, with the page's own words."},
 })
 
 # Safety demonstrations: queries Pony Funds must refuse (shown on the page as tests).
@@ -451,8 +494,11 @@ def schema_for_prompt():
     Private tables and blocked columns are left out, so the AI never learns they exist.
     """
     text = SCHEMA_FILE.read_text(encoding="utf-8")
+    extra = SCHEMA_FILE.with_name("academic_catalog.sql")       # listing_citizenship lives here
+    if extra.exists():
+        text += "\n" + extra.read_text(encoding="utf-8")
     out = []
-    for m in re.finditer(r"CREATE TABLE (\w+) \((.*?)\n\) ENGINE", text, re.S):
+    for m in re.finditer(r"CREATE TABLE (?:IF NOT EXISTS )?(\w+) \(((?:(?!CREATE TABLE).)*?)\n\) ENGINE", text, re.S):
         name, body = m.group(1), m.group(2)
         if name not in ALLOWED_TABLES:
             continue
@@ -495,6 +541,12 @@ GUIDANCE = """Meaning of the data:
 - "Accepting applications now" means listing_details.cycle_status = 'open' (and the deadline, if any, has
   not passed). 'upcoming' = announced but not open; 'recurring_unconfirmed' = usually recurs, this cycle not
   confirmed; 'unknown' = not verified. Never treat those as open, and never as closed.
+- listing_citizenship has one row per real listing (join listing_citizenship.source_key =
+  listing_details.source_key): intl_access ('For international applicants', 'Open to all citizenships',
+  'No citizenship rule listed', 'U.S. status required'), citizenship_rule (short label), evidence (the official
+  page's words), source_url, note, checked_on. 'No citizenship rule listed' means the page names none; it is
+  NOT a confirmation that international students qualify. For international or visa questions, exclude
+  'U.S. status required' and put 'For international applicants' and 'Open to all citizenships' first.
 - When listing awards, always return scholarships.info_url (the official source) so the student can check it."""
 
 SYSTEM_PROMPT = f"""You turn a student's or staff member's question about the Pony Funds scholarship

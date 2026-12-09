@@ -718,8 +718,17 @@ def answer(message, previous=None, use_llm=True, lk=None):
         notes.append(f"I don't know a program called “{filters['unknown_program']}” in our SMU program "
                      "list, so I searched without it. Try a school name (like Cox or Lyle) or browse all programs.")
     if filters["international"]:
-        notes.append("Our catalog does not record citizenship or visa rules yet. Check each award's official "
-                     "page, or ask the Knowledge Assistant about eligibility terms.")
+        before = len(res["rows"])
+        res["rows"] = repo.intl_sorted([r for r in res["rows"] if r.get("intl_access") != repo.INTL_US])
+        res["broader"] = [r for r in res["broader"] if r.get("intl_access") != repo.INTL_US]
+        cut = before - len(res["rows"])
+        known = sum(1 for r in res["rows"] if r.get("intl_access") in (repo.INTL_FOR, repo.INTL_OPEN))
+        notes.append((f"I left out {cut} award(s) whose official page asks for U.S. citizenship, residency or work "
+                      "status. " if cut else "") +
+                     (f"{known} below say on their official page that international students can get them, so they "
+                      "come first. " if known else "") +
+                     "The rest list no citizenship rule, so confirm with the office. The International Students "
+                     "page has the full list.")
     if filters["need"] and not any("financial need" in " ".join(r["_why"]) for r in res["rows"]):
         notes.append("None of the matching listings mention financial need. SMU's financial aid office handles "
                      "need-based aid; the awards below match your other choices.")

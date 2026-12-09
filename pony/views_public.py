@@ -33,6 +33,8 @@ def home():
         st.switch_page(common.page("match"))
     if b2.button("Browse all funding", key="home-browse", width="stretch", icon=":material/list:"):
         st.switch_page(common.page("find"))
+    st.page_link(common.page("intl"), label="International student? See the funding you can actually get →",
+                 icon=":material/public:")
     st.markdown("<span class='pf-muted'>For the class demo: </span>", unsafe_allow_html=True)
     d1, d2, d3, d4 = st.columns(4)
     d1.page_link(common.page("insights"), label="Insights (charts, SQL)", icon=":material/insights:")
@@ -424,9 +426,14 @@ def find_scholarships():
         with g2:
             tuition_only = st.checkbox("Only funding that can help pay tuition", key="f_tuition",
                                        help="Hides wages, stipends, travel reimbursements, and emergency grants.")
+            intl_only = st.checkbox("I'm an international student", key="f_intl",
+                                    help="Hides awards whose official page asks for U.S. citizenship, residency or "
+                                         "work status. See the International Students page for more.")
     # The catalog filters are SQL; eligibility is the same rule-by-rule check as Find funding for me.
     rows = repo.search_catalog(text=text, types=types, include_past=include_past, interests=tags, methods=methods,
                                app_statuses=app_statuses, tuition_only=tuition_only)
+    if intl_only:
+        rows = repo.intl_sorted([r for r in rows if r.get("intl_access") != repo.INTL_US])
     st.subheader("2. Results")
     if rows and all(r["is_sample"] for r in rows):
         st.markdown('<div class="pf-notice">These are <b>fictional sample listings</b> made up for our class demo. '

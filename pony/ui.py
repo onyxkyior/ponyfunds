@@ -152,6 +152,12 @@ CSS = """
   .pf-keyfacts span {color:var(--pf-muted); font-size:12px; text-transform:uppercase; letter-spacing:.4px; padding-top:3px;}
   .pf-group {display:block; width:fit-content; margin:4px 0 2px; font-size:14px;}
   @media (max-width: 640px) { .pf-keyfacts {grid-template-columns:86px 1fr;} }
+  .pf-intl-facts {display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin:8px 0 16px;}
+  .pf-intl-fact {border:1px solid var(--pf-line); border-top:3px solid var(--pf-blue); border-radius:8px;
+                 padding:10px 12px; background:var(--pf-soft); color:var(--pf-body);}
+  .pf-intl-fact b {color:var(--pf-ink); display:block; margin-bottom:4px;}
+  .pf-intl-fact a {display:inline-block; margin-top:6px; color:var(--pf-blue); font-size:0.9em;}
+  .pf-intl-list li {margin-bottom:6px;}
   .pf-details {margin:8px 0 4px; padding:8px 12px; border-left:3px solid var(--pf-blue); background:var(--pf-soft);}
   .pf-details div {margin:2px 0;}
   .pf-title {font-size:20px; font-weight:700; color:var(--pf-ink); margin:2px 0 0 0;}
@@ -389,7 +395,8 @@ def details_html(r):
             ("Application status", status),
             ("How to apply", r.get("application_route")),
             ("Notes", r.get("cycle_notes")),
-            ("Master's and professional students", r["masters_eligibility"])]
+            ("Master's and professional students", r["masters_eligibility"]),
+            ("International students", citizenship_text(r))]
     if not r.get("personal_aid", 1):
         rows.insert(0, ("Who receives the money", "A student organization, not an individual student"))
     if r.get("shown_to_students") == 0:
@@ -405,6 +412,36 @@ def details_html(r):
     checked = f"{e(r['source_key'])} · checked {short_date(r.get('checked_on'))}" if r.get("checked_on") else ""
     foot = " &middot; ".join(x for x in [checked] + links if x)
     return f'<div class="pf-details">{body}<div class="pf-muted">{foot}</div></div>'
+
+
+INTL_BADGE = {"For international applicants": ("open", "For international students"),
+              "Open to all citizenships": ("open", "Open to international students")}
+
+
+def citizenship_text(r):
+    """What the official page says about citizenship or visa status, in plain words (empty if not checked)."""
+    a = r.get("intl_access")
+    if not a:
+        return ""
+    if a == "No citizenship rule listed":
+        text = "The official page lists no citizenship rule. That is not a promise, so confirm with the office."
+    else:
+        text = (r.get("citizenship_rule") or a) + (f'. The page says: "{r["citizenship_evidence"]}"'
+                                                  if r.get("citizenship_evidence") else "")
+    if r.get("citizenship_note"):
+        text += " " + r["citizenship_note"]
+    return text
+
+
+def intl_badge_html(r):
+    a = r.get("intl_access")
+    if a in INTL_BADGE:
+        cls, text = INTL_BADGE[a]
+    elif a == "U.S. status required":
+        cls, text = "notopen", r.get("citizenship_rule") or "U.S. status required"
+    else:
+        return ""
+    return f'<span class="pf-badge {cls}">{html.escape(text)}</span>'
 
 
 GROUP_STYLE = {"Made for your program": "open", "For your school": "open", "Open to all SMU students": "open",
@@ -457,6 +494,7 @@ def listing_card(r, key, saved_status=None, on_save=None, on_track=None, focus=F
             badges += '<span class="pf-badge sample">Sample listing</span>'
         if r.get("eligibility_status") == "Needs verification":
             badges += '<span class="pf-badge verify">Eligibility needs verification</span>'
+        badges += intl_badge_html(r)
         if saved_status:
             badges += f'<span class="pf-badge saved">In my list: {e(saved_status)}</span>'
         if focus:

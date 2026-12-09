@@ -191,6 +191,7 @@ def main():
         for h in ("localhost", "127.0.0.1", "::1"):
             cur.execute(f"GRANT SELECT ({READER_COLUMNS}) ON `{db_name}`.`scholarships` TO '{app_user}_ro'@'{h}'")
             for t in ("scholarship_levels", "scholarship_schools", "scholarship_programs", "listing_details",
+                      "listing_citizenship",
                       "award_criteria", "scholarship_interests", "funding_types", "class_levels", "interests",
                       "schools", "programs"):
                 cur.execute(f"GRANT SELECT ON `{db_name}`.`{t}` TO '{app_user}_ro'@'{h}'")

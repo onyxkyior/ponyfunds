@@ -4,7 +4,7 @@ Run locally:  streamlit run streamlit_app.py
 """
 import streamlit as st
 
-from pony import auth, ui, views_admin as va, views_insights as vi, views_match as vm, views_public as vp, views_student as vs
+from pony import auth, ui, views_admin as va, views_insights as vi, views_international as vintl, views_match as vm, views_public as vp, views_student as vs
 
 st.set_page_config(page_title="Pony Funds", page_icon="assets/favicon.svg", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -57,6 +57,7 @@ pages = {
     "home": st.Page(vp.home, title="Home", url_path="home", default=True),
     "find": st.Page(vp.find_scholarships, title="Scholarship Explorer", url_path="find"),
     "match": st.Page(vm.match_me, title="Match Me", url_path="match"),
+    "intl": st.Page(vintl.international_page, title="International Students", url_path="international"),
     "how": st.Page(vp.how_it_works, title="How it works", url_path="how-it-works"),
     "insights": st.Page(vi.insights_page, title="Insights", url_path="insights"),
     "assistant": st.Page(vp.scholarship_assistant, title="Knowledge Assistant", url_path="assistant"),
@@ -72,8 +73,9 @@ pages = {
 }
 st.session_state["_pages"] = pages
 
-# The eight main pages are in the top navigation; smaller pages sit under "More".
-public = [pages["home"], pages["find"], pages["match"], pages["insights"], pages["ask"], pages["assistant"]]
+# The main pages are in the top navigation; smaller pages sit under "More".
+public = [pages["home"], pages["find"], pages["match"], pages["intl"], pages["insights"], pages["ask"],
+          pages["assistant"]]
 more = [pages["how"], pages["suggest"], pages["account"]]
 if user is None:
     nav = {"": public, "More": more}

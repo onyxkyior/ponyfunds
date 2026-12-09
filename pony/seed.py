@@ -23,6 +23,9 @@ SEED = ROOT / "data" / "pony_funds_smu_seed.csv"
 # 25 new opportunities (PF-040 .. PF-073) and 9 checked replacements for rows already in the seed.
 BATCH_NEW = ROOT / "data" / "pony_funds_fellowships_new.csv"
 BATCH_UPDATES = ROOT / "data" / "pony_funds_fellowships_updates.csv"
+# Dec 8, 2026: awards for international students (PF-074 .. PF-077), each from an official SMU page that
+# names who can get it. Same columns as the seed sheet.
+BATCH_INTL = ROOT / "data" / "international_listings.csv"
 TEMPLATE = ROOT / "data" / "import_template.csv"
 OUT_IMPORT = ROOT / "data" / "seed_import.csv"
 OUT_DETAILS = ROOT / "data" / "seed_details.csv"
@@ -42,7 +45,9 @@ LEVEL_OVERRIDES = {"PF-004": "Junior;Senior",            # "Upper-class BBA stud
                    "PF-036": "Sophomore;Junior",         # "Sophomore or junior"
                    "PF-037": "Junior",                   # "Apply during undergraduate junior ... year"
                    "PF-062": "Masters",                  # "pursuing a master's degree in ..."
-                   "PF-070": "Masters", "PF-071": "Masters"}                  # "Applicants to any SMU Cox MS program"
+                   "PF-070": "Masters", "PF-071": "Masters",
+                   "PF-074": "Freshman",                 # "first-year applicants"
+                   "PF-076": "Masters", "PF-077": "Masters"}  # LL.M. for Foreign Law School Graduates                  # "Applicants to any SMU Cox MS program"
 TYPE = {"Scholarship": "Scholarship", "External scholarship": "Scholarship", "Scholarship application pool": "Scholarship",
         "Grant": "Grant", "Emergency aid": "Grant", "Travel grant": "Grant", "Research grant": "Grant",
         "Project grant": "Grant", "Internship grant": "Grant", "Organization grant": "Grant",
@@ -66,13 +71,17 @@ METHOD = {"PF-009": ("Department nomination", "Your Ph.D. department (ask the di
           "PF-042": ("Department nomination", "Your Ph.D. department (one nominee per department)"),
           "PF-056": ("Department nomination", "Graduate Program in Religious Studies Steering Committee"),
           "PF-068": ("Department nomination", "Mathematics graduate program"),
-          "PF-065": ("Unconfirmed", ""), "PF-066": ("Unconfirmed", "")}
+          "PF-065": ("Unconfirmed", ""), "PF-066": ("Unconfirmed", ""),
+          "PF-077": ("Unconfirmed", "")}   # the Law page does not say how to apply
 # How an applicant is considered automatically (admission_trigger), from application_route.
 TRIGGER = {"PF-045": "Applying to the SMU Economics Ph.D. program",
            "PF-067": "The Mathematics Ph.D. application (explain what you know about Richard Haberman's work)",
            "PF-070": "Applying to any SMU Cox MS program",
            "PF-071": "Answering Yes to ambassador consideration on the Cox MS application",
-           "PF-073": "The Meadows audition or portfolio for admission"}
+           "PF-073": "The Meadows audition or portfolio for admission",
+           "PF-074": "Applying to SMU as a first-year student",
+           "PF-075": "Admission to a Dallas-based Perkins degree program",
+           "PF-076": "The LL.M. admission application"}
 # (administering_school, eligible_schools, eligible_programs) only where the seed names the school.
 SCHOOL = {"PF-003": ("MOODY", "", ""), "PF-004": ("COX", "COX", "COX:BBA"), "PF-008": ("DEDMAN", "DEDMAN", ""),
           "PF-009": ("MOODY", "", ""), "PF-010": ("MOODY", "", ""), "PF-011": ("DEDMAN", "", ""),
@@ -89,12 +98,15 @@ SCHOOL = {"PF-003": ("MOODY", "", ""), "PF-004": ("COX", "COX", "COX:BBA"), "PF-
           "PF-065": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"), "PF-066": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"),
           "PF-067": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"), "PF-068": ("DEDMAN", "DEDMAN", "DEDMAN:PHD-MATH"),
           "PF-069": ("DEDMAN", "DEDMAN", ""), "PF-070": ("COX", "COX", ""), "PF-071": ("COX", "COX", ""),
-          "PF-072": ("LYLE", "LYLE", ""), "PF-073": ("MEADOWS", "MEADOWS", "")}
+          "PF-072": ("LYLE", "LYLE", ""), "PF-073": ("MEADOWS", "MEADOWS", ""),
+          "PF-075": ("PERKINS", "PERKINS", ""), "PF-076": ("LAW", "LAW", "LAW:LLM"),
+          "PF-077": ("LAW", "LAW", "LAW:LLM")}
 # What the money pays for, from funding_use. "Education" stays "Not stated" for tuition: the seed
 # does not split tuition from other education costs.
 PAYS = {"Tuition": ("Tuition and fees", "Yes"), "Tuition and education expenses": ("Tuition and fees", "Yes"),
         "Taos tuition and possible room/board": ("Tuition and fees", "Yes"),
         "Tuition, insurance and stipend": ("Tuition waiver and stipend", "Yes"),
+        "Tuition, fees and living stipend": ("Tuition waiver and stipend", "Yes"),
         "Education": ("General education costs", "Not stated"), "Seminary education": ("General education costs", "Not stated"),
         "Study abroad": ("Study abroad costs", "Not stated"),
         "Credit-bearing study or internship abroad": ("Study abroad costs", "Not stated"),
@@ -121,6 +133,8 @@ MASTERS = {"PF-002": "Names professional/master's students",   # "Professional s
            "PF-001": "Any graduate student", "PF-006": "Any graduate student", "PF-007": "Any graduate student",
            "PF-008": "Any graduate student", "PF-019": "Any graduate student", "PF-020": "Any graduate student",
            "PF-039": "Any graduate student",
+           "PF-075": "Names professional/master's students",   # any Dallas-based Perkins degree
+           "PF-076": "Names professional/master's students", "PF-077": "Names professional/master's students",  # LL.M.
            "PF-003": "Unclear",   # "confirm Cox participation with administrator"
            "PF-011": "Unclear",   # "Graduate program scope should be confirmed"
            "PF-023": "Unclear", "PF-024": "Unclear", "PF-025": "Unclear", "PF-026": "Unclear", "PF-032": "Unclear"}
@@ -132,8 +146,8 @@ TAGS = {"Research": ["PF-008", "PF-009", "PF-010", "PF-011", "PF-012", "PF-013",
         "Community Service": ["PF-007", "PF-020"], "STEM": ["PF-015", "PF-036"]}
 for _tag, _ids in {"Research": ["PF-045", "PF-046", "PF-052", "PF-056", "PF-057", "PF-061", "PF-064", "PF-068",
                                 "PF-069"],
-                   "Public Service": ["PF-054", "PF-061"], "Arts": ["PF-053", "PF-064", "PF-073"],
-                   "Business": ["PF-063", "PF-070", "PF-071"], "Law": ["PF-054"],
+                   "Public Service": ["PF-054", "PF-061"], "Law": ["PF-054", "PF-076", "PF-077"], "Arts": ["PF-053", "PF-064", "PF-073"],
+                   "Business": ["PF-063", "PF-070", "PF-071"],
                    "STEM": ["PF-065", "PF-066", "PF-067", "PF-068", "PF-072"], "Engineering": ["PF-072"],
                    "First-Generation": ["PF-052"], "Study Abroad": ["PF-057"]}.items():
     TAGS.setdefault(_tag, []).extend(_ids)
@@ -257,8 +271,10 @@ def read_seed(path=SEED):
             if k not in by_id:
                 raise ValueError(f"update row {k} is not in the seed sheet")
             rows[by_id[k]] = u
-    if BATCH_NEW.exists():
-        for n in _read(BATCH_NEW):
+    for batch in (BATCH_NEW, BATCH_INTL):
+        if not batch.exists():
+            continue
+        for n in _read(batch):
             k = n["opportunity_id"].strip()
             if k in by_id:
                 raise ValueError(f"new row {k} already exists; put it in the updates sheet")
@@ -271,7 +287,7 @@ def version():
     """Fingerprint of everything that decides the imported listings, so a changed sheet loads once."""
     import hashlib
     h = hashlib.sha1()
-    for p in (SEED, BATCH_NEW, BATCH_UPDATES, Path(__file__)):
+    for p in (SEED, BATCH_NEW, BATCH_UPDATES, BATCH_INTL, Path(__file__)):
         h.update(p.read_bytes() if p.exists() else b"")
     return h.hexdigest()[:12]
 

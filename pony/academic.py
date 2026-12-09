@@ -24,8 +24,8 @@ def _version():
                  "legacy_bridge.csv", "unresolved_reference.csv"):
         p = DATA / name
         h.update(p.read_bytes() if p.exists() else b"")
-    lc = ROOT / "data" / "listing_conditions.csv"
-    h.update(lc.read_bytes() if lc.exists() else b"")
+    for lc in (ROOT / "data" / "listing_conditions.csv", ROOT / "data" / "listing_citizenship.csv"):
+        h.update(lc.read_bytes() if lc.exists() else b"")
     return f"{CATALOG_YEAR}:{h.hexdigest()[:12]}"
 
 
@@ -136,6 +136,22 @@ def load(cur):
                            condition_gate = VALUES(condition_gate), missing_fact = VALUES(missing_fact)""",
                     [(c["source_key"], c["decisive_condition"], int(c["condition_gate"]), c["missing_fact"] or None)
                      for c in conds])
+    cit = ROOT / "data" / "listing_citizenship.csv"
+    if cit.exists():
+        with open(cit, encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        cur.executemany("""INSERT INTO listing_citizenship (source_key, intl_access, citizenship_rule, evidence,
+                               source_url, note, checked_on)
+                           VALUES (%s, %s, %s, %s, %s, %s, %s)
+                           ON DUPLICATE KEY UPDATE intl_access = VALUES(intl_access),
+                               citizenship_rule = VALUES(citizenship_rule), evidence = VALUES(evidence),
+                               source_url = VALUES(source_url), note = VALUES(note), checked_on = VALUES(checked_on)""",
+                        [(c["source_key"], c["intl_access"], c["citizenship_rule"] or None, c["evidence"] or None,
+                          c["source_url"], c["note"] or None, c["checked_on"]) for c in rows])
+        keep = [c["source_key"] for c in rows]
+        if keep:     # a row taken out of the file is taken out of the table
+            cur.execute("DELETE FROM listing_citizenship WHERE source_key NOT IN (" + ", ".join(["%s"] * len(keep)) + ")",
+                        keep)
     cur.execute("""INSERT INTO app_meta (meta_key, meta_value) VALUES ('academic_catalog_version', %s)
                    ON DUPLICATE KEY UPDATE meta_value = VALUES(meta_value)""", (CATALOG_VERSION,))
     for t, n in before.items():

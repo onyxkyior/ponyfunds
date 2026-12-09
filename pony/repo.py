@@ -76,6 +76,15 @@ def attach_criteria(rows):
         r["decisive_condition"] = c["decisive_condition"] if c else None
         r["condition_gate"] = int(c["condition_gate"]) if c else 0
         r["missing_fact"] = c["missing_fact"] if c else None
+    cits = listing_citizenship()
+    for r in rows:
+        c = cits.get(r.get("source_key") or "")
+        r["intl_access"] = c["intl_access"] if c else None
+        r["citizenship_rule"] = c["citizenship_rule"] if c else None
+        r["citizenship_evidence"] = c["evidence"] if c else None
+        r["citizenship_source"] = c["source_url"] if c else None
+        r["citizenship_note"] = c["note"] if c else None
+        r["citizenship_checked_on"] = c["checked_on"] if c else None
     return rows
 
 
@@ -84,6 +93,26 @@ def listing_conditions():
     try:
         return {c["source_key"]: c for c in db.fetch_all(
             "SELECT source_key, decisive_condition, condition_gate, missing_fact FROM listing_conditions")}
+    except Exception:       # table not created yet on an old database
+        return {}
+
+
+INTL_FOR, INTL_OPEN, INTL_NONE, INTL_US = ("For international applicants", "Open to all citizenships",
+                                         "No citizenship rule listed", "U.S. status required")
+INTL_ORDER = {INTL_FOR: 0, INTL_OPEN: 1, INTL_NONE: 2, None: 3, INTL_US: 4}
+
+
+def intl_sorted(rows):
+    """Keeps the order otherwise, but puts awards the official page opens to international students first."""
+    return sorted(rows, key=lambda r: INTL_ORDER.get(r.get("intl_access"), 3))
+
+
+def listing_citizenship():
+    """source_key -> who can get the listing by citizenship or visa status (listing_citizenship table)."""
+    try:
+        return {c["source_key"]: c for c in db.fetch_all(
+            "SELECT source_key, intl_access, citizenship_rule, evidence, source_url, note, checked_on "
+            "FROM listing_citizenship")}
     except Exception:       # table not created yet on an old database
         return {}
 

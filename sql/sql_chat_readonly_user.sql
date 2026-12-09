@@ -30,6 +30,7 @@ GRANT SELECT ON ponyfunds.scholarship_programs  TO 'ponyfunds_reader'@'%';
 GRANT SELECT ON ponyfunds.scholarship_interests TO 'ponyfunds_reader'@'%';
 GRANT SELECT ON ponyfunds.award_criteria        TO 'ponyfunds_reader'@'%';
 GRANT SELECT ON ponyfunds.listing_details       TO 'ponyfunds_reader'@'%';
+GRANT SELECT ON ponyfunds.listing_citizenship   TO 'ponyfunds_reader'@'%';
 
 -- Every scholarships column except created_by (which admin added the listing).
 GRANT SELECT (scholarship_id, title, provider, funding_type, description, award_amount, deadline,

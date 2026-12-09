@@ -62,8 +62,8 @@ check("Counts: 'Accepting applications now' is the open slice of the same popula
       and 0 < len(accepting) < len(current), (len(accepting), len(current)))
 check("Counts: Insights summary counts the same listings (hidden jobs left out)",
       int(summary["open_awards"]) == len(current) and hidden > 0, (summary["open_awards"], len(current), hidden))
-check("Counts: seed + Dec 7 fellowship sheet give 8 accepting of 52 current listings",
-      (len(accepting), len(current)) == (8, 52), (len(accepting), len(current)))
+check("Counts: seed + Dec 7 fellowship sheet + Dec 8 international awards give 9 accepting of 56 current listings",
+      (len(accepting), len(current)) == (9, 56), (len(accepting), len(current)))
 
 # ---- 2. Academic catalog -------------------------------------------------------------------------
 tables = ("academic_units", "credentials", "academic_programs", "program_aliases", "program_units",

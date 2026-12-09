@@ -114,6 +114,21 @@ CREATE TABLE IF NOT EXISTS listing_conditions (
     missing_fact       VARCHAR(120) NULL
 );
 
+-- Who can get each researched listing by citizenship or visa status, read from its official page
+-- (data/listing_citizenship.csv). Never guessed: "No citizenship rule listed" means the page names none,
+-- and evidence keeps the page's own words when it does.
+CREATE TABLE IF NOT EXISTS listing_citizenship (
+    source_key       VARCHAR(20)  NOT NULL PRIMARY KEY,   -- PF-001 ... (listing_details.source_key)
+    intl_access      ENUM('For international applicants','Open to all citizenships',
+                          'No citizenship rule listed','U.S. status required') NOT NULL,
+    citizenship_rule VARCHAR(120) NULL,                   -- short label, e.g. "U.S. citizens or nationals only"
+    evidence         VARCHAR(300) NULL,                   -- the official page's words
+    source_url       VARCHAR(500) NOT NULL,
+    note             VARCHAR(300) NULL,                   -- advice for international students
+    checked_on       DATE         NOT NULL,
+    KEY ix_citizenship_access (intl_access)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- Reference-file entries (university and graduate directories) that do not line up with the 2026-27
 -- registrar lists. Kept, never guessed: a person confirms each one against the school page.
 CREATE TABLE IF NOT EXISTS academic_reconciliation (
