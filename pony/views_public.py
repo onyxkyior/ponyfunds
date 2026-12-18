@@ -295,7 +295,7 @@ def _answer_block(ans, turn, saved, acts, latest):
     st.markdown("**What I understood:** " + " ".join(f'<span class="pf-badge type">{ui.html.escape(c)}</span>'
                                                   for c in chips), unsafe_allow_html=True)
     if ans["llm"] == "ok":
-        st.caption("Claude helped read your question; every filter was checked against the database.")
+        st.caption("Gemini helped read your question; every filter was checked against the database.")
     n = len(ans["rows"])
     if n and ans.get("profile_mode"):
         from collections import Counter
@@ -602,7 +602,7 @@ def ask_catalog():
              "and shows you the answer, the query, and the rows it found.")
     has_key = bool(config.llm_settings()["api_key"])
     if not has_key:
-        st.info("The AI is off right now because no Anthropic API key is set, so typed questions can't be answered. "
+        st.info("The AI is off right now because no Gemini API key is set, so typed questions can't be answered. "
                 "The example questions below still work: they use queries written ahead of time and go "
                 "through the same safety check and read-only run.")
     st.markdown("**Questions current SMU students ask**")
@@ -651,7 +651,7 @@ def ask_catalog():
         st.markdown('<span class="pf-badge sample">Demo query, written ahead of time (not AI)</span>',
                     unsafe_allow_html=True)
     elif res.get("source") == "ai" and res["status"] == "ok":
-        st.markdown('<span class="pf-badge type">Written by Claude just now, then checked</span>',
+        st.markdown('<span class="pf-badge type">Written by Gemini just now, then checked</span>',
                     unsafe_allow_html=True)
     if res["status"] == "ok":
         if res["summary"]:

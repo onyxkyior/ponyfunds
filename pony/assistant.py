@@ -18,7 +18,7 @@ from pathlib import Path
 import chromadb
 from chromadb import Documents, EmbeddingFunction, Embeddings
 
-from . import config, repo
+from . import config, llm, repo
 
 GUIDES_DIR = Path(__file__).resolve().parent.parent / "guides"
 DIM = 512
@@ -236,20 +236,13 @@ def explain(profile, topic, passages, rows):
     if not s["api_key"]:
         return None, "The AI explanation is turned off because no LLM API key is configured."
     try:
-        import anthropic
-        client = anthropic.Anthropic(api_key=s["api_key"], timeout=45.0, max_retries=1)
         guide = "\n".join(f"[G{i}] ({p['doc']} / {p['section']}) {p['text']}" for i, p in enumerate(passages, start=1))
         user = (f"Student's choices on screen: {profile}\nQuestion: {topic}\n\n"
                 f"GUIDE PASSAGES:\n{guide}\n\nMATCHING OPEN LISTINGS FROM THE CATALOG (found by SQL):\n"
                 f"{_listing_context(rows)}")
-        resp = client.beta.messages.create(
-            model=s["model"], max_tokens=2000, system=SYSTEM_PROMPT,
-            output_config={"effort": "low"},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-            messages=[{"role": "user", "content": user}])
-        if resp.stop_reason == "refusal":
-            return None, "The assistant could not answer this one."
-        text = "".join(b.text for b in resp.content if b.type == "text").strip()
+        text = llm.generate(SYSTEM_PROMPT, user, max_tokens=2000).strip()
         return (text, None) if text else (None, "The assistant returned an empty answer.")
+    except llm.Refused:
+        return None, "The assistant could not answer this one."
     except Exception as e:  # keep the page usable no matter what
         return None, f"The assistant is unavailable right now ({type(e).__name__})."

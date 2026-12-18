@@ -67,8 +67,8 @@ def auth_settings():
 
 def llm_settings():
     return {
-        "api_key": get("llm", "anthropic_api_key", "ANTHROPIC_API_KEY"),
-        "model": get("llm", "model", "PONY_LLM_MODEL", "claude-opus-5-5"),
+        "api_key": get("llm", "gemini_api_key", "GEMINI_API_KEY"),
+        "model": get("llm", "model", "PONY_LLM_MODEL", "gemini-flash-latest"),
     }
 
 

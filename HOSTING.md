@@ -109,14 +109,14 @@ Pony Funds records exactly the same history itself.
    demo_password = "A NEW PASSWORD FOR JESSICA, RAISSA AND MAYA"
 
    [llm]
-   anthropic_api_key = ""
-   model = "claude-opus-5-5"
+   gemini_api_key = ""
+   model = "gemini-flash-latest"
    ```
 
    * `demo_password` is the password for the logins `jessica`, `raissa` (admins) and `maya`
      (student) on the website. Use at least 10 characters, and **not** the password printed in
      SETUP.md: this site is public, and anyone with the admin password can edit the catalog.
-   * Have an Anthropic API key? Paste it between the quotes of `anthropic_api_key`.
+   * Have a free Gemini API key (aistudio.google.com)? Paste it between the quotes of `gemini_api_key`.
 5. Click **Save**, then **Deploy**. It installs for about 3 minutes.
 6. When it opens, the first visit shows *"Setting up the database for the first time"* for about a
    minute. Then the Home page appears with the listings. Done!

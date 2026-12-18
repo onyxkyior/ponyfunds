@@ -27,7 +27,7 @@ def check(name, ok, detail=""):
 # ---- 1. The one-command setup, run exactly as a student would (but into the test database) ----
 secrets_out = Path(tempfile.mkdtemp()) / "secrets.toml"
 env = {**os.environ, "PONY_SETUP_SECRETS_OUT": str(secrets_out), "PONY_APP_USER": TEST_USER,
-       "PONY_DB_NAME": TEST_DB, "PONY_DEMO_PASSWORD": DEMO_PW, "ANTHROPIC_API_KEY": "",
+       "PONY_DB_NAME": TEST_DB, "PONY_DEMO_PASSWORD": DEMO_PW, "GEMINI_API_KEY": "",
        "PONY_DATASET": "classic"}  # these checks use the fictional sample catalog
 os.environ["PONY_DATASET"] = "classic"
 env.pop("PONYFUNDS_SECRETS", None)
@@ -40,7 +40,7 @@ if run.returncode != 0:
     sys.exit(1)
 text = secrets_out.read_text()
 check("setup wrote a settings file with the app's own login, a cookie key, and no API key",
-      f'user = "{TEST_USER}"' in text and 'cookie_key = "' in text and 'anthropic_api_key = ""' in text)
+      f'user = "{TEST_USER}"' in text and 'cookie_key = "' in text and 'gemini_api_key = ""' in text)
 check("setup output never prints the MySQL root password",
       os.environ.get("PONY_ROOT_PASSWORD", "x-not-set") not in run.stdout or not os.environ.get("PONY_ROOT_PASSWORD"))
 

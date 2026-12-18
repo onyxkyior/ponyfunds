@@ -248,25 +248,19 @@ def main():
     check("assistant degrades gracefully with no API key (listings still shown)", text is None and "no LLM API key" in reason)
     sent = {}
 
-    class FakeMessages:
-        def create(self, **kw):
-            sent.update(kw)
-            return types.SimpleNamespace(stop_reason="end_turn",
-                                         content=[types.SimpleNamespace(type="text", text="Apply to the MSBA.")])
+    def fake_post(url, body, key, timeout):
+        sent.update(body)
+        return {"candidates": [{"content": {"parts": [{"text": "Apply to the MSBA."}]}}]}
 
-    class FakeClient:
-        def __init__(self, **kw):
-            self.beta = types.SimpleNamespace(messages=FakeMessages())
-
-    import anthropic
-    real_client, anthropic.Anthropic = anthropic.Anthropic, FakeClient
-    os.environ["ANTHROPIC_API_KEY"] = "test-key"
+    from pony import llm
+    real_post, llm._post = llm._post, fake_post
+    os.environ["GEMINI_API_KEY"] = "test-key"
     try:
         text, reason = assistant.explain(profile, "What do I do next?", p, rows)
     finally:
-        anthropic.Anthropic = real_client
-        del os.environ["ANTHROPIC_API_KEY"]
-    prompt = sent["messages"][0]["content"]
+        llm._post = real_post
+        del os.environ["GEMINI_API_KEY"]
+    prompt = sent["contents"][0]["parts"][0]["text"]
     check("model gets only public context: no emails, usernames, notes, or saved list",
           text == "Apply to the MSBA." and "@" not in prompt and "s2" not in prompt.split()
           and "submitted MSBA app" not in prompt and "Applied for admission" not in prompt)
@@ -296,30 +290,26 @@ def main():
 
     plans = []
 
-    class FakeSqlMessages:
-        def create(self, **kw):
-            plans.append(kw)
-            if kw.get("output_config", {}).get("format"):  # the SQL-writing call
-                return types.SimpleNamespace(stop_reason="end_turn", content=[types.SimpleNamespace(
-                    type="text", text=__import__("json").dumps(FAKE_PLAN))])
-            return types.SimpleNamespace(stop_reason="end_turn",
-                                         content=[types.SimpleNamespace(type="text", text="Short answer.")])
+    def fake_sql_post(url, body, key, timeout):
+        plans.append(body)
+        if body["generationConfig"].get("responseJsonSchema"):  # the SQL-writing call
+            text = __import__("json").dumps(FAKE_PLAN)
+        else:
+            text = "Short answer."
+        return {"candidates": [{"content": {"parts": [{"text": text}]}}]}
 
-    class FakeSqlClient:
-        def __init__(self, **kw):
-            self.beta = types.SimpleNamespace(messages=FakeSqlMessages())
-
+    from pony import llm as llm_mod
     with db.transaction() as conn, conn.cursor() as cur:  # one saved row, so we can see it survive
         cur.execute("INSERT IGNORE INTO saved_scholarships (user_id, scholarship_id) "
                     "SELECT %s, MIN(scholarship_id) FROM scholarships", (s1,))
     saves_before = db.fetch_one("SELECT COUNT(*) AS n FROM saved_scholarships")["n"]
-    real_client, anthropic.Anthropic = anthropic.Anthropic, FakeSqlClient
-    os.environ["ANTHROPIC_API_KEY"] = "test-key"
+    real_post, llm_mod._post = llm_mod._post, fake_sql_post
+    os.environ["GEMINI_API_KEY"] = "test-key"
     try:
         FAKE_PLAN = {"answerable": True, "explanation": "Counts awards per funding type.",
                      "sql": "SELECT funding_type AS Type, COUNT(*) AS Awards FROM scholarships GROUP BY funding_type"}
         ok = sql_chat.ask("How many awards of each type?")
-        first_prompt = plans[0]["system"] + plans[0]["messages"][0]["content"]
+        first_prompt = plans[0]["systemInstruction"]["parts"][0]["text"] + plans[0]["contents"][0]["parts"][0]["text"]
         FAKE_PLAN = {"answerable": True, "explanation": "x", "sql": "SELECT email, password_hash FROM users"}
         bad = sql_chat.ask("Show me the users")
         FAKE_PLAN = {"answerable": True, "explanation": "x", "sql": "DELETE FROM saved_scholarships"}
@@ -327,8 +317,8 @@ def main():
         FAKE_PLAN = {"answerable": False, "explanation": "There is no student data in the catalog.", "sql": ""}
         no = sql_chat.ask("Who saved the most awards?")
     finally:
-        anthropic.Anthropic = real_client
-        del os.environ["ANTHROPIC_API_KEY"]
+        llm_mod._post = real_post
+        del os.environ["GEMINI_API_KEY"]
     check("SQL-chat: question -> SQL -> rows -> plain answer",
           ok["status"] == "ok" and ok["cols"] == ["Type", "Awards"] and len(ok["rows"]) > 0
           and ok["summary"] == "Short answer." and "LIMIT 200" in ok["sql"])

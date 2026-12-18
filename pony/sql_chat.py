@@ -2,7 +2,7 @@
 
 How it works, in plain words:
 1. A person types a question in everyday English.
-2. An AI model (Anthropic's Claude) writes ONE read-only SELECT query. It only sees a
+2. An AI model (Google Gemini) writes ONE read-only SELECT query. It only sees a
    description of the public catalog tables, never any rows from the users,
    saved lists, or suggestions tables.
 3. Pony Funds checks that query BEFORE it runs (check_sql below):
@@ -26,7 +26,7 @@ import sqlglot
 from sqlglot import exp
 from sqlglot.errors import ParseError, TokenError
 
-from . import config, db
+from . import config, db, llm
 
 logging.getLogger("sqlglot").setLevel(logging.ERROR)  # refused SQL is reported on the page instead
 
@@ -65,7 +65,7 @@ EXAMPLE_QUESTIONS = [
 ]
 
 
-# Pre-written SQL for the six example questions, used when no API key is set (or Claude is down),
+# Pre-written SQL for the six example questions, used when no API key is set (or the AI is down),
 # so the demo always works. They still go through check_sql and the read-only run like any AI query.
 DEMO_PLANS = {
     EXAMPLE_QUESTIONS[0]: {"sql": "SELECT title AS Award, provider AS Provider, funding_type AS Type, award_amount AS Amount, deadline AS Deadline\nFROM scholarships\nWHERE award_amount IS NOT NULL AND (deadline IS NULL OR deadline >= CURDATE())\nORDER BY award_amount DESC\nLIMIT 10",
@@ -593,56 +593,30 @@ from the rows for each opportunity you name, as a Markdown link. If there are no
 verify an opportunity matching the question and suggest checking the official SMU pages."""
 
 
-def _client():
-    s = config.llm_settings()
-    if not s["api_key"]:
-        return None, s
-    import anthropic
-    return anthropic.Anthropic(api_key=s["api_key"], timeout=45.0, max_retries=1), s
-
-
-def _text(resp):
-    return "".join(b.text for b in resp.content if b.type == "text").strip()
-
-
 def write_sql(question):
     """Asks the model for SQL. Returns (dict with answerable/sql/explanation, None) or (None, reason)."""
-    client, s = _client()
-    if client is None:
-        return None, ("Ask the Catalog is turned off because no Anthropic API key is set. "
+    if not config.llm_settings()["api_key"]:
+        return None, ("Ask the Catalog is turned off because no Gemini API key is set. "
                       "An admin can add one under [llm] in secrets.toml.")
     try:
-        resp = client.beta.messages.create(
-            model=s["model"], max_tokens=4000,
-            system=SYSTEM_PROMPT.replace("{schema}", schema_for_prompt()),
-            output_config={"effort": "low",
-                           "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA}},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-            messages=[{"role": "user", "content": question}])
-        if resp.stop_reason == "refusal":
-            return None, "The AI could not answer this question."
-        return json.loads(_text(resp)), None
+        text = llm.generate(SYSTEM_PROMPT.replace("{schema}", schema_for_prompt()), question,
+                            max_tokens=4000, schema=OUTPUT_SCHEMA)
+        return json.loads(text), None
+    except llm.Refused:
+        return None, "The AI could not answer this question."
     except Exception as e:  # keep the page usable no matter what
         return None, f"The AI is unavailable right now ({type(e).__name__})."
 
 
 def summarize(question, cols, rows):
     """A short plain-English answer from the rows. Returns text or None (the table still shows)."""
-    client, s = _client()
-    if client is None:
+    if not config.llm_settings()["api_key"]:
         return None
     sample = [{c: (str(r[c]) if r[c] is not None else None) for c in cols} for r in rows[:50]]
     try:
-        resp = client.beta.messages.create(
-            model=s["model"], max_tokens=2000, system=SUMMARY_PROMPT,
-            output_config={"effort": "low"},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-            messages=[{"role": "user", "content":
-                       f"Question: {question}\nRows returned: {len(rows)} (first {len(sample)} shown)\n"
-                       f"{json.dumps(sample, default=str)}"}])
-        if resp.stop_reason == "refusal":
-            return None
-        return _text(resp) or None
+        return llm.generate(SUMMARY_PROMPT,
+                            f"Question: {question}\nRows returned: {len(rows)} (first {len(sample)} shown)\n"
+                            f"{json.dumps(sample, default=str)}", max_tokens=2000) or None
     except Exception:
         return None
 
@@ -660,7 +634,7 @@ def ask(question):
         plan = {"answerable": True, **DEMO_PLANS[question]}
         result["source"] = "demo"
     if plan is None:
-        result.update(status="off" if "no Anthropic API key" in (reason or "") else "error", message=reason)
+        result.update(status="off" if "no Gemini API key" in (reason or "") else "error", message=reason)
         return result
     result["sql"] = (plan.get("sql") or "").strip() or None
     if not plan.get("answerable") or not result["sql"]:
