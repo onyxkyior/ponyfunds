@@ -12,7 +12,7 @@ guides' and was written before the semantic search was first run. The questions 
 | Semantic, all-MiniLM-L6-v2 (now) | 20/20 | 18/20 | 38/40 | 30/40 |
 
 Still missed: "Who should vouch for me?" and "Is there a job on campus that helps cover grad school?"
-This measures which passages are found, not the wording of Claude's answers.
+This measures which passages are found, not the wording of the AI's answers.
 
 ## Dec 7, 2026 (round 3): shared program catalog, fellowship sheet, public sign-off
 

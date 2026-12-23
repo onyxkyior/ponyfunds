@@ -6,7 +6,7 @@ What it does in one turn:
   2. Finds matching opportunities in MySQL with the same forgiving search as the Scholarship
      Explorer (pony/smart_search.py: parameterized SQL, typo fixes, follow-ups).
   3. Retrieves the most relevant passages from the Pony Funds guides (RAG, pony/assistant.py).
-  4. Writes the reply. With an Anthropic API key, Claude writes it from ONLY those listings and
+  4. Writes the reply. With a Gemini API key, Gemini writes it from ONLY those listings and
      passages, citing [L1] / [G1]. Without a key, a template writes it from the same facts.
 Every listing in a reply comes from the database, with its status and official link.
 """
@@ -16,7 +16,7 @@ import re
 import zipfile
 from datetime import date
 
-from . import assistant, config, repo, smart_search
+from . import assistant, config, llm, repo, smart_search
 
 MAX_FILE_BYTES = 3 * 1024 * 1024
 MAX_PAGES = 6
@@ -310,21 +310,13 @@ def _llm_reply(question, prof_line, rows, passages, history):
     if not s["api_key"]:
         return None
     try:
-        import anthropic
-        client = anthropic.Anthropic(api_key=s["api_key"], timeout=40.0, max_retries=1)
         guide = "\n".join(f"[G{i}] ({p['doc']} / {p['section']}) {p['text']}" for i, p in enumerate(passages, 1))
         convo = "\n".join(f"{m['role']}: {m['text'][:300]}" for m in history[-4:])
         user = (f"Earlier in this chat:\n{convo or '(nothing yet)'}\n\nStudent (from their resume, if any): "
                 f"{prof_line or 'not given'}\nQuestion: {question}\n\nGUIDE PASSAGES:\n{guide or '(none)'}\n\n"
                 f"MATCHING LISTINGS FROM THE CATALOG (found by SQL, best first):\n"
                 f"{assistant._listing_context(rows[:6])}")
-        resp = client.beta.messages.create(
-            model=s["model"], max_tokens=900, system=LLM_SYSTEM, output_config={"effort": "low"},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-            messages=[{"role": "user", "content": user}])
-        if resp.stop_reason == "refusal":
-            return None
-        text = "".join(b.text for b in resp.content if b.type == "text").strip()
+        text = llm.generate(LLM_SYSTEM, user, max_tokens=900, timeout=40.0).strip()
         return text or None
     except Exception:
         return None

@@ -51,7 +51,7 @@ It will:
 1. make a private Python folder (`.venv`) and install the libraries (a few minutes the first time)
 2. ask for the **MySQL server address, port, and admin user**: just press **Enter** three times to keep `localhost`, `3306`, `root`
 3. ask for your **MySQL root password** (from Step 2; the letters don't show while you type)
-4. ask for an **Anthropic API key**: press **Enter** to skip if you don't have one yet
+4. ask for a free **Gemini API key**: press **Enter** to skip if you don't have one yet
 5. create the `ponyfunds` database, its tables, triggers and view, load the 39 real
    records from the team's research sheet, and create the demo logins below
 
@@ -89,23 +89,23 @@ SMU record from the team's research sheet, with its official source link.
 
 ## Turn on the two AI features (optional)
 
-*Ask the Catalog* and the *Knowledge Assistant* use Claude. Without a key, everything else
+*Ask the Catalog* and the *Knowledge Assistant* use Google Gemini (free tier). Without a key, everything else
 works, Ask the Catalog still answers its example questions with pre-written SQL (clearly
 labeled), and the assistant still finds matching listings and guide passages.
 
 To add a key later:
 
-1. Get one at <https://console.anthropic.com/> (*API Keys → Create Key*).
+1. Get one free at <https://aistudio.google.com/> (*Get API key → Create API key*).
 2. In VS Code open `.streamlit/secrets.toml` (the file setup created).
 3. Find the `[llm]` section and paste the key between the quotes:
    ```
    [llm]
-   anthropic_api_key = "sk-ant-...your key..."
+   gemini_api_key = "...your key..."
    ```
 4. Save the file, stop the app (Ctrl + C) and run `.\start_windows.bat` again.
 
 Or, instead of the file, set it as an environment variable before starting the app
-(Windows PowerShell: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`; Mac: `export ANTHROPIC_API_KEY=sk-ant-...`).
+(Windows PowerShell: `$env:GEMINI_API_KEY = "..."`; Mac: `export GEMINI_API_KEY=...`).
 Either way the key stays on the server: the app reads it in Python and never sends it to the browser.
 
 Never put the key in any other file, and never share `secrets.toml`. The submission zip

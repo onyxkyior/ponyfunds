@@ -44,7 +44,7 @@ def chat_dialog():
         ai_on = bool(config.llm_settings()["api_key"])
         st.caption("Ask about SMU funding in your own words, or attach your resume (PDF or Word) with the "
                    "paperclip to get matches. Your resume is read in memory only and never saved. "
-                   + ("Answers are written by Claude from Pony Funds data only."
+                   + ("Answers are written by Gemini from Pony Funds data only."
                       if ai_on else "Answers come straight from the Pony Funds database and guides."))
         msgs = st.session_state.get("askpony_msgs", [])
         pick = None

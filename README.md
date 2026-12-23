@@ -50,12 +50,12 @@ Admins also get **Analytics** and **Demo SQL** (both CRUD sets' SQL, the view, t
 | **CRUD set 2** | **Admin Management** (admins) | `pony/views_admin.py`, `LISTING_*` in `pony/sql_templates.py` |
 | **Analytics** | **Insights** (public) and **Analytics** (admin) | `pony/views_insights.py`, `pony/insights.py`, `INSIGHTS_*` queries |
 | **LLM 1: SQL-chat** | **Ask the Catalog** | `pony/sql_chat.py` |
-| **LLM 2: RAG** | **Knowledge Assistant** | `pony/assistant.py` (ChromaDB + Claude) |
-| **Beyond the rubric: Ask Pony** | Chat button on **every page** (bottom-right); **Match my resume** on Home | `pony/pony_chat.py` (resume reading, matching, RAG + Claude), `pony/chat_widget.py` |
+| **LLM 2: RAG** | **Knowledge Assistant** | `pony/assistant.py` (ChromaDB + Gemini) |
+| **Beyond the rubric: Ask Pony** | Chat button on **every page** (bottom-right); **Match my resume** on Home | `pony/pony_chat.py` (resume reading, matching, RAG + Gemini), `pony/chat_widget.py` |
 | Speed on a far-away database | Every page after the first visit | `pony/db.py` (connection reuse + remembered results), `pony/warmup.py` |
 | Database features | Demo SQL page | `sql/insights.sql`: 2 history tables, 5 triggers, 1 view |
 
-Both AI features need an Anthropic API key (SETUP.md explains where to paste it). Without
+Both AI features need a free Gemini API key (SETUP.md explains where to paste it). Without
 one, each shows a clear message and still works in a reduced, clearly labeled way.
 
 ## What's in this folder
@@ -219,19 +219,19 @@ app under **Admin Management > Import spreadsheet**.
 
 SQL finds the matching awards from the choices on screen (class year, degree,
 school, program, incoming or continuing). The assistant then retrieves short guide
-passages from `guides/` by meaning (semantic search: all-MiniLM-L6-v2 embeddings in ChromaDB) and asks an AI model (Anthropic's
-Claude) to explain eligibility and next steps using only that material. Official
+passages from `guides/` by meaning (semantic search: all-MiniLM-L6-v2 embeddings in ChromaDB) and asks an AI model (Google
+Gemini) to explain eligibility and next steps using only that material. Official
 sources appear beside the answer. Only public text is sent: the on-screen choices,
 the guides, and public listing details. No names, emails, notes, or saved lists.
 If the model is unavailable or no API key is set, the listings, sources, and guide
-passages still show. Add an Anthropic API key under `[llm]` in `secrets.toml` to turn it on.
+passages still show. Add a Gemini API key under `[llm]` in `secrets.toml` to turn it on.
 
 ## Ask the Catalog (SQL-chat)
 
 Anyone can type a question about the catalog in everyday words, such as "Which awards
 close in the next 60 days?" Here is what happens:
 
-1. **The AI writes a query.** Claude gets the question plus a description of the public
+1. **The AI writes a query.** Gemini gets the question plus a description of the public
    catalog tables only (scholarships, schools, programs, class years, criteria, and the
    tables that link them). It never learns that the users, saved lists, or suggestions
    tables exist. It returns one SQL query, or says the question can't be answered.

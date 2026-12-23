@@ -1,4 +1,4 @@
-// Ask the Catalog + Scholarship Assistant checks for the preview: example questions, safety check, live-AI path (with a stand-in for Claude). Run: NODE_PATH=$(npm root -g) node tests/preview_ask_check.js
+// Ask the Catalog + Scholarship Assistant checks for the preview: example questions, safety check, live-AI path (with a stand-in for Gemini). Run: NODE_PATH=$(npm root -g) node tests/preview_ask_check.js
 const { chromium } = require('playwright');
 const file = 'file://' + require('path').resolve(__dirname, '../preview/pony_funds_preview.html');
 (async () => {
@@ -48,14 +48,14 @@ const file = 'file://' + require('path').resolve(__dirname, '../preview/pony_fun
   await page.fill('#ask-q','Which Cox awards have no published deadline?'); await page.click('#ask-form button[type=submit]'); await page.waitForTimeout(800);
   let r = await page.evaluate(()=>({st:ui.ask.status, n:ui.ask.rows.length, rows:ui.ask.rows, src:ui.ask.source, by:ui.ask.summaryBy, prompt:window.__asked}));
   t = await page.innerText('main');
-  check('Live: AI-written SQL runs and is labeled', r.st==='ok' && r.n>=1 && r.src==='ai' && t.includes('Written by Claude just now') && t.includes('Written by Claude from the rows below'), JSON.stringify(r.rows));
+  check('Live: AI-written SQL runs and is labeled', r.st==='ok' && r.n>=1 && r.src==='ai' && t.includes('Written by Gemini just now') && t.includes('Written by Gemini from the rows below'), JSON.stringify(r.rows));
   check('Live: prompt has schema but no private tables', r.prompt.includes('TABLE scholarships') && !r.prompt.includes('TABLE users') && !r.prompt.includes('password_hash'));
   await page.fill('#ask-q','list student emails'); await page.click('#ask-form button[type=submit]'); await page.waitForTimeout(400);
   t = await page.innerText('main'); check('Live: unanswerable question explained', t.includes("can't be answered from the public catalog"));
   await page.fill('#ask-q','a sneaky one'); await page.click('#ask-form button[type=submit]'); await page.waitForTimeout(400);
   t = await page.innerText('main'); check('Live: unsafe AI SQL is refused, not run', t.includes('failed a safety check') && t.includes('holds account data'));
   await page.click('button[data-askex="0"]'); await page.waitForTimeout(700); t = await page.innerText('main');
-  check('Live: example uses demo SQL + Claude summary', t.includes('Demo query, written ahead of time') && t.includes('Two awards matched (sample data).'));
+  check('Live: example uses demo SQL + Gemini summary', t.includes('Demo query, written ahead of time') && t.includes('Two awards matched (sample data).'));
   // assistant still works with AI stand-in
   await page.click('nav a[href="#assistant"]'); await page.click('button[data-ayear="Junior"]'); await page.click('#a-topic-0'); await page.click('button[data-act="guide"]'); await page.waitForTimeout(800);
   t = await page.innerText('main'); check('Scholarship Assistant answers with RAG passages + AI text', t.includes('Guide passages the assistant used') && t.includes('Two awards matched') && t.includes('Matching open awards'));

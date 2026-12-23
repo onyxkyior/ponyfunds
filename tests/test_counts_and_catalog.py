@@ -31,7 +31,7 @@ def check(name, ok, detail=""):
 
 secrets_out = Path(tempfile.mkdtemp()) / "secrets.toml"
 env = {**os.environ, "PONY_SETUP_SECRETS_OUT": str(secrets_out), "PONY_APP_USER": TEST_USER,
-       "PONY_DB_NAME": TEST_DB, "PONY_DEMO_PASSWORD": "Test-Demo-Password-123", "ANTHROPIC_API_KEY": "",
+       "PONY_DB_NAME": TEST_DB, "PONY_DEMO_PASSWORD": "Test-Demo-Password-123", "GEMINI_API_KEY": "",
        "PONY_DATASET": "verified"}
 env.pop("PONYFUNDS_SECRETS", None)
 run = subprocess.run([sys.executable, str(ROOT / "scripts" / "setup_local.py"), "--yes"], env=env,
@@ -42,7 +42,7 @@ if run.returncode != 0:
     sys.exit(1)
 os.environ["PONYFUNDS_SECRETS"] = str(secrets_out)
 os.environ["PONY_DATASET"] = "verified"
-os.environ["ANTHROPIC_API_KEY"] = ""
+os.environ["GEMINI_API_KEY"] = ""
 sys.path.insert(0, str(ROOT))
 from pony import academic, config, db, insights, matching, pony_chat, profile, repo, smart_search  # noqa: E402
 from pony import sql_templates as q  # noqa: E402

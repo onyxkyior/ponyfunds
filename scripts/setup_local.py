@@ -84,8 +84,8 @@ cookie_key = {toml_str(cookie_key)}
 
 [llm]
 # Turns on both AI features (Scholarship Assistant and Ask the Catalog).
-# Paste your Anthropic API key between the quotes, save, and restart the app.
-anthropic_api_key = {toml_str(api_key)}
+# Paste your free Gemini API key (aistudio.google.com) between the quotes, save, and restart the app.
+gemini_api_key = {toml_str(api_key)}
 model = {toml_str(model)}
 
 [sql_chat]
@@ -168,14 +168,14 @@ def main():
 
     # ---- 3. secrets.toml ---------------------------------------------------------
     llm = old.get("llm", {})
-    api_key = llm.get("anthropic_api_key", "") or os.environ.get("ANTHROPIC_API_KEY", "")
+    api_key = llm.get("gemini_api_key", "") or os.environ.get("GEMINI_API_KEY", "")
     if not api_key and not quiet:
-        say("\nOptional: paste an Anthropic API key to turn on the two AI features.")
+        say("\nOptional: paste a free Gemini API key (aistudio.google.com) to turn on the two AI features.")
         say("No key yet? Just press Enter. You can add it later (SETUP.md, 'Turn on the two AI features').")
-        api_key = getpass.getpass("Anthropic API key (hidden, Enter to skip): ").strip()
+        api_key = getpass.getpass("Gemini API key (hidden, Enter to skip): ").strip()
     cookie_key = old.get("auth", {}).get("cookie_key") or secrets.token_hex(32)
     write_secrets(host, port, db_name, app_user, app_pw, cookie_key, api_key,
-                  llm.get("model", "claude-opus-5-5"))
+                  llm.get("model", "gemini-flash-latest") if str(llm.get("model", "")).startswith("gemini") else "gemini-flash-latest")
     os.environ["PONYFUNDS_SECRETS"] = str(SECRETS)   # the steps below use the app's own login
     say("Saved the app settings in .streamlit/secrets.toml.")
 

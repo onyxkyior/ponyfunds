@@ -4,10 +4,10 @@ How a question becomes results (five layers):
   1. Understand the words (this file, no AI): fix typos with RapidFuzz, expand abbreviations
      (msba, grad, phd, cs ...), and pull out class year, school, program, GPA, funding type,
      timing, sorting, and topics.
-  2. Optional AI help: if an Anthropic API key is set, Claude reads the question and returns
+  2. Optional AI help: if a Gemini API key is set, Gemini reads the question and returns
      the same kind of filters as structured JSON. Every value it returns is checked against the
-     real lists in MySQL; anything unknown is dropped. Claude never writes SQL and never
-     invents awards. If Claude is unavailable, layer 1 alone is used.
+     real lists in MySQL; anything unknown is dropped. Gemini never writes SQL and never
+     invents awards. If Gemini is unavailable, layer 1 alone is used.
   3. Search MySQL with those filters (repo.build_catalog_sql: parameterized SQL).
   4. Rank by soft signals: topic tags, words in the title or description (fuzzy), school or
      program fit, and "no GPA minimum" when the student is worried about GPA.
@@ -23,7 +23,7 @@ import re
 
 from rapidfuzz import fuzz, process
 
-from . import config, repo
+from . import config, llm, repo
 
 # ---------------------------------------------------------------------------
 # Word lists (plain dictionaries, easy to read and test)
@@ -384,7 +384,7 @@ def merge(previous, new, reset=False):
 
 
 # ---------------------------------------------------------------------------
-# Layer 2: optional Claude interpretation (structured JSON, validated)
+# Layer 2: optional Gemini interpretation (structured JSON, validated)
 # ---------------------------------------------------------------------------
 LLM_SCHEMA = {
     "type": "object",
@@ -428,22 +428,15 @@ def llm_interpret(text, lookups, previous=None):
     if not s["api_key"]:
         return None, "no key"
     try:
-        import anthropic
-        client = anthropic.Anthropic(api_key=s["api_key"], timeout=20.0, max_retries=1)
         system = LLM_PROMPT.format(
             schools=", ".join(x["school_code"] for x in lookups["schools"]),
             programs="; ".join(f"{p['program_code']} = {p['program_name']}" for p in lookups["programs"]),
             types=", ".join(lookups["types"]), topics=", ".join(lookups["interests"]),
             previous=json.dumps({k: v for k, v in (previous or {}).items() if v}, default=str)[:800])
-        resp = client.beta.messages.create(
-            model=s["model"], max_tokens=1500, system=system,
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": LLM_SCHEMA}},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-            messages=[{"role": "user", "content": (text or "")[:500]}])
-        if resp.stop_reason == "refusal":
-            return None, "refused"
-        body = "".join(b.text for b in resp.content if b.type == "text")
+        body = llm.generate(system, (text or "")[:500], max_tokens=1500, schema=LLM_SCHEMA, timeout=20.0)
         return validate_llm(json.loads(body), lookups), "ok"
+    except llm.Refused:
+        return None, "refused"
     except Exception as e:  # network, key, rate limit, bad JSON: fall back to layer 1
         return None, type(e).__name__
 
@@ -484,7 +477,7 @@ def validate_llm(data, lookups):
 
 
 def combine(rule_based, llm):
-    """Layer 1 wins where it found something (the student's exact words); Claude fills the gaps."""
+    """Layer 1 wins where it found something (the student's exact words); Gemini fills the gaps."""
     if not llm:
         return rule_based
     out = dict(rule_based)

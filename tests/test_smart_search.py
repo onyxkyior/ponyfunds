@@ -1,4 +1,4 @@
-"""Checks that need no database: understanding questions, typo fixes, follow-ups, Claude's answer
+"""Checks that need no database: understanding questions, typo fixes, follow-ups, Gemini's answer
 being checked, Match Me rules, the calendar file, and the Ask the Catalog chart helper.
 
     python tests/test_smart_search.py
@@ -93,39 +93,38 @@ bad = {"class_year": "Senior; DROP TABLE x", "level_group": "Graduate", "degree"
        "topics": ["Research", "Free money"], "due_within_days": 99999, "sort": "random", "financial_need": True,
        "international": False, "keywords": ["ok word", "<script>", "x" * 80]}
 v = ss.validate_llm(bad, LK)
-check("Claude's answer is checked: unknown school/program/type/topic/GPA/days are dropped",
+check("Gemini's answer is checked: unknown school/program/type/topic/GPA/days are dropped",
       v["school"] is None and v["program"] is None and v["year"] is None and v["gpa"] is None
       and v["types"] == ["Fellowship"] and v["topics"] == ["Research"] and v["due_within_days"] is None
       and v["sort"] is None and v["student_status"] is None and v["keywords"] == ["ok word"], v)
 check("validate_llm survives non-dict output", ss.validate_llm("DROP TABLE", LK) == ss.empty_filters())
 
-# ---- Claude unavailable ----------------------------------------------------------------
+# ---- Gemini unavailable ----------------------------------------------------------------
 import pony.config as cfg  # noqa: E402
 _orig = cfg.llm_settings
 cfg.llm_settings = lambda: {"api_key": "", "model": "x"}
 out, why = ss.llm_interpret("msba", LK)
 check("no API key -> layer 1 only (no crash)", out is None and why == "no key")
-cfg.llm_settings = lambda: {"api_key": "sk-ant-invalid-test-key", "model": "claude-opus-5-5"}
-import anthropic  # noqa: E402
+cfg.llm_settings = lambda: {"api_key": "invalid-test-key", "model": "gemini-flash-latest"}
+import pony.llm as llm_mod  # noqa: E402
 
 
-class Boom:
-    def __init__(self, *a, **k):
-        raise anthropic.APIConnectionError(request=None) if False else RuntimeError("network down")
+def boom(*a, **k):
+    raise RuntimeError("network down")
 
 
-_orig_client = anthropic.Anthropic
-anthropic.Anthropic = Boom
+_orig_post = llm_mod._post
+llm_mod._post = boom
 out, why = ss.llm_interpret("msba", LK)
-check("Claude API failure -> falls back quietly (returns None + reason)", out is None and why == "RuntimeError", why)
-anthropic.Anthropic = _orig_client
+check("Gemini API failure -> falls back quietly (returns None + reason)", out is None and why == "RuntimeError", why)
+llm_mod._post = _orig_post
 cfg.llm_settings = _orig
 combined = ss.combine(parse("msba")[0], None)
-check("combine() with no Claude answer keeps the rule-based filters", combined["program"] == "MSBA")
+check("combine() with no Gemini answer keeps the rule-based filters", combined["program"] == "MSBA")
 llm = ss.empty_filters()
 llm.update(program="MBA", topics=["Leadership"], sort="amount")
 combined = ss.combine(parse("msba")[0], llm)
-check("student's exact words win over Claude; Claude fills gaps", combined["program"] == "MSBA"
+check("student's exact words win over Gemini; Gemini fills gaps", combined["program"] == "MSBA"
       and combined["topics"] == ["Leadership"] and combined["sort"] == "amount", combined)
 
 # ---- Follow-up memory -------------------------------------------------------------------
