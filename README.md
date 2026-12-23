@@ -265,6 +265,10 @@ DBI, replace each `%s` with `?` and pass the values as parameters.
   change another student's saved list.
 * Every admin action re-checks in MySQL that the signed-in person is an admin.
 * Signing out also stops that browser's sign-in cookie from working on the server.
+* The app has no analytics or ad trackers. Streamlit's own usage tracking is off (`gatherUsageStats = false`
+  in `.streamlit/config.toml`; keep it off). The only cookies are for form security and staying signed in.
+  `tests/e2e_no_tracking.js` checks this in a real browser. If analytics are ever added, load them only
+  after the visitor clicks Accept. (The test covers the app's own code, not the company hosting it.)
 * All SQL uses placeholders (`%s`), never pasted-in text. The one exception is Ask the
   Catalog, where the AI writes the SQL; that query is checked, limited to public catalog
   tables, and run read-only (see "Ask the Catalog" above).
