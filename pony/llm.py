@@ -12,8 +12,7 @@ import urllib.request
 from . import config
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-FAST_MODEL = "gemini-flash-lite-latest"  # tried first: answers in seconds
-TRY_SECONDS = 20.0  # give up on one model after this and try the next
+BACKUP_MODEL = "gemini-flash-lite-latest"
 
 
 class LLMError(Exception):
@@ -25,9 +24,8 @@ class Refused(LLMError):
 
 
 def _models(s):
-    """Fast model first, then the configured (stronger, slower) model as the backup."""
-    other = s["model"] if str(s["model"]).startswith("gemini") else "gemini-flash-latest"
-    return [FAST_MODEL] + ([other] if other != FAST_MODEL else [])
+    first = s["model"] if str(s["model"]).startswith("gemini") else "gemini-flash-latest"
+    return [first] + ([BACKUP_MODEL] if first != BACKUP_MODEL else [])
 
 
 def _post(url, body, key, timeout):
@@ -41,8 +39,7 @@ def generate(system, user, max_tokens=2048, schema=None, timeout=45.0):
     s = config.llm_settings()
     if not s["api_key"]:
         raise LLMError("no key")
-    gen = {"maxOutputTokens": max(max_tokens, 2048), "temperature": 0.2,
-           "thinkingConfig": {"thinkingLevel": "minimal"}}  # thinking is what made answers slow
+    gen = {"maxOutputTokens": max(max_tokens, 2048), "temperature": 0.2}
     if schema is not None:
         gen.update(responseMimeType="application/json", responseJsonSchema=schema)
     body = {"systemInstruction": {"parts": [{"text": system}]},
@@ -51,15 +48,7 @@ def generate(system, user, max_tokens=2048, schema=None, timeout=45.0):
     last = "unavailable"
     for model in _models(s):
         try:
-            try:
-                data = _post(API.format(model=model), body, s["api_key"], min(timeout, TRY_SECONDS))
-            except urllib.error.HTTPError as e:
-                if e.code != 400 or "thinkingConfig" not in body["generationConfig"]:
-                    raise
-                # This model doesn't take the thinking setting: ask again without it.
-                plain = dict(body, generationConfig={k: v for k, v in body["generationConfig"].items()
-                                                     if k != "thinkingConfig"})
-                data = _post(API.format(model=model), plain, s["api_key"], min(timeout, TRY_SECONDS))
+            data = _post(API.format(model=model), body, s["api_key"], timeout)
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}"
             if e.code in (400, 401, 403):
