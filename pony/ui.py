@@ -4,6 +4,8 @@ import time
 
 import streamlit as st
 
+from . import config
+
 BLUE = "#354CA1"   # SMU blue: headings and navigation
 RED = "#CC0035"    # SMU red: the primary action
 
@@ -233,7 +235,16 @@ def wordmark_html():
 def footer():
     st.markdown('<div class="pf-footer">Pony Funds is a student-built class project by Jessica Ogwuru and '
                 'Raissa Umwali. It is not an official SMU website. Always confirm details on the official '
-                'source before you apply.</div>', unsafe_allow_html=True)
+                'source before you apply. Streamlit, the company that hosts this site, uses cookies and '
+                'collects data about visits.</div>', unsafe_allow_html=True)
+    st.page_link(st.session_state["_pages"]["privacy"], label="Privacy note", icon=":material/shield:")
+
+
+def ai_notice():
+    """Shown beside every box whose text goes to Gemini. Nothing is sent when no key is set."""
+    if config.llm_settings()["api_key"]:
+        st.caption("What you type or choose here goes to Google's Gemini AI. Google may use it and people there may "
+                   "read it, so leave out names, ID numbers, and other private details.")
 
 
 FLASH_SECONDS = 6

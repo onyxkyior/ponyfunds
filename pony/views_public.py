@@ -23,6 +23,7 @@ def home():
         question = q1.text_input("Ask Pony Funds in your own words",
                                  placeholder="e.g. im in msba and need funding  ·  fellowships for research  ·  closing soon")
         go = q2.form_submit_button("Search", type="primary", width="stretch")
+        ui.ai_notice()
     if go and question.strip():
         st.session_state["chat_pending"] = question.strip()
         st.switch_page(common.page("find"))
@@ -352,6 +353,7 @@ def _smart_search(saved, acts):
         st.caption("Type like you'd text a friend: typos, abbreviations, and follow-ups are fine "
                    "(try \u201conly ones still open\u201d or \u201cwhich gives the most money\u201d after a search). "
                    "Every result comes from the Pony Funds database.")
+        ui.ai_notice()
         pending = st.session_state.pop("chat_pending", None)
         pick = st.pills("Try one", EXAMPLE_QUESTIONS, key="chat_example", label_visibility="collapsed")
         if pick and st.session_state.get("_last_example") != pick:
@@ -458,6 +460,43 @@ def find_scholarships():
 
 
 # ---------------------------------------------------------------------------
+PRIVACY_NOTE = """
+**The short version:** Pony Funds itself has no ads or analytics trackers. The company that hosts it does
+collect data about visits, and we can't turn that off.
+
+### The hosting company
+This site runs on Streamlit Community Cloud. When you open any page, Streamlit uses its own cookies and
+analytics tools, including Google Tag Manager and Segment. They can recognize your browser on later visits,
+and some of their cookies last up to a year. This starts as soon as the page loads, before you click anything.
+To limit it, block cookies or trackers in your browser before you visit. See
+the [privacy notice from Snowflake](https://www.snowflake.com/en/legal/privacy-policy/), which owns Streamlit.
+
+### AI questions
+When you ask a question, what you type or choose is sent to Google's Gemini AI so it can help answer. We use
+the free version, so [Google may use it to improve its products, and people there may
+read it](https://ai.google.dev/gemini-api/terms). Please leave out names, ID numbers, and other private details.
+
+### Your resume
+If you attach a resume to Ask Pony, the file is read in memory and not saved. The file isn't sent to Gemini.
+A one-line summary is, such as your class year, program, school, GPA, and interests.
+
+### What Pony Funds saves
+- **If you create an account:** your name, username, email, a scrambled (hashed) password, class year, any other
+  profile details you add, and the awards, notes, and statuses you save.
+- **If you suggest a scholarship:** what you type in the form.
+- **In your browser:** a cookie that protects forms, a sign-in cookie if you sign in, and your display setting.
+
+You don't need an account to browse.
+"""
+
+
+def privacy():
+    st.title("Privacy note")
+    st.markdown(PRIVACY_NOTE)
+    st.caption("Last updated December 23, 2026")
+
+
+# ---------------------------------------------------------------------------
 def suggest_scholarship():
     st.title("Did we miss a scholarship?")
     st.write("Tell us about a scholarship, grant, or fellowship that should be listed. "
@@ -512,6 +551,7 @@ def scholarship_assistant():
         m = shared_profile.editor("ka")
     topic = st.radio("What would you like help with?", list(assistant.TOPICS), key="a_topic")
     words = m["summary"]
+    ui.ai_notice()
     if st.button("Get guidance", type="primary"):
         with st.spinner("Finding matching awards and guide passages..."):
             rows, _ = assistant.matching_listings(m)
@@ -619,6 +659,7 @@ def ask_catalog():
     with st.form("sqlc-form", border=False):
         q = st.text_input("Your question", key="sqlc_q", max_chars=sql_chat.MAX_QUESTION_CHARS,
                           placeholder="For example: which Cox awards have no published deadline?")
+        ui.ai_notice()
         go = st.form_submit_button("Ask", type="primary")
     go = go or st.session_state.pop("sqlc_go", False)
     used = st.session_state.get("sqlc_count", 0)

@@ -63,6 +63,7 @@ pages = {
     "assistant": st.Page(vp.scholarship_assistant, title="Knowledge Assistant", url_path="assistant"),
     "ask": st.Page(vp.ask_catalog, title="Ask the Catalog", url_path="ask"),
     "suggest": st.Page(vp.suggest_scholarship, title="Did we miss a scholarship?", url_path="suggest"),
+    "privacy": st.Page(vp.privacy, title="Privacy note", url_path="privacy"),
     "account": st.Page(vp.account_page, title="Sign in / Create account", url_path="account"),
     "saved": st.Page(vs.my_saved, title="My Applications", url_path="saved"),
     "profile": st.Page(vs.my_profile, title="My Profile", url_path="profile"),
@@ -76,7 +77,7 @@ st.session_state["_pages"] = pages
 # The main pages are in the top navigation; smaller pages sit under "More".
 public = [pages["home"], pages["find"], pages["match"], pages["intl"], pages["insights"], pages["ask"],
           pages["assistant"]]
-more = [pages["how"], pages["suggest"], pages["account"]]
+more = [pages["how"], pages["suggest"], pages["privacy"], pages["account"]]
 if user is None:
     nav = {"": public, "More": more}
 elif user["role"] == "admin":

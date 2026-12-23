@@ -1,7 +1,7 @@
 """The Ask Pony button that floats on every page, and the chat window it opens."""
 import streamlit as st
 
-from . import config, pony_chat
+from . import config, pony_chat, ui
 
 FAB_CSS = """
 <style>
@@ -46,6 +46,7 @@ def chat_dialog():
                    "paperclip to get matches. Your resume is read in memory only and never saved. "
                    + ("Answers are written by Gemini from Pony Funds data only."
                       if ai_on else "Answers come straight from the Pony Funds database and guides."))
+        ui.ai_notice()
         msgs = st.session_state.get("askpony_msgs", [])
         pick = None
         if not msgs:

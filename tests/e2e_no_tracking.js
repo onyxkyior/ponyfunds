@@ -1,12 +1,13 @@
 // No tracking, checked in a real browser: a new visitor opens every public page and then signs in.
 // Fails if the browser contacts any other site, or if any cookie or stored item appears that is
-// not on the "needed to run the site" list below. There is no cookie banner because there is
-// nothing to ask about; if you ever add analytics, load it only after the visitor clicks Accept.
+// not on the "needed to run the site" list below. The app's own code has nothing to ask
+// about, so there is no cookie banner. Streamlit's hosting adds trackers of its own (see the Privacy
+// note page). If you ever add analytics, load them only after the visitor clicks Accept.
 // Usage: node tests/e2e_no_tracking.js http://localhost:8501 [username password]
 const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://localhost:8501';
 const [user, password] = process.argv.slice(3);
-const PAGES = ['', 'find', 'match', 'international', 'insights', 'ask', 'assistant', 'how-it-works', 'suggest', 'account'];
+const PAGES = ['', 'find', 'match', 'international', 'insights', 'ask', 'assistant', 'how-it-works', 'suggest', 'privacy', 'account'];
 const NEEDED_COOKIES = ['_streamlit_xsrf', 'ponyfunds_auth'];   // form security, staying signed in
 const NEEDED_STORAGE = /^stActiveTheme-/;                       // light or dark mode
 let fail = 0;
