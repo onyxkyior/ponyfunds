@@ -6,11 +6,13 @@ If the main model is busy or over the free limit, it tries a lighter one before 
 from __future__ import annotations
 
 import json
+import logging
 import urllib.error
 import urllib.request
 
 from . import config
 
+log = logging.getLogger(__name__)
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 BACKUP_MODEL = "gemini-flash-lite-latest"
 
@@ -21,6 +23,16 @@ class LLMError(Exception):
 
 class Refused(LLMError):
     pass
+
+
+FAST_MODEL = "gemini-flash-lite-latest"  # tried first, with thinking turned down: answers in seconds
+
+
+def _attempts(s):
+    """(model, fast settings?) pairs. The last one is the plain request that worked before,
+    so a problem with the fast settings can only cost time, never break an answer."""
+    other = s["model"] if str(s["model"]).startswith("gemini") else "gemini-flash-latest"
+    return [(FAST_MODEL, True), (other, False)] + ([(BACKUP_MODEL, False)] if other != BACKUP_MODEL else [])
 
 
 def _models(s):
@@ -45,17 +57,20 @@ def generate(system, user, max_tokens=2048, schema=None, timeout=45.0):
     body = {"systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
             "generationConfig": gen}
-    last = "unavailable"
-    for model in _models(s):
+    last = []
+    for model, fast in _attempts(s):
+        req = body
+        if fast:
+            req = dict(body, generationConfig=dict(gen, thinkingConfig={"thinkingLevel": "minimal"}))
         try:
-            data = _post(API.format(model=model), body, s["api_key"], timeout)
+            data = _post(API.format(model=model), req, s["api_key"], min(timeout, 20.0) if fast else timeout)
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}"
-            if e.code in (400, 401, 403):
-                break  # bad key or bad request: the backup model would fail the same way
+            last.append(f"{model} HTTP {e.code}")
+            if e.code in (401, 403):
+                break  # the key was refused: another model would be refused too
             continue
         except (urllib.error.URLError, TimeoutError, ValueError) as e:
-            last = type(e).__name__
+            last.append(f"{model} {type(e).__name__}")
             continue
         if (data.get("promptFeedback") or {}).get("blockReason"):
             raise Refused("blocked")
@@ -66,5 +81,6 @@ def generate(system, user, max_tokens=2048, schema=None, timeout=45.0):
         text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
         if text:
             return text
-        last = f"empty ({cand.get('finishReason')})"
-    raise LLMError(last)
+        last.append(f"{model} empty ({cand.get('finishReason')})")
+    log.warning("Gemini unavailable: %s", "; ".join(last))
+    raise LLMError("; ".join(last) or "unavailable")
