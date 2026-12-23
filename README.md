@@ -268,7 +268,10 @@ DBI, replace each `%s` with `?` and pass the values as parameters.
 * The app has no analytics or ad trackers. Streamlit's own usage tracking is off (`gatherUsageStats = false`
   in `.streamlit/config.toml`; keep it off). The only cookies are for form security and staying signed in.
   `tests/e2e_no_tracking.js` checks this in a real browser. If analytics are ever added, load them only
-  after the visitor clicks Accept. (The test covers the app's own code, not the company hosting it.)
+  after the visitor clicks Accept. This covers the
+  app's own code only. Streamlit Community Cloud, the free host, adds its own trackers around every app
+  (checked 2026-12-23: Google Tag Manager, Segment, Streamlit usage stats) and overrides the setting above,
+  so a no-tracking site needs a different host. Run the test against the new address after moving.
 * All SQL uses placeholders (`%s`), never pasted-in text. The one exception is Ask the
   Catalog, where the AI writes the SQL; that query is checked, limited to public catalog
   tables, and run read-only (see "Ask the Catalog" above).
