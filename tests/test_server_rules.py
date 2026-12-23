@@ -267,9 +267,13 @@ def main():
         anthropic.Anthropic = real_client
         del os.environ["ANTHROPIC_API_KEY"]
     prompt = sent["messages"][0]["content"]
+    # The public guides themselves mention the status "Applied for admission", so look for it outside them.
+    own_words = prompt
+    for passage in p:
+        own_words = own_words.replace(passage["text"], "")
     check("model gets only public context: no emails, usernames, notes, or saved list",
           text == "Apply to the MSBA." and "@" not in prompt and "s2" not in prompt.split()
-          and "submitted MSBA app" not in prompt and "Applied for admission" not in prompt)
+          and "submitted MSBA app" not in prompt and "Applied for admission" not in own_words)
     check("model context keeps renewal apart from eligibility",
           "renewal requirements (to KEEP the award, not to win it): Stay enrolled full time in the MSBA; "
           "Minimum GPA to keep the award 3.00" in prompt)

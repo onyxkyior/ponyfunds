@@ -1,5 +1,19 @@
 # Test report
 
+## Dec 22, 2026: semantic guide search
+
+`tests/test_guide_search.py` (no database needed) asks 40 student questions and checks whether a correct guide passage
+is found. Set A was written to measure the old word-matching search. Set B uses everyday words that differ from the
+guides' and was written before the semantic search was first run. The questions and answers were written with AI help.
+
+| Search | Set A, top 3 | Set B, top 3 | All 40, top 3 | All 40, ranked first |
+|---|---|---|---|---|
+| Word matching (before, now the backup) | 17/20 | 8/20 | 25/40 | 19/40 |
+| Semantic, all-MiniLM-L6-v2 (now) | 20/20 | 18/20 | 38/40 | 30/40 |
+
+Still missed: "Who should vouch for me?" and "Is there a job on campus that helps cover grad school?"
+This measures which passages are found, not the wording of Claude's answers.
+
 ## Dec 7, 2026 (round 3): shared program catalog, fellowship sheet, public sign-off
 
 Local (cloud container, MariaDB 10.11) after the fellowship import:

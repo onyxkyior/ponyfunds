@@ -219,7 +219,7 @@ app under **Admin Management > Import spreadsheet**.
 
 SQL finds the matching awards from the choices on screen (class year, degree,
 school, program, incoming or continuing). The assistant then retrieves short guide
-passages from `guides/` (a ChromaDB vector store) and asks an AI model (Anthropic's
+passages from `guides/` by meaning (semantic search: all-MiniLM-L6-v2 embeddings in ChromaDB) and asks an AI model (Anthropic's
 Claude) to explain eligibility and next steps using only that material. Official
 sources appear beside the answer. Only public text is sent: the on-screen choices,
 the guides, and public listing details. No names, emails, notes, or saved lists.

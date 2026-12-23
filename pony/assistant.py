@@ -1,7 +1,9 @@
 """Scholarship Assistant: retrieval-augmented generation (RAG).
 
 1. The short guide documents in /guides are split into passages and stored in a
-   ChromaDB vector store.
+   ChromaDB vector store. A small language model (all-MiniLM-L6-v2) turns each passage
+   into numbers that capture its meaning, so "How do winners get picked?" finds the
+   passage on "selection factors" (semantic search).
 2. SQL does the matching: the same catalog query as Find Scholarships picks the
    open awards for the class year, school, program, and incoming/continuing
    choices on the screen. ChromaDB retrieves the guide passages for the question.
@@ -11,15 +13,18 @@
    the listings, so the catalog stays usable.
 """
 import hashlib
+import logging
 import math
 import re
 from pathlib import Path
 
 import chromadb
 from chromadb import Documents, EmbeddingFunction, Embeddings
+from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 
 from . import config, repo
 
+log = logging.getLogger(__name__)
 GUIDES_DIR = Path(__file__).resolve().parent.parent / "guides"
 DIM = 512
 WORD_RE = re.compile(r"[a-z0-9']+")
@@ -27,10 +32,10 @@ STOP = set("a an and are as at be by can do for from has have how i if in is it 
            "that the their them then there these this to was we what when which who will with you your".split())
 
 TOPICS = {
-    "Which awards fit me?": "which awards fit class year school program eligibility university-wide",
-    "How am I considered for these awards?": "consideration method separate application automatic admission nomination",
-    "What do I do next?": "next step apply provider site admissions details nomination save track deadline",
-    "What is the difference between eligibility, selection, and renewal?": "eligibility selection renewal GPA keep award",
+    "Which awards fit me?": "Which awards am I eligible for with my class year, school, and program?",
+    "How am I considered for these awards?": "Is there a separate application, is it automatic with admission, or is it a department nomination?",
+    "What do I do next?": "What is my next step: apply on the provider's site, read the admissions details, or ask about a nomination?",
+    "What is the difference between eligibility, selection, and renewal?": "What are eligibility requirements, selection factors, and renewal requirements?",
 }
 
 
@@ -42,10 +47,10 @@ def _stem(w):
 
 
 class HashingEmbedding(EmbeddingFunction):
-    """A small, offline embedding (hashed words and word pairs).
+    """The backup: a small, offline embedding that matches words, not meaning.
 
-    It needs no model download, so the demo works on any host. For a bigger
-    document set, swap in chromadb's default or a hosted embedding model.
+    Used only when the semantic model can't be downloaded or loaded, so the
+    assistant keeps working on any host.
     """
 
     def __init__(self):
@@ -107,13 +112,26 @@ def get_index():
 
 
 def build_index():
+    """Semantic index of the guides. Falls back to word matching if the model is unavailable."""
+    try:
+        # Runs on the CPU with onnxruntime, which chromadb already installs. The model file
+        # (about 80 MB) is downloaded once per machine.
+        return _build("ponyfunds_guides_semantic", ONNXMiniLM_L6_V2(preferred_providers=["CPUExecutionProvider"]))
+    except Exception as e:  # keep the page usable no matter what
+        log.warning("Semantic model unavailable (%s: %s). Guide search is matching words instead.", type(e).__name__, e)
+        return _build("ponyfunds_guides_words", HashingEmbedding())
+
+
+def _build(name, embedding):
     client = chromadb.EphemeralClient()
-    col = client.get_or_create_collection("ponyfunds_guides", embedding_function=HashingEmbedding(),
+    col = client.get_or_create_collection(name, embedding_function=embedding,
                                           metadata={"hnsw:space": "cosine"})
     ps = load_passages()
-    col.add(ids=[p["id"] for p in ps],
-            documents=[f"{p['section']}. {p['text']}" for p in ps],
-            metadatas=[{"doc": p["doc"], "section": p["section"]} for p in ps])
+    for i in range(0, len(ps), 4):   # a few at a time keeps the model's memory use low on small hosts
+        part = ps[i:i + 4]
+        col.add(ids=[p["id"] for p in part],
+                documents=[f"{p['section']}. {p['text']}" for p in part],
+                metadatas=[{"doc": p["doc"], "section": p["section"]} for p in part])
     return col
 
 

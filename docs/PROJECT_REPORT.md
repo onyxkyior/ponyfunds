@@ -173,9 +173,10 @@ We built **both** options (and use Claude a third time to read search questions)
 the `anthropic` Python SDK. The rest of the app works
 without them.
 
-**RAG: Knowledge Assistant** (`pony/assistant.py`). Seven short guides in `guides/` are split at each `##`
-heading into 36 passages, one idea each. They are stored in **ChromaDB** (in memory, cosine distance) with a small
-built-in embedding (hashed words and word pairs) that needs no model download, so the demo runs anywhere. SQL
+**RAG: Knowledge Assistant** (`pony/assistant.py`). Eight short guides in `guides/` are split at each `##`
+heading into 41 passages, one idea each. They are stored in **ChromaDB** (in memory, cosine distance) with
+**semantic embeddings** (the open all-MiniLM-L6-v2 model, run on the CPU), so a question finds the right passage even
+when it uses different words. If the model can't load, a small word-matching embedding takes over. SQL
 picks the open awards that match the on-screen choices; ChromaDB returns the top 3 passages for the question plus
 one tip passage for the class year. Claude then explains, told to use only this material, stay under 230 words,
 keep eligibility / selection / renewal apart, say "not published" instead of guessing, never estimate
